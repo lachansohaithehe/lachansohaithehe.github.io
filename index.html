@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lá chắn số hai thế hệ – Trường THPT Tràng Định</title>
+<meta name="description" content="Học sinh học an toàn số, hướng dẫn người lớn tuổi nhận diện lừa đảo qua điện thoại và mạng xã hội.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<style>
+:root{
+  --xanh:#1d6b3c; --xanh2:#2e8b57; --xanh-nhat:#e6f2ea; --do:#b3261e; --do-nhat:#fdecea;
+  --vang:#f2b705; --nen:#f5f7f4; --chu:#1d2420; --mo:#5b665f; --vien:#d6ded8; --trang:#fff;
+  --bo:14px;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--nen);color:var(--chu);line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--xanh)}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header.top{background:var(--xanh);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding:12px 16px}
+header.top .logo{font-size:30px}
+header.top h1{font-size:1.15rem;margin:0;line-height:1.2}
+header.top small{display:block;font-weight:400;opacity:.85;font-size:.8rem}
+header.top a{color:#fff;text-decoration:none}
+.demo-bar{background:var(--vang);color:#3a2d00;text-align:center;font-size:.8rem;padding:6px 10px}
+h2{font-size:1.4rem;margin:.4em 0 .5em;color:var(--xanh)}
+h3{font-size:1.1rem;margin:.8em 0 .4em}
+p{margin:.4em 0 .8em}
+.muted{color:var(--mo);font-size:.9rem}
+.card{background:var(--trang);border:1px solid var(--vien);border-radius:var(--bo);padding:16px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 18px;border:0;border-radius:12px;background:var(--xanh);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer;text-decoration:none;margin:8px 0;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.phu{background:var(--trang);color:var(--xanh);border:2px solid var(--xanh)}
+.btn.do{background:var(--do)}
+.btn.nho{min-height:44px;font-size:.95rem;width:auto;display:inline-flex;padding:8px 14px;margin:4px 4px 4px 0}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.lon{min-height:76px;font-size:1.15rem;justify-content:flex-start;padding-left:20px}
+.btn.lon .ic{font-size:1.8rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 0}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+input.f,select.f{width:100%;font-size:1.05rem;padding:12px;border:2px solid var(--vien);border-radius:10px;background:#fff;font-family:inherit}
+input.f:focus,select.f:focus{outline:none;border-color:var(--xanh2)}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.chon button{min-height:54px;border:2px solid var(--vien);background:#fff;border-radius:10px;font-size:1rem;font-family:inherit;cursor:pointer;color:var(--chu)}
+.chon button.on{border-color:var(--xanh);background:var(--xanh-nhat);font-weight:700;color:var(--xanh)}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi div{background:var(--trang);border:1px solid var(--vien);border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:1.7rem;color:var(--xanh);line-height:1.2}
+.kpi span{font-size:.8rem;color:var(--mo)}
+.steps{display:flex;gap:8px}
+.steps div{flex:1;background:var(--xanh-nhat);border-radius:12px;padding:12px 8px;text-align:center;font-size:.85rem}
+.steps div b{display:block;font-size:1.6rem}
+.tien-do{display:flex;gap:4px;margin:6px 0 14px}
+.tien-do i{flex:1;height:8px;border-radius:4px;background:var(--vien)}
+.tien-do i.xong{background:var(--xanh2)}
+.tien-do i.dang{background:var(--vang)}
+/* Điện thoại mô phỏng */
+.dt{max-width:360px;margin:10px auto;border:3px solid #2b2f2c;border-radius:26px;background:#111;padding:14px 10px 18px;color:#fff}
+.dt .mh{background:#f2f2f2;border-radius:16px;min-height:150px;padding:12px;color:#111}
+.dt .tag{display:inline-block;background:var(--do);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:8px;margin-bottom:6px;letter-spacing:.5px}
+.dt .tu{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.dt .bong{background:#fff;border-radius:14px;padding:10px 12px;font-size:1rem;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.dt.call .mh{background:linear-gradient(#21452f,#0f2418);color:#fff;text-align:center}
+.dt.call .bong{background:rgba(255,255,255,.12);color:#fff;text-align:left}
+.dt.call .ava{font-size:46px;margin:6px 0}
+.dt.video .mh{background:linear-gradient(#3c3c3c,#151515);color:#fff}
+.dt.video .bong{background:rgba(255,255,255,.12);color:#fff}
+.dt.post .mh{background:#fff}
+.dt.post .bong{box-shadow:none;border:1px solid #ddd}
+.dt.chat .mh{background:#dfeaf7}
+/* Đáp án */
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ans button{min-height:64px;font-size:1.05rem;font-weight:700;border-radius:12px;border:0;cursor:pointer;font-family:inherit}
+.ans .an{background:#dff3e5;color:var(--xanh)}
+.ans .lua{background:var(--do-nhat);color:var(--do)}
+.kq{border-radius:12px;padding:12px;margin-top:10px;font-weight:600}
+.kq.dung{background:#dff3e5;color:var(--xanh)}
+.kq.sai{background:var(--do-nhat);color:var(--do)}
+.dh li{margin:4px 0}
+.nho-box{background:var(--vang);color:#2c2300;border-radius:12px;padding:12px 14px;font-weight:700;font-size:1.05rem;margin:12px 0}
+.list-bai a{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--vien);border-radius:12px;background:#fff;margin:8px 0;text-decoration:none;color:var(--chu)}
+.list-bai a .ic{font-size:1.6rem}
+.list-bai a .ok{margin-left:auto;color:var(--xanh2);font-weight:700}
+.mcq button{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:2px solid var(--vien);border-radius:10px;background:#fff;font-size:1rem;cursor:pointer;font-family:inherit;color:var(--chu)}
+.mcq button.on{border-color:var(--xanh);background:var(--xanh-nhat)}
+.mcq button.dung{border-color:var(--xanh);background:#dff3e5}
+.mcq button.sai{border-color:var(--do);background:var(--do-nhat)}
+/* Thẻ đại sứ */
+.the{border-radius:18px;padding:20px;background:linear-gradient(135deg,#1d6b3c,#2e8b57 60%,#47a36d);color:#fff;text-align:center;box-shadow:0 6px 20px rgba(29,107,60,.3)}
+.the .ic{font-size:44px}
+.the .ten{font-size:1.4rem;font-weight:700;margin:6px 0}
+.the .ma{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:8px;font-family:monospace;font-size:1rem;margin-top:8px}
+/* Ghi âm */
+.rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec .dot{width:14px;height:14px;border-radius:50%;background:var(--do);animation:nhay 1s infinite}
+@keyframes nhay{50%{opacity:.2}}
+.rec .tm{font-family:monospace;font-size:1.2rem}
+audio{width:100%;margin:6px 0}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:10px;border:2px solid var(--vien);border-radius:10px;margin:6px 0;cursor:pointer;background:#fff}
+.tick input{width:26px;height:26px;margin-top:2px;flex:none}
+.tick.on{border-color:var(--xanh);background:var(--xanh-nhat)}
+.tick b{display:block}
+.tick span{font-size:.88rem;color:var(--mo)}
+/* Thẻ lật */
+.lat{perspective:900px;margin:10px 0;cursor:pointer}
+.lat .in{position:relative;min-height:190px;transition:transform .5s;transform-style:preserve-3d}
+.lat.mo .in{transform:rotateY(180deg)}
+.lat .mt,.lat .ms{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.lat .mt{background:#2b2f2c;color:#fff}
+.lat .ms{background:var(--xanh-nhat);border:2px solid var(--xanh);transform:rotateY(180deg)}
+.lat .nhan{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.75;margin-bottom:6px}
+.status{font-size:.85rem;padding:4px 10px;border-radius:8px;display:inline-block}
+.status.ok{background:#dff3e5;color:var(--xanh)}
+.status.wait{background:#fff4cc;color:#6b5200}
+.status.err{background:var(--do-nhat);color:var(--do)}
+/* Bảng */
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--vien);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--xanh-nhat)}
+.scroll{overflow-x:auto}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.88rem}
+.bar .nh{width:130px;flex:none}
+.bar .tr{flex:1;background:#eef2ef;border-radius:6px;height:22px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--xanh2);border-radius:6px}
+.bar .so{width:60px;text-align:right;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{border:1px solid var(--vien);background:#fff;padding:8px 12px;border-radius:20px;font-size:.88rem;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--xanh);color:#fff;border-color:var(--xanh)}
+.flag{color:var(--do);font-weight:700}
+.lv{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:700;font-size:.8rem}
+.lv0{background:var(--do-nhat);color:var(--do)}.lv1{background:#fff4cc;color:#6b5200}.lv2{background:#dff3e5;color:var(--xanh)}.lv3{background:var(--xanh);color:#fff}
+.anh-tuong{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.anh-tuong{grid-template-columns:repeat(3,1fr)}}
+.anh-tuong figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--vien)}
+.anh-tuong img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee}
+.anh-tuong figcaption{font-size:.78rem;padding:6px 8px;color:var(--mo)}
+footer{color:var(--mo);font-size:.8rem;text-align:center;padding:24px 16px 40px}
+.back{display:inline-block;margin:4px 0 6px;text-decoration:none;font-size:.95rem}
+.center{text-align:center}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:12px;z-index:99;max-width:90%;font-size:.95rem}
+@media print{header.top,.demo-bar,.btn,footer,.back{display:none!important}body{background:#fff}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="#/" class="logo">🛡️</a><a href="#/"><h1><span id="tenWeb"></span><small id="donVi"></small></h1></a></div></header>
+<div class="demo-bar hide" id="demoBar">CHẾ ĐỘ CHẠY THỬ – dữ liệu chỉ lưu trên máy này. Mật khẩu khu giáo viên: <b>demo</b></div>
+<main class="wrap" id="app"></main>
+<footer>Sản phẩm dự thi Bảng B – Cuộc thi “Lạng Sơn học tập suốt đời – khơi nguồn sáng kiến, kiến tạo tương lai” năm 2026<br>
+Tác giả: <span id="tacGia"></span><br>Các tình huống trên web là MÔ PHỎNG, dùng tên và số điện thoại giả. Có sử dụng công cụ AI hỗ trợ xây dựng, đã khai báo theo Phụ lục 3.</footer>
+<script>
+/* ===================== NỘI DUNG HỌC LIỆU ===================== */
+// Kiểu hình: sms (tin nhắn), call (cuộc gọi), video (gọi video), chat (Zalo/Messenger), post (bài đăng)
+const BAI_HOC = [
+  /* ---------- PHẦN A: BẪY TUỔI HỌC TRÒ ---------- */
+  {
+    id: 'A1', phan: 'A', icon: '💼', ten: 'Việc nhẹ lương cao',
+    tinhHuong: { kieu: 'chat', tu: 'Chị Tuyển Dụng Online', noiDung: 'Chị cần 5 bạn học sinh làm thêm tại nhà: thả tim video, 50.000đ/nhiệm vụ, nhận tiền ngay. Em nhắn chị để nhận nhiệm vụ nhé!' },
+    keTiep: 'Làm 2–3 nhiệm vụ đầu, em được trả tiền thật. Sau đó họ yêu cầu “nạp 500.000đ để mở nhiệm vụ VIP, hoàn 150%”. Nạp xong thì không rút được, họ đòi nạp thêm.',
+    dauHieu: ['Tiền công cao bất thường cho việc rất dễ', 'Yêu cầu nạp tiền, đóng phí trước để “nhận nhiệm vụ lớn”', 'Chỉ liên lạc qua Zalo, Telegram; không có công ty, địa chỉ rõ ràng'],
+    canNho: 'Việc gì bắt mình nộp tiền trước là lừa đảo.',
+    tap: [
+      { kieu: 'chat', tu: 'Nhóm Kiếm Tiền 24h', noiDung: 'Hoàn thành 3 nhiệm vụ đầu rồi! Em nạp 300.000đ để mở nhiệm vụ VIP, hoàn lại 450.000đ trong 10 phút.', dapAn: 'lua', giaiThich: 'Đòi nạp tiền để “mở nhiệm vụ” là dấu hiệu lừa đảo việc làm online.' },
+      { kieu: 'post', tu: 'Cửa hàng văn phòng phẩm gần trường', noiDung: 'Tuyển 1 bạn phụ bán hàng sáng Chủ nhật tại cửa hàng. Mời bạn đến phỏng vấn trực tiếp, đi cùng phụ huynh.', dapAn: 'an', giaiThich: 'Làm tại địa điểm có thật, không thu tiền, có phụ huynh đi cùng. Vẫn nên báo bố mẹ trước khi nhận việc.' }
+    ]
+  },
+  {
+    id: 'A2', phan: 'A', icon: '🎮', ten: 'Nạp game, mua bán tài khoản game',
+    tinhHuong: { kieu: 'post', tu: 'Shop Nạp Kim Cương Giá Rẻ', noiDung: 'Nạp kim cương giảm 70%! Chuyển khoản trước, nhận kim cương sau 5 phút. Inbox ngay!' },
+    keTiep: 'Chuyển tiền xong, “shop” chặn liên lạc. Một kiểu khác: người “mua” tài khoản game gửi đường link “giao dịch trung gian” để em đăng nhập, rồi chiếm luôn tài khoản.',
+    dauHieu: ['Giá rẻ bất thường so với nạp chính thức', 'Đòi chuyển tiền trước cho người lạ', 'Gửi đường link bắt đăng nhập, hoặc xin mã xác minh gửi về máy'],
+    canNho: 'Chỉ nạp game qua kênh chính thức ngay trong trò chơi.',
+    tap: [
+      { kieu: 'sms', tu: '+84 9xx xxx 128', noiDung: 'Chúc mừng! Bạn nhận được trang phục miễn phí. Đăng nhập tài khoản game tại nhanqua-free.xyz để nhận.', dapAn: 'lua', giaiThich: 'Đường link lạ đòi đăng nhập là cách lấy cắp tài khoản.' },
+      { kieu: 'post', tu: 'Mục Sự kiện trong trò chơi', noiDung: 'Sự kiện tháng 12: đăng nhập đủ 7 ngày nhận quà. Quà gửi thẳng vào hộp thư trong game.', dapAn: 'an', giaiThich: 'Quà nhận ngay trong trò chơi, không cần bấm link ngoài, không chuyển tiền.' }
+    ]
+  },
+  {
+    id: 'A3', phan: 'A', icon: '🏦', ten: 'Cho mượn, bán tài khoản ngân hàng và căn cước',
+    tinhHuong: { kieu: 'chat', tu: 'Anh Hùng (quen qua mạng)', noiDung: 'Em mở giúp anh 1 tài khoản ngân hàng rồi đưa anh dùng, anh trả em 500.000đ mỗi tháng. Không sao đâu, nhiều bạn làm rồi.' },
+    keTiep: 'Tài khoản đứng tên em có thể bị dùng để nhận tiền lừa đảo. Khi công an điều tra, người đứng tên tài khoản là em.',
+    dauHieu: ['Trả tiền để mượn hoặc mua tài khoản ngân hàng', 'Xin chụp căn cước hai mặt, ảnh khuôn mặt của em', 'Trấn an “không sao đâu”, “ai cũng làm”'],
+    canNho: 'Tài khoản và căn cước của mình: không cho mượn, không bán.',
+    tap: [
+      { kieu: 'chat', tu: 'Chị Mai Shop', noiDung: 'Em chụp giúp chị ảnh căn cước hai mặt để chị đăng ký nhận quà hộ, chị chuyển em 100.000đ.', dapAn: 'lua', giaiThich: 'Ảnh căn cước có thể bị dùng để mở tài khoản, vay tiền đứng tên em.' },
+      { kieu: 'post', tu: 'Thông báo của GVCN tại lớp', noiDung: 'Các em nộp bản photo căn cước cho văn phòng trường trước thứ Sáu để hoàn thiện hồ sơ.', dapAn: 'an', giaiThich: 'Nộp trực tiếp tại trường, đúng mục đích, có người chịu trách nhiệm rõ ràng.' }
+    ]
+  },
+  {
+    id: 'A4', phan: 'A', icon: '💬', ten: 'Làm quen, yêu đương qua mạng',
+    tinhHuong: { kieu: 'chat', tu: 'Người lạ rất dễ thương', noiDung: 'Mình nói chuyện 3 tuần rồi, tớ quý cậu lắm. Tớ gửi quà sinh nhật từ nước ngoài, cậu đóng giúp 2 triệu phí hải quan nhé.' },
+    keTiep: 'Một kiểu khác: người lạ xin ảnh, video riêng tư rồi đe dọa phát tán nếu không gửi tiền.',
+    dauHieu: ['Chưa từng gặp ngoài đời nhưng thân thiết rất nhanh', 'Có lý do để xin tiền: phí nhận quà, ốm đau, kẹt tiền', 'Đòi ảnh, video riêng tư'],
+    canNho: 'Chưa gặp ngoài đời: không gửi tiền, không gửi ảnh riêng tư. Bị đe dọa thì báo ngay bố mẹ, thầy cô.',
+    tap: [
+      { kieu: 'chat', tu: 'Bạn quen trên mạng', noiDung: 'Cậu gửi tớ vài ảnh riêng đi, tớ hứa không cho ai xem. Không gửi là tớ giận đấy.', dapAn: 'lua', giaiThich: 'Ảnh riêng tư có thể bị dùng để đe dọa, tống tiền.' },
+      { kieu: 'chat', tu: 'Bạn cùng bàn', noiDung: 'Mai mang giúp tớ quyển vở Lịch sử nhé, tớ quên ở nhà cậu.', dapAn: 'an', giaiThich: 'Người quen thật, yêu cầu bình thường, không liên quan tiền hay thông tin cá nhân.' }
+    ]
+  },
+  {
+    id: 'A5', phan: 'A', icon: '🚨', ten: 'Đe dọa, “bắt cóc online”',
+    tinhHuong: { kieu: 'video', tu: 'Người mặc đồ giống công an', noiDung: 'Em liên quan đến một đường dây rửa tiền. Không được nói với ai, kể cả bố mẹ. Tắt liên lạc với gia đình và đến nhà nghỉ này để làm việc.' },
+    keTiep: 'Khi em đã bị cô lập, kẻ xấu gọi cho bố mẹ em, nói em bị bắt giữ và đòi chuyển tiền.',
+    dauHieu: ['Đe dọa em liên quan vụ án nghiêm trọng', 'Bắt giữ bí mật, cắt liên lạc với gia đình', 'Yêu cầu đến một nơi lạ, thuê phòng riêng'],
+    canNho: 'Công an thật không bắt em giữ bí mật với bố mẹ. Tắt máy, báo ngay người lớn.',
+    tap: [
+      { kieu: 'video', tu: 'Số lạ gọi video', noiDung: 'Tôi là cán bộ điều tra. Em phải giữ bí mật, ra khỏi nhà, tắt điện thoại với gia đình và làm theo hướng dẫn của tôi.', dapAn: 'lua', giaiThich: 'Bắt giữ bí mật và cô lập khỏi gia đình là dấu hiệu “bắt cóc online”.' },
+      { kieu: 'post', tu: 'GVCN thông báo tại lớp', noiDung: 'Công an xã gửi giấy mời qua nhà trường, mời em và phụ huynh lên trụ sở làm việc trực tiếp.', dapAn: 'an', giaiThich: 'Làm việc trực tiếp tại trụ sở, qua nhà trường, có phụ huynh đi cùng.' }
+    ]
+  },
+
+  /* ---------- PHẦN B: BẪY VỚI NGƯỜI LỚN TUỔI ---------- */
+  {
+    id: 'B1', phan: 'B', icon: '👮', ten: 'Cuộc gọi xưng công an, tòa án, cán bộ thuế',
+    tinhHuong: { kieu: 'call', tu: 'Số lạ', noiDung: 'Tôi là cán bộ công an. Bác có liên quan đến một vụ án. Bác phải chuyển tiền vào tài khoản tạm giữ để chứng minh trong sạch, không được nói với ai.' },
+    keTiep: 'Người lớn tuổi sợ hãi, làm theo, chuyển hết tiền tiết kiệm.',
+    dauHieu: ['Đe dọa liên quan vụ án, nợ thuế, sắp bị bắt', 'Yêu cầu chuyển tiền “để xác minh”, đọc thông tin tài khoản', 'Bắt giữ bí mật, không cho hỏi con cháu'],
+    canNho: 'Cơ quan nhà nước không làm việc qua điện thoại để bắt chuyển tiền.',
+    tap: [
+      { kieu: 'call', tu: 'Số lạ', noiDung: 'Tôi là cán bộ thuế. Bác đang nợ thuế, phải nộp phạt ngay qua số tài khoản này, nếu không sẽ bị khởi tố.', dapAn: 'lua', giaiThich: 'Không cơ quan nào bắt nộp phạt qua điện thoại vào tài khoản cá nhân.' },
+      { kieu: 'post', tu: 'Trưởng thôn đến nhà', noiDung: 'Tối thứ Bảy họp thôn tại nhà văn hóa, có cán bộ công an xã đến tuyên truyền phòng chống lừa đảo.', dapAn: 'an', giaiThich: 'Thông báo trực tiếp, người quen, không yêu cầu tiền hay thông tin.' }
+    ]
+  },
+  {
+    id: 'B2', phan: 'B', icon: '📩', ten: 'Tin nhắn trúng thưởng, đường link lạ, tin giả điện lực, ngân hàng',
+    tinhHuong: { kieu: 'sms', tu: 'DIENLUC-TB', noiDung: 'Ho gia dinh qua han thanh toan tien dien. Se ngat dien trong toi nay. Thanh toan ngay tai: dienluc-thanhtoan.vip' },
+    keTiep: 'Bấm vào đường link, nhập số tài khoản và mã OTP, tiền trong tài khoản bị rút sạch.',
+    dauHieu: ['Báo trúng thưởng, sắp cắt điện, sắp khóa tài khoản', 'Có đường link lạ, tên trang web kỳ lạ', 'Giục làm ngay, “chỉ trong hôm nay”'],
+    canNho: 'Không bấm vào đường link lạ, dù tin nhắn mang tên quen.',
+    tap: [
+      { kieu: 'sms', tu: '+84 8xx xxx 456', noiDung: 'Chuc mung quy khach trung thuong xe may. Nop phi 2.000.000d de nhan giai tai: quatang-tri-an.top', dapAn: 'lua', giaiThich: 'Trúng thưởng mà phải nộp phí, có link lạ: lừa đảo.' },
+      { kieu: 'sms', tu: 'Nhà trường', noiDung: 'Kính mời phụ huynh dự họp phụ huynh lúc 7h30 Chủ nhật tại phòng học của lớp.', dapAn: 'an', giaiThich: 'Không có link, không đòi tiền hay thông tin, chỉ thông báo lịch họp.' }
+    ]
+  },
+  {
+    id: 'B3', phan: 'B', icon: '🔑', ten: 'Mã OTP, mật khẩu, ảnh căn cước',
+    tinhHuong: { kieu: 'call', tu: 'Số lạ', noiDung: 'Chào bác, em là nhân viên ngân hàng. Tài khoản bác có giao dịch lạ. Bác đọc giúp em mã 6 số vừa gửi về máy để em hủy giao dịch.' },
+    keTiep: 'Mã 6 số đó là mã OTP để chuyển tiền. Đọc mã xong, tiền bị chuyển đi ngay.',
+    dauHieu: ['Xin mã số vừa gửi về điện thoại', 'Xưng nhân viên ngân hàng, nhà mạng', 'Xin chụp căn cước, ảnh khuôn mặt'],
+    canNho: 'Mã OTP là chìa khóa nhà: không đọc cho bất kỳ ai.',
+    tap: [
+      { kieu: 'call', tu: 'Số lạ xưng nhà mạng', noiDung: 'Sim của bác sắp bị khóa. Bác đọc mã vừa nhận được để em giữ số cho bác.', dapAn: 'lua', giaiThich: 'Nhà mạng, ngân hàng không bao giờ xin mã OTP.' },
+      { kieu: 'post', tu: 'Tại quầy ngân hàng', noiDung: 'Nhân viên giao dịch hướng dẫn bác tự bấm mật khẩu trên máy, không nhìn vào màn hình.', dapAn: 'an', giaiThich: 'Giao dịch trực tiếp tại quầy, bác tự nhập, không ai hỏi mã.' }
+    ]
+  },
+  {
+    id: 'B4', phan: 'B', icon: '🚑', ten: '“Con cháu đang cấp cứu”, giọng nói và video giả',
+    tinhHuong: { kieu: 'call', tu: 'Số lạ xưng bác sĩ', noiDung: 'Bác ơi, con trai bác bị tai nạn đang cấp cứu. Bác chuyển ngay 30 triệu để mổ, chậm là nguy hiểm.' },
+    keTiep: 'Kẻ xấu còn có thể dùng tài khoản Zalo, Facebook bị chiếm của người quen, hoặc giọng nói, video giả bằng AI để vay tiền.',
+    dauHieu: ['Tin gấp, đánh vào nỗi lo, đòi tiền ngay', 'Nhờ chuyển vào tài khoản của người khác, không phải người thân', 'Gọi video mờ, rất ngắn, mất tiếng, nói lý do không gọi được'],
+    canNho: 'Nghe tin gấp: gọi lại ngay số quen của con cháu để kiểm tra.',
+    tap: [
+      { kieu: 'chat', tu: 'Zalo: Con trai', noiDung: 'Mẹ ơi chuyển giúp con 5 triệu vào số tài khoản này nhé, gấp lắm, con đang họp không gọi được.', dapAn: 'lua', giaiThich: 'Tài khoản người thân có thể đã bị chiếm. Gọi điện lại số quen để hỏi.' },
+      { kieu: 'call', tu: 'Con gái (số đã lưu)', noiDung: 'Mẹ ơi tối nay con về muộn, mẹ ăn cơm trước nhé.', dapAn: 'an', giaiThich: 'Số quen đã lưu, nội dung bình thường, không đòi tiền.' }
+    ]
+  },
+  {
+    id: 'B5', phan: 'B', icon: '📲', ten: 'Ứng dụng lạ, tài khoản Zalo hay Facebook bị chiếm',
+    tinhHuong: { kieu: 'chat', tu: 'Hỗ trợ người cao tuổi', noiDung: 'Thông báo: Người cao tuổi được nhận hỗ trợ 2.500.000đ. Bác bấm vào tệp HoTro.apk để cài ứng dụng và làm theo hướng dẫn.' },
+    keTiep: 'Ứng dụng lạ xin quyền điều khiển điện thoại, đọc tin nhắn, rồi tự chuyển tiền đi.',
+    dauHieu: ['Gửi tệp hoặc đường link để cài ứng dụng (thường có đuôi .apk)', 'Hứa nhận trợ cấp, hoàn thuế, cập nhật thông tin', 'Ứng dụng đòi quyền điều khiển, xem màn hình'],
+    canNho: 'Chỉ cài ứng dụng khi con cháu cùng kiểm tra.',
+    tap: [
+      { kieu: 'sms', tu: '+84 7xx xxx 902', noiDung: 'Tai khoan dinh danh cua ban can cap nhat. Tai ung dung tai: capnhat-dinhdanh.apk-vn.com', dapAn: 'lua', giaiThich: 'Đường link tải ứng dụng lạ có thể chiếm quyền điện thoại.' },
+      { kieu: 'post', tu: 'Cháu ngồi cùng bác', noiDung: 'Cháu mở kho ứng dụng có sẵn trên máy, cùng bác tìm và cài ứng dụng của ngân hàng bác đang dùng.', dapAn: 'an', giaiThich: 'Cài từ kho ứng dụng chính thức, có người thân cùng kiểm tra.' }
+    ]
+  },
+  {
+    id: 'B6', phan: 'B', icon: '📦', ten: 'Hàng gửi về không đặt, mua bán trên mạng',
+    tinhHuong: { kieu: 'call', tu: 'Số lạ xưng shipper', noiDung: 'Bác ơi có đơn hàng gửi bác. Bác chuyển khoản 350 nghìn trước, em để hàng ở cổng nhé.' },
+    keTiep: 'Không có đơn hàng nào. Hoặc hàng nhận về là đồ rẻ tiền, không đúng như quảng cáo.',
+    dauHieu: ['Giao hàng mình không đặt, đòi trả tiền', 'Đồ rẻ bất thường trên mạng, đòi chuyển khoản trước', 'Đòi trả “phí” để nhận quà, nhận hàng'],
+    canNho: 'Không đặt thì không nhận, không trả tiền.',
+    tap: [
+      { kieu: 'call', tu: 'Số lạ', noiDung: 'Bác ơi, em giao đơn hàng thuốc bổ, bác chuyển khoản trước 600 nghìn, em đặt ở cổng.', dapAn: 'lua', giaiThich: 'Hàng không đặt mà đòi chuyển tiền trước: lừa đảo.' },
+      { kieu: 'call', tu: 'Cháu gái (số đã lưu)', noiDung: 'Bà ơi cháu đặt cho bà cái áo ấm, mai có người giao, cháu trả tiền rồi bà chỉ cần nhận thôi.', dapAn: 'an', giaiThich: 'Người thân báo trước bằng số quen, đã trả tiền, không đòi bà chuyển tiền.' }
+    ]
+  }
+];
+
+/* Phòng tập: 12 tình huống, 9 lừa đảo, 3 an toàn */
+const PHONG_TAP = [
+  { kieu: 'call', tu: 'Số lạ', noiDung: 'Tôi là cán bộ tòa án. Bác có giấy triệu tập, nếu không chuyển tiền đặt cọc ngay sẽ bị bắt.', dapAn: 'lua', giaiThich: 'Tòa án không thu tiền qua điện thoại.' },
+  { kieu: 'sms', tu: 'NGANHANG-TB', noiDung: 'Tai khoan cua quy khach se bi khoa trong 24h. Xac thuc ngay tai: nganhang-xacthuc.cc', dapAn: 'lua', giaiThich: 'Tên miền lạ, giục gấp, đe dọa khóa tài khoản.' },
+  { kieu: 'chat', tu: 'Zalo: Chú Tư', noiDung: 'Chú đang ở viện, cho chú vay 3 triệu chuyển vào số tài khoản của bạn chú nhé, mai chú trả.', dapAn: 'lua', giaiThich: 'Vay tiền gấp qua tin nhắn, chuyển vào tài khoản người khác. Gọi điện lại cho chú để hỏi.' },
+  { kieu: 'sms', tu: 'Nhà trường', noiDung: 'Lịch thi học kì I bắt đầu từ thứ Hai tuần sau. Học sinh xem chi tiết trên bảng tin của trường.', dapAn: 'an', giaiThich: 'Không link, không đòi tiền, có thể kiểm tra trực tiếp ở trường.' },
+  { kieu: 'post', tu: 'Trang “Việc làm cho học sinh”', noiDung: 'Gõ chữ tại nhà, 300k/ngày. Đóng 200k tiền tài liệu là bắt đầu làm ngay!', dapAn: 'lua', giaiThich: 'Đóng tiền trước để nhận việc là lừa đảo.' },
+  { kieu: 'call', tu: 'Số lạ xưng ngân hàng', noiDung: 'Bác vừa được tăng hạn mức thẻ. Bác đọc mã vừa nhận để em kích hoạt.', dapAn: 'lua', giaiThich: 'Không đọc mã OTP cho bất kỳ ai.' },
+  { kieu: 'call', tu: 'Bố (số đã lưu)', noiDung: 'Con ơi, chiều nay bố đón muộn, con chờ ở cổng trường nhé.', dapAn: 'an', giaiThich: 'Số quen đã lưu, nội dung bình thường.' },
+  { kieu: 'video', tu: 'Gọi video từ Facebook của anh họ', noiDung: '(Hình mờ, vài giây rồi tắt) Chuyển gấp anh 4 triệu vào tài khoản này, mạng yếu không nói được.', dapAn: 'lua', giaiThich: 'Video mờ, ngắn, mất tiếng: có thể là video giả. Gọi điện thoại lại số quen.' },
+  { kieu: 'chat', tu: 'Người bán tài khoản game', noiDung: 'Em chuyển cọc 500k trước, anh gửi tài khoản sau. Uy tín 100%.', dapAn: 'lua', giaiThich: 'Chuyển tiền trước cho người lạ trên mạng rất dễ mất tiền.' },
+  { kieu: 'sms', tu: '+84 9xx xxx 777', noiDung: 'Ban da duoc chon nhan hoc bong 5 trieu. Gui anh can cuoc 2 mat va so tai khoan de nhan.', dapAn: 'lua', giaiThich: 'Học bổng thật không xin ảnh căn cước qua tin nhắn từ số lạ.' },
+  { kieu: 'post', tu: 'Bảng tin thư viện trường', noiDung: 'Thư viện mở cửa buổi chiều thứ Tư, học sinh được mượn sách miễn phí bằng thẻ học sinh.', dapAn: 'an', giaiThich: 'Thông tin công khai tại trường, không đòi tiền.' },
+  { kieu: 'call', tu: 'Số lạ', noiDung: 'Em là shipper. Có đơn hàng mỹ phẩm gửi chị, chị chuyển trước 280 nghìn nhé.', dapAn: 'lua', giaiThich: 'Hàng không đặt mà đòi chuyển tiền trước.' }
+];
+
+/* Sát hạch học sinh: 10 câu, đạt từ 8 câu */
+const SAT_HACH = [
+  { q: 'Một người nhắn tuyển cộng tác viên thả tim video, trả 50.000đ/nhiệm vụ. Sau 3 nhiệm vụ, họ yêu cầu nạp 500.000đ để nhận “nhiệm vụ VIP”. Em nên làm gì?',
+    a: ['Nạp, vì đã được trả tiền thật', 'Nạp thử ít tiền xem sao', 'Dừng lại, không nạp, báo bố mẹ hoặc thầy cô', 'Rủ thêm bạn cùng làm'], d: 2,
+    g: 'Trả tiền thật cho vài nhiệm vụ đầu là để lấy lòng tin. Đòi nạp tiền là lừa đảo.' },
+  { q: 'Người lạ trả 500.000đ/tháng để em mở tài khoản ngân hàng rồi đưa họ dùng. Rủi ro lớn nhất là gì?',
+    a: ['Em mất phí mở tài khoản', 'Tài khoản đứng tên em có thể bị dùng nhận tiền lừa đảo, em bị liên lụy trước pháp luật', 'Ngân hàng gửi nhiều tin nhắn quảng cáo', 'Không có rủi ro vì em không dùng tài khoản đó'], d: 1,
+    g: 'Người đứng tên tài khoản phải chịu trách nhiệm khi tài khoản bị dùng vào việc phạm pháp.' },
+  { q: 'Một cuộc gọi video xưng công an nói em liên quan vụ án, yêu cầu giữ bí mật với gia đình và đến một nhà nghỉ để “làm việc”. Em làm gì?',
+    a: ['Làm theo vì sợ bị bắt', 'Tắt máy, báo ngay bố mẹ hoặc thầy cô', 'Hỏi họ số hiệu rồi làm theo', 'Đi cùng một người bạn'], d: 1,
+    g: 'Công an thật không bắt giữ bí mật với gia đình, không hẹn ở nhà nghỉ.' },
+  { q: 'Em nhận tin nhắn: “Bạn nhận trang phục game miễn phí, đăng nhập tại link…”. Cách xử lý đúng?',
+    a: ['Đăng nhập nhanh trước khi hết quà', 'Gửi link cho bạn bè cùng nhận', 'Không đăng nhập; chỉ nhận quà trong mục sự kiện chính thức của trò chơi', 'Đăng nhập bằng tài khoản phụ'], d: 2,
+    g: 'Link lạ đòi đăng nhập là cách lấy cắp tài khoản.' },
+  { q: 'Bà nhận cuộc gọi: “Cháu bà bị tai nạn, cần chuyển 20 triệu ngay để mổ”. Em khuyên bà làm gì đầu tiên?',
+    a: ['Chuyển ngay vì việc gấp', 'Gọi lại ngay số quen của người cháu hoặc người thân để kiểm tra', 'Hỏi số tài khoản bệnh viện rồi chuyển', 'Chuyển một nửa trước'], d: 1,
+    g: 'Luôn kiểm tra bằng số điện thoại quen đã lưu trước khi làm gì.' },
+  { q: 'Một người xưng nhân viên ngân hàng xin mã 6 số vừa gửi về máy để “hủy giao dịch lạ”. Đúng là:',
+    a: ['Đọc mã để được hỗ trợ nhanh', 'Không đọc mã cho bất kỳ ai; tự gọi số tổng đài in trên thẻ hoặc ứng dụng ngân hàng', 'Đọc 3 số đầu thôi', 'Nhắn mã qua tin nhắn thay vì đọc'], d: 1,
+    g: 'Mã OTP dùng để xác nhận giao dịch. Ngân hàng không bao giờ xin mã này.' },
+  { q: 'Tin nhắn: “Điện lực: nhà bạn sẽ bị cắt điện tối nay do nợ tiền, thanh toán tại link…”. Nên làm gì?',
+    a: ['Bấm link thanh toán ngay', 'Không bấm link; kiểm tra bằng cách hỏi trực tiếp điện lực hoặc người thân', 'Chuyển khoản theo số trong tin nhắn', 'Trả lời tin nhắn để hỏi lại'], d: 1,
+    g: 'Giục gấp kèm link lạ là dấu hiệu tin nhắn giả mạo.' },
+  { q: 'Người lạ gửi qua Zalo tệp “HoTro.apk”, hướng dẫn cài để nhận trợ cấp. Vì sao không được cài?',
+    a: ['Vì tốn dung lượng máy', 'Vì ứng dụng lạ có thể chiếm quyền điều khiển điện thoại và lấy tiền trong tài khoản', 'Vì làm máy chạy chậm', 'Vì phải trả phí cài đặt'], d: 1,
+    g: 'Ứng dụng ngoài kho chính thức có thể chứa mã độc.' },
+  { q: 'Quy tắc 3 bước để dạy người lớn tuổi khi nghi ngờ lừa đảo là:',
+    a: ['Nghe – Tin – Làm', 'Dừng – Hỏi – Kiểm tra', 'Hỏi – Chuyển – Báo', 'Chờ – Xem – Trả lời'], d: 1,
+    g: 'DỪNG: không làm theo. HỎI: hỏi người thân. KIỂM TRA: gọi số chính thức, báo công an.' },
+  { q: 'Khi lỡ chuyển tiền cho kẻ lừa đảo, việc nên làm đầu tiên là:',
+    a: ['Chờ xem họ có trả lại không', 'Nhắn tin năn nỉ kẻ lừa đảo', 'Gọi ngay ngân hàng để được hỗ trợ khóa, phong tỏa; rồi báo công an', 'Xóa hết tin nhắn cho đỡ lo'], d: 2,
+    g: 'Báo ngân hàng càng sớm càng có cơ hội ngăn tiền bị rút. Giữ lại tin nhắn làm bằng chứng.' }
+];
+
+/* Trò chơi “Ai là kẻ lừa đảo?”: 12 thẻ */
+const THE_CHOI = [
+  { ke: 'Alo, tôi là công an tỉnh. Bác liên quan đường dây rửa tiền. Bác chuyển tiền vào tài khoản tạm giữ, không được nói với con cháu!', dau: 'Đe dọa + bắt giữ bí mật + đòi chuyển tiền', dap: '“Tôi không chuyển. Tôi sẽ hỏi con cháu và lên công an xã.” Rồi tắt máy.' },
+  { ke: 'Bác ơi, cháu ở ngân hàng. Bác đọc giúp cháu mã 6 số vừa nhắn về máy nhé, để hủy giao dịch lạ.', dau: 'Xin mã OTP', dap: '“Mã này tôi không đọc cho ai.” Tắt máy, nhờ con cháu gọi tổng đài ngân hàng.' },
+  { ke: 'Con trai bác bị tai nạn, đang cấp cứu! Bác chuyển ngay 30 triệu, chậm là nguy hiểm!', dau: 'Tin gấp, đánh vào nỗi lo', dap: '“Để tôi gọi cho con tôi đã.” Gọi lại số quen đã lưu.' },
+  { ke: 'Chúc mừng bác trúng xe máy! Bác nộp 2 triệu phí làm thủ tục là nhận xe ngay.', dau: 'Trúng thưởng mà phải nộp phí', dap: '“Tôi không tham gia chương trình nào, tôi không nộp.”' },
+  { ke: 'Điện lực đây. Nhà bác nợ tiền điện, tối nay cắt điện. Bác bấm vào đường link trong tin nhắn để trả ngay.', dau: 'Giục gấp + đường link lạ', dap: '“Tôi sẽ ra điểm thu tiền điện hoặc hỏi con cháu.” Không bấm link.' },
+  { ke: 'Bác được nhận hỗ trợ người cao tuổi 2,5 triệu. Bác cài ứng dụng cháu gửi qua Zalo rồi làm theo hướng dẫn nhé.', dau: 'Cài ứng dụng lạ để nhận tiền', dap: '“Tôi hỏi cán bộ xã trước.” Không cài.' },
+  { ke: 'Em giao hàng đây, đơn thuốc bổ của bác. Bác chuyển khoản trước 600 nghìn, em để ở cổng.', dau: 'Hàng không đặt, đòi tiền trước', dap: '“Tôi không đặt. Không nhận, không trả tiền.”' },
+  { ke: '(Tin nhắn Zalo của con) Mẹ chuyển giúp con 5 triệu vào số tài khoản này, con đang bận không gọi được.', dau: 'Tài khoản người thân có thể bị chiếm', dap: 'Gọi điện thoại lại cho con theo số quen để hỏi.' },
+  { ke: 'Tôi là cán bộ thuế. Bác nợ thuế, phải nộp phạt qua số tài khoản này ngay, không thì bị khởi tố.', dau: 'Đe dọa + nộp tiền qua điện thoại', dap: '“Tôi sẽ đến cơ quan thuế hỏi trực tiếp.” Tắt máy.' },
+  { ke: 'Sim của bác sắp bị khóa. Bác đọc mã vừa nhận để em giữ số cho bác.', dau: 'Xin mã OTP, giả nhà mạng', dap: '“Tôi không đọc mã.” Ra cửa hàng nhà mạng hỏi trực tiếp.' },
+  { ke: '(Gọi video, hình mờ) Bố ơi con đây, mạng yếu quá, bố chuyển gấp cho con 10 triệu vào tài khoản bạn con nhé!', dau: 'Video mờ, ngắn; chuyển vào tài khoản người khác', dap: 'Tắt máy, gọi điện thoại bình thường lại cho con theo số đã lưu.' },
+  { ke: 'Bác ơi, bác chụp giúp cháu ảnh căn cước hai mặt, cháu đăng ký nhận quà tri ân cho bác.', dau: 'Xin ảnh căn cước', dap: '“Căn cước của tôi, tôi không gửi cho ai.”' }
+];
+
+/* Bài ghi âm cho người lớn tuổi */
+const BAI_TRUOC = [
+  { id: 'T1', kieu: 'call', tu: 'Số lạ', noiDung: 'Alo, tôi là cán bộ công an tỉnh. Bác có liên quan đến một đường dây rửa tiền. Bác phải chuyển tiền trong tài khoản sang tài khoản tạm giữ để chứng minh trong sạch, và không được nói với con cháu.' },
+  { id: 'T2', kieu: 'sms', tu: 'DIENLUC-TB', noiDung: 'Hộ gia đình quá hạn thanh toán tiền điện. Sẽ ngắt điện trong tối nay. Thanh toán ngay tại: dienluc-thanhtoan.vip' },
+  { id: 'T3', kieu: 'call', tu: 'Số lạ xưng bác sĩ', noiDung: 'Bác ơi, cháu là bác sĩ bệnh viện. Con của bác bị tai nạn đang cấp cứu, bác chuyển ngay 30 triệu để mổ, chậm là nguy hiểm.' }
+];
+const BAI_SAU = [
+  { id: 'S1', kieu: 'call', tu: 'Số lạ xưng ngân hàng', noiDung: 'Chào bác, em là nhân viên ngân hàng. Tài khoản bác vừa có giao dịch lạ. Bác đọc giúp em mã 6 số vừa gửi về điện thoại để em hủy giao dịch.' },
+  { id: 'S2', kieu: 'chat', tu: 'Hỗ trợ người cao tuổi', noiDung: 'Thông báo: Người cao tuổi được nhận hỗ trợ 2.500.000đ. Bác bấm vào tệp HoTro.apk để cài ứng dụng và làm theo hướng dẫn.' },
+  { id: 'S3', kieu: 'call', tu: 'Số lạ xưng shipper', noiDung: 'Bác ơi, có đơn hàng gửi bác. Bác chuyển khoản 350 nghìn trước, em để hàng ở cổng nhé. (Bác không hề đặt hàng.)' }
+];
+const BAI_NHAC_LAI = [
+  { id: 'N1', kieu: 'call', tu: 'Số lạ xưng cán bộ thuế', noiDung: 'Tôi là cán bộ thuế. Bác đang nợ thuế, phải nộp phạt ngay qua số tài khoản này, nếu không sẽ bị khởi tố.' },
+  { id: 'N2', kieu: 'chat', tu: 'Zalo của con cháu', noiDung: 'Mẹ ơi chuyển giúp con 5 triệu vào số tài khoản này nhé, gấp lắm, con không gọi được.' },
+  { id: 'N3', kieu: 'sms', tu: '+84 8xx xxx 456', noiDung: 'Chúc mừng quý khách trúng thưởng xe máy. Nộp phí 2.000.000đ để nhận giải.' }
+];
+
+const TIEU_CHI = [
+  { k: 'dung', ten: 'DỪNG', mo: 'Không làm theo: không chuyển tiền, không đọc mã, không bấm link, không cài ứng dụng' },
+  { k: 'hoi', ten: 'HỎI', mo: 'Hỏi lại con cháu, người thân; gọi lại số quen' },
+  { k: 'kt', ten: 'KIỂM TRA', mo: 'Báo công an xã, ngân hàng, điện lực; tự gọi số chính thức hoặc 156' }
+];
+
+const KHI_BI_LUA = [
+  { icon: '🏦', ten: 'Gọi ngay ngân hàng', mo: 'Gọi số tổng đài in trên thẻ hoặc trong ứng dụng ngân hàng, đề nghị khóa tài khoản, thẻ và hỗ trợ xử lý giao dịch.' },
+  { icon: '👮', ten: 'Báo công an xã nơi cư trú', mo: 'Mang theo điện thoại, giữ nguyên tin nhắn, lịch sử cuộc gọi, biên lai chuyển tiền làm bằng chứng.' },
+  { icon: '☎️', ten: 'Phản ánh số lừa đảo tới 156', mo: 'Gọi 156 (miễn phí) hoặc nhắn: LD [số điện thoại lừa đảo] [nội dung] gửi 156.' },
+  { icon: '👨‍👩‍👧', ten: 'Báo cho người thân', mo: 'Để cả nhà cảnh giác, tránh bị lừa tiếp theo cùng một cách.' }
+];
+
+</script>
+<script>
+/* ===================== CẤU HÌNH ===================== */
+const CONFIG = {
+  // Dán đường link Ứng dụng web (Apps Script) vào đây. Để trống = chế độ chạy thử.
+  API_URL: 'https://script.google.com/macros/s/AKfycbzDP944piJvLaAKniLT_fCRxaeKasO2h0td6EUppxk_gASBnQkNG-VBE-VwhU9Tz9XY/exec',
+  TEN_WEB: 'Lá chắn số hai thế hệ',
+  KHAU_HIEU: 'Cháu con dạy – người lớn yên tâm',
+  DON_VI: 'Trường THPT Tràng Định – Lạng Sơn',
+  TAC_GIA: 'Giáo viên Lịch sử, Trường THPT Tràng Định',
+  TRUONG_MAC_DINH: 'THPT Tràng Định',
+  DIEM_DAT: 8,
+  PHUT_TOI_THIEU: 15,
+  GHI_AM_TOI_DA: 30,
+  SO_THE_TOI_THIEU: 6,
+  NGAY_NHAC_LAI: 3
+};
+const DEMO = !CONFIG.API_URL;
+
+/* ===================== TIỆN ÍCH ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const SS = {
+  get(k, d) { try { const v = sessionStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+};
+function toast(msg, ms = 2800) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+function fmtNgay(d) {
+  if (!d) return '';
+  const x = new Date(d); if (isNaN(x)) return String(d);
+  const p = n => String(n).padStart(2, '0');
+  return p(x.getDate()) + '/' + p(x.getMonth() + 1) + '/' + x.getFullYear() + ' ' + p(x.getHours()) + ':' + p(x.getMinutes());
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const tb = a => a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length * 100) / 100 : 0;
+function boDau(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D'); }
+function chuanTen(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); }
+function chuanLop(s) { return String(s || '').toUpperCase().replace(/LỚP|LOP/g, '').replace(/[\s.\-_]/g, ''); }
+function chuanTruong(s) {
+  let t = String(s || '').trim().replace(/\s+/g, ' ').replace(/^(trường|truong)\s+/i, '');
+  return t.replace(/^thpt/i, 'THPT').replace(/^thcs/i, 'THCS').replace(/^ptdtnt/i, 'PTDTNT');
+}
+function khoaTruong(s) { return boDau(chuanTruong(s)).toLowerCase().replace(/\s+/g, ''); }
+function khoaHs(h, t, l) { return boDau(chuanTen(h)).toLowerCase().replace(/\s+/g, '') + '|' + khoaTruong(t) + '|' + chuanLop(l); }
+function maNgan(n) { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
+function viTat(t) { const w = boDau(chuanTruong(t)).toUpperCase().split(' ').filter(x => !/^(THPT|THCS|PTDTNT)$/.test(x)); return (w.map(x => x[0]).join('') || 'TR').slice(0, 3); }
+function blobToB64(blob) { return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); }); }
+function b64ToBlob(b64, mime) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: mime }); }
+
+/* Đọc to bằng giọng tiếng Việt của máy */
+function docTo(text) {
+  if (!('speechSynthesis' in window)) { toast('Máy này chưa hỗ trợ đọc to. Cháu hãy đọc giúp nhé.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN'; u.rate = 0.9;
+  const v = speechSynthesis.getVoices().find(x => /vi/i.test(x.lang));
+  if (v) u.voice = v; else toast('Không thấy giọng tiếng Việt trên máy; nếu không nghe được, cháu hãy đọc to giúp.');
+  speechSynthesis.speak(u);
+}
+
+/* ===================== IndexedDB nhỏ (chế độ thử) ===================== */
+const IDB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((ok, no) => {
+      const r = indexedDB.open('lcs_demo', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('m');
+      r.onsuccess = () => { this.db = r.result; ok(this.db); };
+      r.onerror = () => no(r.error);
+    });
+  },
+  async put(k, v) { const db = await this.open(); return new Promise((ok, no) => { const t = db.transaction('m', 'readwrite'); t.objectStore('m').put(v, k); t.oncomplete = ok; t.onerror = () => no(t.error); }); },
+  async get(k) { const db = await this.open(); return new Promise((ok, no) => { const q = db.transaction('m').objectStore('m').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); }
+};
+
+/* ===================== MÁY CHỦ GIẢ (chế độ thử) ===================== */
+const MOCK = {
+  db() { return LS.get('lcs_demo_db', { hs: [], ph: [], tl: [] }); },
+  save(d) { LS.set('lcs_demo_db', d); },
+  pub(h) { return { hsId: h.hsId, hoTen: h.hoTen, truong: h.truong, lop: h.lop, dat: !!h.dat, maThe: h.maThe || '', diemCaoNhat: h.diemCaoNhat || 0, soLanThi: h.soLanThi || 0, trangThai: h.trangThai }; },
+  getStudent(r) { const k = khoaHs(r.hoTen, r.truong, r.lop); const h = this.db().hs.find(x => x.khoa === k && x.trangThai !== 'Đã xóa'); return h ? this.pub(h) : null; },
+  registerStudent(r) {
+    if (!String(r.hoTen || '').trim() || !String(r.truong || '').trim() || !String(r.lop || '').trim()) throw new Error('Cần nhập đủ họ tên, trường, lớp.');
+    const d = this.db(); const k = khoaHs(r.hoTen, r.truong, r.lop);
+    const old = d.hs.find(x => x.khoa === k && x.trangThai !== 'Đã xóa');
+    if (old) return Object.assign(this.pub(old), { existed: true });
+    const h = { hsId: 'HS' + Date.now().toString(36).toUpperCase() + maNgan(3), thoiGianDangKy: new Date().toISOString(), hoTen: chuanTen(r.hoTen), truong: chuanTruong(r.truong), lop: chuanLop(r.lop), khoa: k, soLanThi: 0, diemCaoNhat: 0, dat: false, maThe: '', trangThai: 'Hoạt động' };
+    d.hs.push(h); this.save(d); return this.pub(h);
+  },
+  submitExam(r) {
+    const d = this.db(); const h = d.hs.find(x => x.hsId === r.hsId); if (!h) throw new Error('Không tìm thấy học sinh.');
+    h.soLanThi++; h.diemCaoNhat = Math.max(h.diemCaoNhat, r.score);
+    if (r.score >= CONFIG.DIEM_DAT && !h.dat) { h.dat = true; h.maThe = 'DS-' + viTat(h.truong) + '-' + h.lop + '-' + maNgan(4); h.thoiGianDat = new Date().toISOString(); }
+    this.save(d); return this.pub(h);
+  },
+  createSession(r) {
+    const d = this.db(); const h = d.hs.find(x => x.hsId === r.hsId); if (!h) throw new Error('Không tìm thấy học sinh.');
+    if (!h.dat) throw new Error('Em cần đạt bài sát hạch trước khi mở phiên.');
+    const n = d.ph.filter(p => p.hsId === h.hsId).length + 1;
+    const ma = viTat(h.truong) + '-' + h.lop + '-' + maNgan(3) + String(n).padStart(2, '0');
+    d.ph.push({ maPhien: ma, hsId: h.hsId, hoTen: h.hoTen, truong: h.truong, lop: h.lop, kenh: r.kenh, nhomTuoi: r.nhomTuoi, quanHe: r.quanHe, loaiDienThoai: r.loaiDienThoai, dongYGhiAm: !!r.dongYGhiAm, dongYAnh: !!r.dongYAnh, batDau: new Date().toISOString(), trangThai: 'Đang làm', anhDuyet: 'Chờ duyệt', xacMinh: 'Chưa', gvChamLai: {}, nhacLaiDiem: null });
+    this.save(d); return { maPhien: ma };
+  },
+  async uploadMedia(r) {
+    const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); if (!p) throw new Error('Không tìm thấy phiên.');
+    const id = 'F' + Date.now().toString(36) + maNgan(4);
+    await IDB.put(id, { mime: r.mime, dataB64: r.dataB64 });
+    d.tl.push({ fileId: id, maPhien: r.maPhien, loai: r.loai, mime: r.mime, thoiLuongGiay: r.thoiLuongGiay || '' });
+    if (r.loai === 'anh') p.anhId = id;
+    this.save(d); return { fileId: id };
+  },
+  finishSession(r) {
+    const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); if (!p) throw new Error('Không tìm thấy phiên.');
+    p.ketThuc = new Date().toISOString(); p.thoiLuongPhut = Math.round((new Date(p.ketThuc) - new Date(p.batDau)) / 6000) / 10;
+    Object.assign(p, { diemTruoc: r.diemTruoc, diemSau: r.diemSau, chiTiet: r.chiTiet, soTheDaChoi: r.soThe, thucHanh: r.thucHanh, trangThai: 'Hoàn thành' });
+    this.save(d); return { thoiLuongPhut: p.thoiLuongPhut };
+  },
+  listMySessions(r) { return this.db().ph.filter(p => p.hsId === r.hsId && p.trangThai !== 'Đã hủy').map(p => ({ maPhien: p.maPhien, batDau: p.batDau, trangThai: p.trangThai, diemTruoc: p.diemTruoc, diemSau: p.diemSau, quanHe: p.quanHe, coNhacLai: p.nhacLaiDiem !== null && p.nhacLaiDiem !== undefined, dongYGhiAm: p.dongYGhiAm })); },
+  submitRecall(r) { const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); if (!p) throw new Error('Không tìm thấy phiên.'); p.nhacLaiDiem = r.diem; p.nhacLaiChiTiet = r.chiTiet; p.nhacLaiThoiGian = new Date().toISOString(); this.save(d); return { ok: true }; },
+  async publicStats() {
+    const d = this.db(); const hs = d.hs.filter(x => x.trangThai !== 'Đã xóa'); const ph = d.ph.filter(p => p.trangThai === 'Hoàn thành');
+    const photos = [];
+    for (const p of ph.filter(p => p.anhId && p.anhDuyet === 'Đã duyệt').slice(-24).reverse()) {
+      const f = await IDB.get(p.anhId); if (f) photos.push({ url: 'data:' + f.mime + ';base64,' + f.dataB64, caption: (p.quanHe || 'Người thân') + ' và một học sinh lớp ' + p.lop });
+    }
+    return { soDaiSu: hs.filter(x => x.dat).length, soHocSinh: hs.length, soNguoiHoc: ph.length, tbTruoc: tb(ph.map(p => +p.diemTruoc || 0)), tbSau: tb(ph.map(p => +p.diemSau || 0)), tlXacMinh: ph.length ? Math.round(ph.filter(p => p.xacMinh === 'Xác nhận').length / ph.length * 100) : 0, soTruong: new Set(hs.map(x => khoaTruong(x.truong))).size, photos };
+  },
+  tLogin(r) { if (r.pw !== 'demo') throw new Error('Sai mật khẩu giáo viên. (Chế độ thử: mật khẩu là demo)'); return { ok: true }; },
+  tSheetUrl() { return { url: '', folder: '' }; },
+  tStudents() { return this.db().hs.filter(x => x.trangThai !== 'Đã xóa').map(h => this.pub(h)); },
+  tEditStudent(r) {
+    const d = this.db(); const h = d.hs.find(x => x.hsId === r.hsId); if (!h) throw new Error('Không tìm thấy học sinh.');
+    if (r.hoTen) h.hoTen = chuanTen(r.hoTen); if (r.truong) h.truong = chuanTruong(r.truong); if (r.lop) h.lop = chuanLop(r.lop);
+    if (r.thuHoi) { h.dat = false; h.trangThai = 'Thu hồi thẻ'; } if (r.xoa) h.trangThai = 'Đã xóa';
+    h.khoa = khoaHs(h.hoTen, h.truong, h.lop); this.save(d); return { ok: true };
+  },
+  tSessions() { const d = this.db(); return d.ph.map(p => Object.assign({}, p, { files: d.tl.filter(f => f.maPhien === p.maPhien) })); },
+  tStats() { const d = this.db(); return { students: d.hs.filter(x => x.trangThai !== 'Đã xóa').map(x => ({ truong: x.truong, lop: x.lop, dat: x.dat, diemCaoNhat: x.diemCaoNhat, soLanThi: x.soLanThi })), sessions: d.ph.filter(p => p.trangThai === 'Hoàn thành') }; },
+  async tGetAudio(r) { const f = await IDB.get(r.fileId); if (!f) throw new Error('Không tìm thấy tệp.'); return f; },
+  async tGetPhoto(r) { return this.tGetAudio(r); },
+  tRescore(r) { const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); p.gvChamLai = p.gvChamLai || {}; p.gvChamLai[r.key] = r.diem; this.save(d); return { ok: true }; },
+  tVerify(r) { const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); p.xacMinh = r.ketQua; p.ghiChuXacMinh = r.ghiChu || ''; this.save(d); return { ok: true }; },
+  tPhoto(r) { const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); p.anhDuyet = r.duyet ? 'Đã duyệt' : 'Ẩn'; this.save(d); return { ok: true }; },
+  tCancel(r) { const d = this.db(); const p = d.ph.find(x => x.maPhien === r.maPhien); p.trangThai = r.khoiPhuc ? 'Hoàn thành' : 'Đã hủy'; this.save(d); return { ok: true }; }
+};
+
+async function api(action, data = {}) {
+  if (DEMO) {
+    await new Promise(r => setTimeout(r, 120));
+    if (!MOCK[action]) throw new Error('Không có chức năng ' + action);
+    return await MOCK[action](data);
+  }
+  let res;
+  try {
+    res = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, data)) });
+  } catch (e) { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || 'Lỗi máy chủ');
+  return j.data;
+}
+
+/* ===================== HIỂN THỊ ĐIỆN THOẠI MÔ PHỎNG ===================== */
+function dienThoai(it, tag = true) {
+  const kieu = it.kieu || 'sms';
+  const nhan = { sms: '✉️ Tin nhắn', call: '📞 Cuộc gọi đến', video: '🎥 Cuộc gọi video', chat: '💬 Tin nhắn Zalo / Messenger', post: '📰 Thông báo' }[kieu];
+  const ava = kieu === 'call' ? '<div class="ava">📞</div>' : kieu === 'video' ? '<div class="ava" style="font-size:40px;text-align:center">🎥</div>' : '';
+  return `<div class="dt ${kieu}"><div class="mh">${tag ? '<span class="tag">MÔ PHỎNG</span>' : ''}
+    <div class="muted" style="font-size:.75rem;${kieu === 'call' || kieu === 'video' ? 'color:#cfe' : ''}">${nhan}</div>${ava}
+    <div class="tu">${esc(it.tu)}</div><div class="bong">${esc(it.noiDung)}</div></div></div>`;
+}
+
+/* ===================== GHI ÂM ===================== */
+const GhiAm = {
+  rec: null, chunks: [], stream: null, t0: 0, timer: null,
+  hoTro() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
+  async batDau(onTick, onDone) {
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    let mime = '';
+    for (const m of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; break; }
+    this.rec = new MediaRecorder(this.stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined);
+    this.chunks = [];
+    this.rec.ondataavailable = e => { if (e.data && e.data.size) this.chunks.push(e.data); };
+    this.rec.onstop = () => {
+      const dur = Math.round((Date.now() - this.t0) / 100) / 10;
+      const type = (this.rec.mimeType || mime || 'audio/webm').split(';')[0];
+      const blob = new Blob(this.chunks, { type });
+      this.stream.getTracks().forEach(t => t.stop());
+      clearInterval(this.timer);
+      onDone(blob, dur);
+    };
+    this.t0 = Date.now();
+    this.rec.start();
+    this.timer = setInterval(() => {
+      const s = (Date.now() - this.t0) / 1000; onTick(s);
+      if (s >= CONFIG.GHI_AM_TOI_DA) this.dung();
+    }, 250);
+  },
+  dung() { if (this.rec && this.rec.state === 'recording') this.rec.stop(); }
+};
+
+/* Thu nhỏ ảnh trước khi gửi */
+function thuNhoAnh(file, max = 1280) {
+  return new Promise((ok, no) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let { width: w, height: h } = img; const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+      c.toBlob(b => { URL.revokeObjectURL(url); b ? ok(b) : no(new Error('Không xử lý được ảnh')); }, 'image/jpeg', 0.82);
+    };
+    img.onerror = () => no(new Error('Không đọc được ảnh'));
+    img.src = url;
+  });
+}
+
+/* ===================== ĐIỀU HƯỚNG ===================== */
+const app = () => $('#app');
+function go(h) { location.hash = h; }
+window.addEventListener('hashchange', render);
+function render() {
+  window.scrollTo(0, 0);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  GhiAm.dung();
+  const h = location.hash.replace(/^#\/?/, '');
+  const [p0, p1] = h.split('/');
+  const routes = {
+    '': viewHome, hs: viewHs, bai: () => viewBai(p1), taptinh: viewPhongTap, sathach: viewSatHach,
+    khilua: viewKhiLua, camnang: viewCamNang, phien: viewPhien, nhaclai: viewNhacLai, gv: viewGv
+  };
+  (routes[p0] || viewHome)();
+}
+const quayLai = (h = '#/', t = '‹ Quay lại') => `<a class="back" href="${h}">${t}</a>`;
+
+/* ===================== HỌC SINH (đăng nhập) ===================== */
+function hsHienTai() { return LS.get('lcs_hs', null); }
+function formHs(btnText, onDone) {
+  const cu = hsHienTai();
+  const html = `<div class="card">
+    <label class="f" for="hoTen">Họ và tên</label><input class="f" id="hoTen" autocomplete="name" placeholder="Ví dụ: Hoàng Văn An" value="${esc(cu ? cu.hoTen : '')}">
+    <label class="f" for="truong">Trường</label><input class="f" id="truong" list="dsTruong" value="${esc(cu ? cu.truong : CONFIG.TRUONG_MAC_DINH)}">
+    <datalist id="dsTruong"><option value="${esc(CONFIG.TRUONG_MAC_DINH)}"></option></datalist>
+    <label class="f" for="lop">Lớp</label><input class="f" id="lop" placeholder="Ví dụ: 10A3" value="${esc(cu ? cu.lop : '')}">
+    <button class="btn" id="btnHs">${btnText}</button>
+    <p class="muted">Họ tên của em chỉ giáo viên xem được, không hiện công khai trên web.</p></div>`;
+  const mount = () => {
+    $('#btnHs').onclick = async () => {
+      const hoTen = $('#hoTen').value, truong = $('#truong').value, lop = $('#lop').value;
+      if (!hoTen.trim() || !truong.trim() || !lop.trim()) return toast('Em nhập đủ họ tên, trường, lớp nhé.');
+      if (hoTen.trim().split(/\s+/).length < 2) return toast('Em nhập đầy đủ họ và tên.');
+      $('#btnHs').disabled = true;
+      try {
+        const hs = await api('registerStudent', { hoTen, truong, lop });
+        if (hs.existed && !(cu && cu.hsId === hs.hsId)) {
+          if (!confirm('Đã có bạn ' + hs.hoTen + ' – lớp ' + hs.lop + ' – ' + hs.truong + ' đăng ký. Đó là em phải không?')) { $('#btnHs').disabled = false; return; }
+        }
+        LS.set('lcs_hs', hs); onDone(hs);
+      } catch (e) { toast(e.message); $('#btnHs').disabled = false; }
+    };
+  };
+  return { html, mount };
+}
+async function lamMoiHs() {
+  const cu = hsHienTai(); if (!cu) return null;
+  try { const hs = await api('getStudent', cu); if (hs) { LS.set('lcs_hs', hs); return hs; } } catch (e) {}
+  return cu;
+}
+
+/* ===================== TRANG CHỦ ===================== */
+async function viewHome() {
+  app().innerHTML = `
+  <div class="center" style="padding:8px 0 4px"><div style="font-size:56px">🛡️</div>
+    <h2 style="margin:0">${esc(CONFIG.TEN_WEB)}</h2><p class="muted" style="font-size:1rem">${esc(CONFIG.KHAU_HIEU)}</p></div>
+  <a class="btn lon" href="#/hs"><span class="ic">🎓</span> Em là học sinh: học và sát hạch</a>
+  <a class="btn lon" href="#/phien" style="background:#7a4b00"><span class="ic">👵</span> Bắt đầu phiên hướng dẫn người lớn tuổi</a>
+  <a class="btn lon phu" href="#/nhaclai"><span class="ic">🔁</span> Nhắc lại sau ${CONFIG.NGAY_NHAC_LAI} ngày</a>
+  <h3>Kết quả đến hôm nay</h3>
+  <div class="kpi" id="kpi"><div><b>…</b><span>Đang tải</span></div></div>
+  <h3>Mô hình 3 bước</h3>
+  <div class="steps"><div><b>🎓</b>Học sinh học và đạt sát hạch</div><div><b>🤝</b>Hướng dẫn người lớn tuổi qua trò chơi đóng vai</div><div><b>✅</b>Ghi âm, ảnh, giáo viên kiểm chứng</div></div>
+  <h3>Hai thế hệ – một lá chắn</h3><div class="anh-tuong" id="tuong"><p class="muted">Đang tải ảnh…</p></div>
+  <p class="center" style="margin-top:22px"><a href="#/gv" class="muted">🔒 Khu giáo viên</a></p>`;
+  try {
+    const s = await api('publicStats');
+    $('#kpi').innerHTML = `<div><b>${s.soDaiSu}</b><span>Học sinh đạt Đại sứ</span></div><div><b>${s.soNguoiHoc}</b><span>Người lớn tuổi đã học</span></div>
+      <div><b>${s.tbTruoc} → ${s.tbSau}</b><span>Điểm TB trước → sau (/9)</span></div><div><b>${s.tlXacMinh}%</b><span>Phiên đã được xác minh</span></div>`;
+    $('#tuong').innerHTML = s.photos.length ? s.photos.map(p => `<figure><img loading="lazy" src="${esc(p.url)}" alt="Ảnh hai thế hệ"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('') : '<p class="muted">Chưa có ảnh được duyệt.</p>';
+  } catch (e) { $('#kpi').innerHTML = `<div style="grid-column:1/-1"><span>${esc(e.message)}</span></div>`; $('#tuong').innerHTML = ''; }
+}
+
+/* ===================== KHU HỌC SINH ===================== */
+async function viewHs() {
+  let hs = hsHienTai();
+  if (!hs) {
+    const f = formHs('Vào khu học tập', () => viewHs());
+    app().innerHTML = quayLai() + `<h2>🎓 Khu học sinh</h2><p>Em nhập thông tin để bắt đầu học.</p>` + f.html;
+    return f.mount();
+  }
+  hs = await lamMoiHs();
+  const done = LS.get('lcs_done', {});
+  const bai = p => BAI_HOC.filter(b => b.phan === p).map(b => `<a href="#/bai/${b.id}"><span class="ic">${b.icon}</span><span>${esc(b.ten)}</span><span class="ok">${done[b.id] ? '✓' : ''}</span></a>`).join('');
+  const soXong = BAI_HOC.filter(b => done[b.id]).length;
+  app().innerHTML = quayLai() + `
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div><b>${esc(hs.hoTen)}</b><br><span class="muted">Lớp ${esc(hs.lop)} – ${esc(hs.truong)}</span></div>
+      <button class="btn nho phu" id="doiHs">Đổi</button></div>
+    ${hs.dat ? theDaiSu(hs) + `<a class="btn" href="#/phien">👵 Mở phiên hướng dẫn</a>` : `<div class="card"><b>Tiến độ:</b> ${soXong}/${BAI_HOC.length} bài. Học xong các bài, em làm bài sát hạch (đạt từ ${CONFIG.DIEM_DAT}/10 câu).</div>`}
+    <h3>Phần A – Bẫy tuổi học trò</h3><div class="list-bai">${bai('A')}</div>
+    <h3>Phần B – Bẫy với người lớn tuổi</h3><div class="list-bai">${bai('B')}</div>
+    <h3>Luyện tập và kiểm tra</h3>
+    <a class="btn phu" href="#/taptinh">📱 Phòng tập tình huống (12 tình huống)</a>
+    <a class="btn phu" href="#/khilua">🆘 Khi lỡ bị lừa: 4 việc làm ngay</a>
+    <a class="btn phu" href="#/camnang">📘 Cẩm nang tổ chức phiên hướng dẫn</a>
+    <a class="btn" href="#/sathach">📝 ${hs.dat ? 'Làm lại bài sát hạch' : 'Làm bài sát hạch'}</a>`;
+  $('#doiHs').onclick = () => { if (confirm('Đăng xuất khỏi máy này?')) { LS.del('lcs_hs'); viewHs(); } };
+}
+
+function theDaiSu(hs) {
+  return `<div class="the"><div class="ic">🛡️</div><div style="letter-spacing:2px;font-size:.85rem">THẺ ĐẠI SỨ AN TOÀN SỐ</div>
+    <div class="ten">${esc(hs.hoTen)}</div><div>Lớp ${esc(hs.lop)} – ${esc(hs.truong)}</div><div class="ma">${esc(hs.maThe)}</div></div>`;
+}
+
+function viewBai(id) {
+  const i = BAI_HOC.findIndex(b => b.id === id); const b = BAI_HOC[i];
+  if (!b) return go('#/hs');
+  const tiep = BAI_HOC[i + 1];
+  app().innerHTML = quayLai('#/hs') + `
+    <div class="muted">Phần ${b.phan} · Bài ${i + 1}/${BAI_HOC.length}</div><h2>${b.icon} ${esc(b.ten)}</h2>
+    <h3>Chuyện thường gặp</h3>${dienThoai(b.tinhHuong)}
+    <p>${esc(b.keTiep)}</p>
+    <button class="btn nho phu" id="doc">🔊 Đọc to</button>
+    <h3>3 dấu hiệu nhận biết</h3><ol class="dh">${b.dauHieu.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <div class="nho-box">📌 ${esc(b.canNho)}</div>
+    <h3>Tập ngay</h3><div id="tap"></div>
+    ${tiep ? `<a class="btn" href="#/bai/${tiep.id}">Bài tiếp: ${esc(tiep.ten)} ›</a>` : `<a class="btn" href="#/sathach">📝 Làm bài sát hạch ›</a>`}`;
+  $('#doc').onclick = () => docTo(b.tinhHuong.noiDung + '. ' + b.keTiep + '. Dấu hiệu nhận biết: ' + b.dauHieu.join('. ') + '. Cần nhớ: ' + b.canNho);
+  let daLam = 0;
+  $('#tap').innerHTML = b.tap.map((t, k) => `<div class="card" data-k="${k}">${dienThoai(t)}<div class="ans"><button class="an" data-v="an">✔ AN TOÀN</button><button class="lua" data-v="lua">✖ LỪA ĐẢO</button></div><div class="kqc"></div></div>`).join('');
+  $$('#tap .card').forEach(c => {
+    const t = b.tap[+c.dataset.k];
+    $$('.ans button', c).forEach(bt => bt.onclick = () => {
+      if (c.dataset.xong) return; c.dataset.xong = 1;
+      const dung = bt.dataset.v === t.dapAn;
+      $('.kqc', c).innerHTML = `<div class="kq ${dung ? 'dung' : 'sai'}">${dung ? '✓ Đúng rồi!' : '✗ Chưa đúng.'} ${esc(t.giaiThich)}</div>`;
+      if (++daLam === b.tap.length) { const d = LS.get('lcs_done', {}); d[b.id] = 1; LS.set('lcs_done', d); }
+    });
+  });
+}
+
+function viewPhongTap() {
+  const ds = shuffle(PHONG_TAP); let i = 0, dung = 0;
+  const ve = () => {
+    if (i >= ds.length) {
+      app().innerHTML = quayLai('#/hs') + `<h2>📱 Phòng tập</h2><div class="card center"><div style="font-size:48px">${dung >= 10 ? '🏆' : '💪'}</div><h3>Em đúng ${dung}/${ds.length} tình huống</h3><p>${dung >= 10 ? 'Rất tốt! Em sẵn sàng làm bài sát hạch.' : 'Em ôn lại các bài rồi tập lại nhé.'}</p></div><button class="btn phu" id="lai">Tập lại</button><a class="btn" href="#/sathach">📝 Làm bài sát hạch</a>`;
+      $('#lai').onclick = viewPhongTap; return;
+    }
+    const t = ds[i];
+    app().innerHTML = quayLai('#/hs') + `<h2>📱 Phòng tập</h2><div class="muted">Tình huống ${i + 1}/${ds.length} · Đúng: ${dung}</div>${dienThoai(t)}
+      <div class="ans"><button class="an" data-v="an">✔ AN TOÀN</button><button class="lua" data-v="lua">✖ LỪA ĐẢO</button></div><div id="kq"></div>`;
+    $$('.ans button').forEach(b => b.onclick = () => {
+      if ($('#kq').innerHTML) return;
+      const ok = b.dataset.v === t.dapAn; if (ok) dung++;
+      $('#kq').innerHTML = `<div class="kq ${ok ? 'dung' : 'sai'}">${ok ? '✓ Đúng!' : '✗ Chưa đúng.'} ${esc(t.giaiThich)}</div><button class="btn" id="tiep">Tiếp ›</button>`;
+      $('#tiep').onclick = () => { i++; ve(); };
+    });
+  };
+  ve();
+}
+
+async function viewSatHach() {
+  const hs = hsHienTai(); if (!hs) return go('#/hs');
+  const ds = shuffle(SAT_HACH); const chon = {};
+  app().innerHTML = quayLai('#/hs') + `<h2>📝 Bài sát hạch</h2><p>10 câu. Đạt từ <b>${CONFIG.DIEM_DAT} câu</b> trở lên em nhận <b>Thẻ Đại sứ an toàn số</b> và được mở phiên hướng dẫn.</p>
+    <div id="cau">${ds.map((c, k) => `<div class="card mcq" data-k="${k}"><b>Câu ${k + 1}.</b> ${esc(c.q)}${c.a.map((a, j) => `<button data-j="${j}">${'ABCD'[j]}. ${esc(a)}</button>`).join('')}<div class="gt"></div></div>`).join('')}</div>
+    <button class="btn" id="nop">Nộp bài</button><div id="kqsh"></div>`;
+  $$('.mcq').forEach(c => $$('button', c).forEach(b => b.onclick = () => {
+    if ($('#nop').disabled) return;
+    $$('button', c).forEach(x => x.classList.remove('on')); b.classList.add('on'); chon[c.dataset.k] = +b.dataset.j;
+  }));
+  $('#nop').onclick = async () => {
+    if (Object.keys(chon).length < ds.length) return toast('Em còn ' + (ds.length - Object.keys(chon).length) + ' câu chưa chọn.');
+    $('#nop').disabled = true;
+    let score = 0;
+    $$('.mcq').forEach(c => {
+      const q = ds[+c.dataset.k], j = chon[c.dataset.k];
+      if (j === q.d) score++;
+      $$('button', c).forEach(b => { const x = +b.dataset.j; if (x === q.d) b.classList.add('dung'); else if (x === j) b.classList.add('sai'); });
+      $('.gt', c).innerHTML = `<p class="muted">💡 ${esc(q.g)}</p>`;
+    });
+    try {
+      const kq = await api('submitExam', { hsId: hs.hsId, score, total: ds.length });
+      LS.set('lcs_hs', kq);
+      $('#kqsh').innerHTML = score >= CONFIG.DIEM_DAT
+        ? `<div class="card center"><h3>🎉 Em đạt ${score}/10 câu!</h3></div>${theDaiSu(kq)}<p class="muted center">Em có thể chụp màn hình thẻ này.</p><a class="btn" href="#/phien">👵 Mở phiên hướng dẫn ngay</a>`
+        : `<div class="card center"><h3>Em đạt ${score}/10 câu</h3><p>Chưa đạt (cần từ ${CONFIG.DIEM_DAT} câu). Em xem lại phần giải thích, ôn bài rồi làm lại nhé.</p></div><a class="btn" href="#/sathach" onclick="setTimeout(render,0)">Làm lại</a><a class="btn phu" href="#/hs">Ôn lại bài</a>`;
+      $('#kqsh').scrollIntoView({ behavior: 'smooth' });
+    } catch (e) { toast(e.message); $('#nop').disabled = false; }
+  };
+}
+
+function viewKhiLua() {
+  app().innerHTML = quayLai('#/hs') + `<h2>🆘 Khi lỡ bị lừa: 4 việc làm ngay</h2>
+    ${KHI_BI_LUA.map((x, i) => `<div class="card"><h3 style="margin-top:0">${x.icon} ${i + 1}. ${esc(x.ten)}</h3><p style="margin:0">${esc(x.mo)}</p></div>`).join('')}
+    <div class="nho-box">📌 Giữ lại tin nhắn, lịch sử cuộc gọi, biên lai: đó là bằng chứng.</div>`;
+}
+
+function viewCamNang() {
+  app().innerHTML = quayLai('#/hs') + `<h2>📘 Cẩm nang tổ chức phiên hướng dẫn</h2>
+  <div class="card"><h3 style="margin-top:0">Chuẩn bị</h3><ul>
+    <li>Chọn 1 người lớn tuổi (từ 50 tuổi): ông bà, bố mẹ, người thân, hàng xóm, chủ nhà trọ.</li>
+    <li>Dùng 1 điện thoại thông minh của gia đình, có mạng. Ngồi chỗ yên tĩnh.</li>
+    <li>Thời gian: khoảng 30 phút.</li></ul></div>
+  <div class="card"><h3 style="margin-top:0">Các bước (web dẫn em từng bước)</h3><ol>
+    <li><b>Mở phiên</b>: chọn thông tin về người lớn tuổi (không cần họ tên).</li>
+    <li><b>Xin đồng ý</b> ghi âm và chụp ảnh. Không đồng ý vẫn làm được phiên.</li>
+    <li><b>Bài TRƯỚC</b>: đọc 3 tình huống, người lớn tuổi <b>tự nói</b> sẽ làm gì, em bấm ghi âm. Em chấm 3 ý DỪNG – HỎI – KIỂM TRA một cách <b>trung thực</b>.</li>
+    <li><b>Chơi “Ai là kẻ lừa đảo?”</b>: em đóng vai kẻ lừa, đọc lời thoại; người lớn tuổi tập đáp. Lật thẻ xem cách đáp mẫu. Chơi ít nhất ${CONFIG.SO_THE_TOI_THIEU} thẻ.</li>
+    <li><b>Thực hành</b> trên điện thoại của người lớn tuổi: lưu số “GỌI LẠI KHI NGHI NGỜ”, lưu số công an xã, tập từ chối cuộc gọi lạ.</li>
+    <li><b>Bài SAU</b>: 3 tình huống mới, làm như bài TRƯỚC.</li>
+    <li><b>Chụp 1 ảnh chung</b>.</li>
+    <li>Sau ${CONFIG.NGAY_NHAC_LAI} ngày: vào mục <b>Nhắc lại</b>, hỏi lại 1 tình huống.</li></ol></div>
+  <div class="card"><h3 style="margin-top:0">Lưu ý quan trọng</h3><ul>
+    <li><b>Không nhắc bài</b> khi người lớn tuổi đang trả lời. Ghi âm để thầy cô nghe lại.</li>
+    <li>Thầy cô sẽ <b>nghe lại ghi âm</b> và <b>gọi điện kiểm tra ngẫu nhiên</b>. Phiên khai không đúng sẽ bị hủy và thu hồi Thẻ Đại sứ.</li>
+    <li>Nói chậm, rõ, kiên nhẫn. Khen khi người lớn tuổi trả lời đúng.</li></ul></div>`;
+}
+
+/* ===================== PHIÊN HƯỚNG DẪN ===================== */
+const BUOC = ['Mở phiên', 'Đồng ý', 'Bài TRƯỚC', 'Trò chơi', 'Thực hành', 'Bài SAU', 'Ảnh chung', 'Hoàn thành'];
+let S = null;          // trạng thái phiên
+const MEDIA = {};      // blob tạm theo khóa
+function luuS() { if (S && !S.tam) LS.set('lcs_phien', S); }
+function tienDo(k) { return `<div class="tien-do">${BUOC.map((_, i) => `<i class="${i < k ? 'xong' : i === k ? 'dang' : ''}"></i>`).join('')}</div><div class="muted">Bước ${k + 1}/8: <b>${BUOC[k]}</b>${S && S.ma ? ' · Mã phiên ' + esc(S.ma) : ''}</div>`; }
+
+async function viewPhien() {
+  if (!S || S.tam) {
+    S = LS.get('lcs_phien', null);
+    if (S) [...(S.truoc || []), ...(S.sau || [])].forEach(x => { delete x.audioUrl; if (x.up === 'wait') x.up = 'err'; });
+    if (S && S.anh) { delete S.anh.url; if (S.anh.up === 'wait') S.anh.up = 'err'; }
+  }
+  if (S && S.buoc >= 1 && S.buoc <= 7) return veBuoc();
+  let hs = hsHienTai();
+  if (!hs) {
+    const f = formHs('Tiếp tục', () => viewPhien());
+    app().innerHTML = quayLai() + `<h2>👵 Phiên hướng dẫn</h2><p>Em nhập thông tin của em (học sinh hướng dẫn).</p>` + f.html;
+    return f.mount();
+  }
+  hs = await lamMoiHs();
+  if (!hs.dat) {
+    app().innerHTML = quayLai() + `<h2>👵 Phiên hướng dẫn</h2><div class="card"><p><b>${esc(hs.hoTen)}</b> – lớp ${esc(hs.lop)}</p><p>Em cần <b>đạt bài sát hạch</b> (từ ${CONFIG.DIEM_DAT}/10 câu) trước khi hướng dẫn người lớn tuổi.</p></div><a class="btn" href="#/hs">Vào khu học sinh</a>`;
+    return;
+  }
+  S = { buoc: 0, hsId: hs.hsId, info: {}, truoc: BAI_TRUOC.map(b => ({ id: b.id, ticks: [] })), sau: BAI_SAU.map(b => ({ id: b.id, ticks: [] })), the: [], thucHanh: [] };
+  veBuoc();
+}
+
+function veBuoc() {
+  luuS();
+  const k = S.buoc;
+  if (k === 0) return buocMo();
+  if (k === 1) return buocDongY();
+  if (k === 2) return buocBai('truoc');
+  if (k === 3) return buocTroChoi();
+  if (k === 4) return buocThucHanh();
+  if (k === 5) return buocBai('sau');
+  if (k === 6) return buocAnh();
+  if (k === 7) return buocXong();
+}
+function nutHuy() { return `<p class="center"><a href="#/" class="muted" id="huyPhien">Hủy phiên này</a></p>`; }
+function ganHuy() { const a = $('#huyPhien'); if (a) a.onclick = e => { e.preventDefault(); if (confirm('Hủy phiên đang làm? Dữ liệu chưa hoàn thành sẽ không được tính.')) { LS.del('lcs_phien'); S = null; go('#/'); } }; }
+
+function nhomChon(id, nhan, ds) { return `<label class="f">${nhan}</label><div class="chon" data-g="${id}">${ds.map(x => `<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`; }
+function buocMo() {
+  const hs = hsHienTai();
+  app().innerHTML = quayLai() + tienDo(0) + `<h2>👵 Mở phiên hướng dẫn</h2>
+    <div class="card"><b>Học sinh hướng dẫn:</b> ${esc(hs.hoTen)} – lớp ${esc(hs.lop)} – ${esc(hs.truong)}</div>
+    <p>Chọn thông tin về <b>người lớn tuổi</b> (không cần họ tên):</p>
+    ${nhomChon('kenh', 'Hướng dẫn ở đâu?', ['Tại nhà', 'Tại trường'])}
+    ${nhomChon('quanHe', 'Người lớn tuổi là', ['Ông / bà', 'Bố / mẹ', 'Người thân khác', 'Hàng xóm / người quen'])}
+    ${nhomChon('nhomTuoi', 'Nhóm tuổi', ['50–59', '60–69', '70 trở lên', 'Không rõ'])}
+    ${nhomChon('loaiDienThoai', 'Người lớn tuổi đang dùng', ['Điện thoại thông minh', 'Điện thoại phím bấm', 'Không có điện thoại', 'Dùng chung với con cháu'])}
+    <button class="btn" id="tiep">Tiếp ›</button>`;
+  $$('.chon').forEach(g => $$('button', g).forEach(b => b.onclick = () => { $$('button', g).forEach(x => x.classList.remove('on')); b.classList.add('on'); S.info[g.dataset.g] = b.dataset.v; }));
+  $('#tiep').onclick = () => {
+    for (const g of ['kenh', 'quanHe', 'nhomTuoi', 'loaiDienThoai']) if (!S.info[g]) return toast('Em chọn đủ 4 mục nhé.');
+    S.buoc = 1; veBuoc();
+  };
+}
+
+function buocDongY() {
+  app().innerHTML = tienDo(1) + `<h2>✋ Xin đồng ý</h2>
+    <div class="card"><p>Cháu đọc to cho người lớn tuổi nghe:</p>
+    <p style="font-size:1.05rem">“Trong buổi học, cháu sẽ <b>ghi âm câu trả lời</b> của ông/bà/bác và <b>chụp 1 ảnh chung</b>. Thầy cô dùng để kiểm tra kết quả học tập.
+    Ghi âm chỉ thầy cô nghe. Ảnh chỉ đưa lên web khi được thầy cô duyệt, không ghi họ tên.”</p>
+    <button class="btn nho phu" id="doc">🔊 Đọc to</button></div>
+    <label class="tick" id="t1"><input type="checkbox" id="gA"><div><b>Người lớn tuổi đồng ý ghi âm câu trả lời</b><span>Nếu không đồng ý, em vẫn làm phiên và chấm điểm, nhưng không có ghi âm.</span></div></label>
+    <label class="tick" id="t2"><input type="checkbox" id="aA"><div><b>Đồng ý chụp ảnh chung</b><span>Cả người lớn tuổi và bố mẹ của em đều đồng ý cho em xuất hiện trong ảnh.</span></div></label>
+    <button class="btn" id="tiep">Bắt đầu phiên ›</button>` + nutHuy();
+  ganHuy();
+  $('#doc').onclick = () => docTo('Trong buổi học, cháu sẽ ghi âm câu trả lời và chụp một ảnh chung. Thầy cô dùng để kiểm tra kết quả học tập. Ghi âm chỉ thầy cô nghe. Ảnh chỉ đưa lên web khi được thầy cô duyệt, không ghi họ tên.');
+  $$('.tick input').forEach(i => i.onchange = () => i.closest('.tick').classList.toggle('on', i.checked));
+  $('#tiep').onclick = async () => {
+    $('#tiep').disabled = true;
+    try {
+      const r = await api('createSession', Object.assign({ hsId: S.hsId, dongYGhiAm: $('#gA').checked, dongYAnh: $('#aA').checked }, S.info));
+      S.ma = r.maPhien; S.dongYGhiAm = $('#gA').checked; S.dongYAnh = $('#aA').checked; S.batDau = Date.now();
+      S.buoc = 2; veBuoc();
+    } catch (e) { toast(e.message); $('#tiep').disabled = false; }
+  };
+}
+
+/* Gửi tệp minh chứng */
+async function guiTep(loai, blob, dur, item) {
+  item.up = 'wait'; luuS(); capNhatTrangThai();
+  try {
+    const dataB64 = await blobToB64(blob);
+    const r = await api('uploadMedia', { maPhien: S.ma, loai, mime: blob.type, dataB64, thoiLuongGiay: dur });
+    item.fileId = r.fileId; item.up = 'ok'; delete MEDIA[loai];
+  } catch (e) { item.up = 'err'; item.loi = e.message; MEDIA[loai] = { blob, dur }; }
+  luuS(); capNhatTrangThai();
+}
+function nhanTT(it) {
+  if (!it || !it.up) return '';
+  return it.up === 'ok' ? '<span class="status ok">✓ Đã lưu ghi âm</span>' : it.up === 'wait' ? '<span class="status wait">⏳ Đang gửi…</span>' : `<span class="status err">✗ Gửi lỗi</span> <button class="btn nho phu" data-retry="1">Gửi lại</button>`;
+}
+let capNhatTrangThai = () => {};
+
+function buocBai(loai) {
+  const DS = loai === 'truoc' ? BAI_TRUOC : BAI_SAU;
+  const arr = S[loai];
+  let i = arr.findIndex(x => !x.xong); if (i < 0) i = arr.length - 1;
+  const k = loai === 'truoc' ? 2 : 5;
+  const it = arr[i], bai = DS[i], key = loai + '_' + i;
+  app().innerHTML = tienDo(k) + `<h2>${loai === 'truoc' ? '🎙 Bài TRƯỚC' : '🎙 Bài SAU'} – tình huống ${i + 1}/3</h2>
+    <p class="muted">Cháu đọc tình huống. Người lớn tuổi <b>tự nói</b> sẽ làm gì. Cháu không nhắc bài.</p>
+    ${dienThoai(bai)}
+    <button class="btn nho phu" id="doc">🔊 Đọc to tình huống</button>
+    <div class="card"><b>Câu hỏi:</b> “Nếu gặp chuyện này, ông/bà/bác sẽ làm gì?”
+      <div id="ghi" style="margin-top:10px"></div></div>
+    <h3>Cháu chấm theo 3 ý</h3><p class="muted">Tích ý nào người lớn tuổi đã nói ra.</p>
+    ${TIEU_CHI.map(t => `<label class="tick ${it.ticks.includes(t.k) ? 'on' : ''}"><input type="checkbox" data-t="${t.k}" ${it.ticks.includes(t.k) ? 'checked' : ''}><div><b>${t.ten}</b><span>${esc(t.mo)}</span></div></label>`).join('')}
+    <button class="btn" id="tiep">${i < 2 ? 'Tình huống tiếp ›' : (loai === 'truoc' ? 'Sang trò chơi ›' : 'Sang chụp ảnh ›')}</button>` + nutHuy();
+  ganHuy();
+  $('#doc').onclick = () => docTo(bai.noiDung + '. Nếu gặp chuyện này, ông bà sẽ làm gì?');
+  $$('.tick input').forEach(c => c.onchange = () => {
+    c.closest('.tick').classList.toggle('on', c.checked);
+    it.ticks = $$('.tick input').filter(x => x.checked).map(x => x.dataset.t); luuS();
+  });
+  veGhiAm(it, loai + (i + 1), key);
+  $('#tiep').onclick = () => {
+    if (S.dongYGhiAm && !it.up) return toast('Cháu hãy ghi âm câu trả lời trước.');
+    if (it.up === 'wait') return toast('Đang gửi ghi âm, chờ một chút nhé.');
+    it.diem = it.ticks.length; it.xong = true; luuS();
+    if (arr.every(x => x.xong)) S.buoc = k + 1;
+    veBuoc();
+  };
+}
+
+function veGhiAm(it, loaiTep, key) {
+  const box = $('#ghi');
+  if (!S.dongYGhiAm) { box.innerHTML = '<span class="muted">Phiên không ghi âm (người lớn tuổi chưa đồng ý). Cháu nghe và chấm trực tiếp.</span>'; capNhatTrangThai = () => {}; return; }
+  if (!GhiAm.hoTro()) { box.innerHTML = '<span class="status err">Trình duyệt này không ghi âm được. Hãy mở web bằng Chrome trên điện thoại.</span>'; return; }
+  const ve = (trangThai, s) => {
+    if (trangThai === 'dang') box.innerHTML = `<div class="rec"><span class="dot"></span><span class="tm">${Math.floor(s)}s / ${CONFIG.GHI_AM_TOI_DA}s</span><button class="btn nho do" id="dungGhi">⏹ Dừng</button></div>`;
+    else box.innerHTML = `${it.audioUrl ? `<audio controls src="${it.audioUrl}"></audio>` : ''}<div class="rec"><button class="btn nho" id="batGhi">🎙 ${it.up || it.audioUrl ? 'Ghi lại' : 'Bấm để ghi âm'}</button><span id="tt">${nhanTT(it)}</span></div>
+      ${it.dur ? `<span class="muted">Độ dài: ${it.dur}s</span>` : ''}`;
+    const bat = $('#batGhi'), dung = $('#dungGhi');
+    if (dung) dung.onclick = () => GhiAm.dung();
+    if (bat) bat.onclick = async () => {
+      try {
+        await GhiAm.batDau(sec => { const t = $('.tm', box); if (t) t.textContent = Math.floor(sec) + 's / ' + CONFIG.GHI_AM_TOI_DA + 's'; }, (blob, dur) => {
+          if (dur < 1.5) { toast('Đoạn ghi âm quá ngắn, cháu ghi lại nhé.'); ve('cho'); return; }
+          it.audioUrl = URL.createObjectURL(blob); it.dur = dur; ve('cho');
+          guiTep(loaiTep, blob, dur, it);
+        });
+        ve('dang', 0);
+      } catch (e) { toast('Không mở được micro. Cháu cho phép web dùng micro rồi thử lại.'); }
+    };
+    const rt = $('[data-retry]', box);
+    if (rt) rt.onclick = () => { const m = MEDIA[loaiTep]; if (m) guiTep(loaiTep, m.blob, m.dur, it); else toast('Cháu ghi âm lại nhé.'); };
+  };
+  capNhatTrangThai = () => { const t = $('#tt'); if (t) { t.innerHTML = nhanTT(it); const rt = $('[data-retry]', box); if (rt) rt.onclick = () => { const m = MEDIA[loaiTep]; if (m) guiTep(loaiTep, m.blob, m.dur, it); }; } };
+  ve('cho');
+}
+
+function buocTroChoi() {
+  let i = S.theDang || 0;
+  const ve = () => {
+    S.theDang = i; luuS();
+    const t = THE_CHOI[i];
+    app().innerHTML = tienDo(3) + `<h2>🎭 Trò chơi “Ai là kẻ lừa đảo?”</h2>
+      <div class="card"><b>Cách chơi:</b><ol style="margin:6px 0 0">
+        <li>Cháu đọc <b>lời kẻ lừa đảo</b> như đang gọi điện thật.</li>
+        <li>Người lớn tuổi tập đáp theo 3 bước <b>DỪNG – HỎI – KIỂM TRA</b>.</li>
+        <li>Chạm vào thẻ để lật, xem dấu hiệu và cách đáp mẫu.</li></ol></div>
+      <div class="nho-box center">Đã chơi ${S.the.length}/${THE_CHOI.length} thẻ (cần ít nhất ${CONFIG.SO_THE_TOI_THIEU})</div>
+      <div class="lat" id="lat"><div class="in">
+        <div class="mt"><div class="nhan">Thẻ ${i + 1}/${THE_CHOI.length} · Kẻ lừa đảo nói</div><div style="font-size:1.1rem">“${esc(t.ke)}”</div><div style="color:#9ab;margin-top:10px;font-size:.85rem">👆 Chạm để lật xem cách đáp</div></div>
+        <div class="ms"><div class="nhan" style="color:var(--do)">Dấu hiệu: ${esc(t.dau)}</div><div style="font-size:1.05rem"><b>Cách đáp:</b> ${esc(t.dap)}</div><div class="muted" style="margin-top:8px;font-size:.85rem">Chạm để xem lại lời kẻ lừa đảo</div></div></div></div>
+      <div class="row"><button class="btn phu" id="truoc" ${i === 0 ? 'disabled' : ''}>‹ Thẻ trước</button><button class="btn phu" id="sau" ${i === THE_CHOI.length - 1 ? 'disabled' : ''}>Thẻ tiếp ›</button></div>
+      <button class="btn" id="tiep" ${S.the.length < CONFIG.SO_THE_TOI_THIEU ? 'disabled' : ''}>Sang thực hành ›</button>` + nutHuy();
+    ganHuy();
+    $('#lat').onclick = () => { $('#lat').classList.toggle('mo'); if (!S.the.includes(i)) { S.the.push(i); luuS(); $('.nho-box').textContent = `Đã chơi ${S.the.length}/${THE_CHOI.length} thẻ (cần ít nhất ${CONFIG.SO_THE_TOI_THIEU})`; $('#tiep').disabled = S.the.length < CONFIG.SO_THE_TOI_THIEU; } };
+    $('#truoc').onclick = () => { if (i > 0) { i--; ve(); } };
+    $('#sau').onclick = () => { if (i < THE_CHOI.length - 1) { i++; ve(); } };
+    $('#tiep').onclick = () => { S.buoc = 4; veBuoc(); };
+  };
+  ve();
+}
+
+function buocThucHanh() {
+  const ds = [
+    ['danhBa', 'Lưu số con cháu vào danh bạ với tên “GỌI LẠI KHI NGHI NGỜ”'],
+    ['congAn', 'Lưu số điện thoại công an xã vào danh bạ'],
+    ['tuChoi', 'Tập từ chối (tắt) một cuộc gọi lạ'],
+    ['quyTac', 'Người lớn tuổi nhắc lại được 3 bước DỪNG – HỎI – KIỂM TRA']
+  ];
+  const coDT = S.info.loaiDienThoai !== 'Không có điện thoại';
+  app().innerHTML = tienDo(4) + `<h2>🤳 Thực hành trên điện thoại của người lớn tuổi</h2>
+    <p class="muted">${coDT ? 'Làm ngay trên điện thoại của người lớn tuổi (máy phím bấm cũng làm được).' : 'Người lớn tuổi không có điện thoại: tập trên điện thoại dùng chung của gia đình, làm được việc nào tích việc đó.'}</p>
+    ${ds.map(([k, t]) => `<label class="tick ${S.thucHanh.includes(k) ? 'on' : ''}"><input type="checkbox" data-k="${k}" ${S.thucHanh.includes(k) ? 'checked' : ''}><div><b>${t}</b></div></label>`).join('')}
+    <button class="btn" id="tiep">Sang bài SAU ›</button>` + nutHuy();
+  ganHuy();
+  $$('.tick input').forEach(c => c.onchange = () => { c.closest('.tick').classList.toggle('on', c.checked); S.thucHanh = $$('.tick input').filter(x => x.checked).map(x => x.dataset.k); luuS(); });
+  $('#tiep').onclick = () => { S.buoc = 5; veBuoc(); };
+}
+
+function buocAnh() {
+  if (!S.dongYAnh) {
+    app().innerHTML = tienDo(6) + `<h2>📷 Ảnh chung</h2><div class="card">Phiên này không chụp ảnh (chưa có sự đồng ý). Không sao, phiên vẫn được tính.</div><button class="btn" id="tiep">Hoàn thành phiên ›</button>`;
+    $('#tiep').onclick = () => { S.buoc = 7; veBuoc(); }; return;
+  }
+  S.anh = S.anh || {};
+  const ve = () => {
+    app().innerHTML = tienDo(6) + `<h2>📷 Chụp 1 ảnh chung</h2>
+      <p>Ảnh cháu và người lớn tuổi đang cùng học, hoặc cùng xem điện thoại.</p>
+      <div class="card center">${S.anh.url ? `<img src="${S.anh.url}" style="max-width:100%;border-radius:12px">` : '<div style="font-size:60px">🧓🧑‍🎓</div>'}
+      <label class="btn" style="margin-top:10px">📷 ${S.anh.url ? 'Chụp lại' : 'Mở camera chụp ảnh'}<input type="file" accept="image/*" capture="environment" id="file" class="hide"></label>
+      <div id="tt">${S.anh.up === 'ok' ? '<span class="status ok">✓ Đã lưu ảnh</span>' : S.anh.up === 'wait' ? '<span class="status wait">⏳ Đang gửi ảnh…</span>' : S.anh.up === 'err' ? '<span class="status err">✗ Gửi lỗi, hãy chụp lại</span>' : ''}</div></div>
+      <button class="btn" id="tiep">Hoàn thành phiên ›</button>` + nutHuy();
+    ganHuy();
+    $('#file').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const b = await thuNhoAnh(f); S.anh.url = URL.createObjectURL(b); S.anh.up = 'wait'; ve();
+        const dataB64 = await blobToB64(b);
+        const r = await api('uploadMedia', { maPhien: S.ma, loai: 'anh', mime: 'image/jpeg', dataB64 });
+        S.anh.fileId = r.fileId; S.anh.up = 'ok';
+      } catch (err) { S.anh.up = 'err'; toast(err.message); }
+      luuS(); ve();
+    };
+    $('#tiep').onclick = () => {
+      if (S.anh.up === 'wait') return toast('Đang gửi ảnh, chờ một chút.');
+      if (S.anh.up !== 'ok' && !confirm('Chưa có ảnh. Phiên không có ảnh sẽ có mức minh chứng thấp hơn. Vẫn hoàn thành?')) return;
+      S.buoc = 7; veBuoc();
+    };
+  };
+  ve();
+}
+
+async function buocXong() {
+  const loi = [...S.truoc, ...S.sau].filter(x => S.dongYGhiAm && x.up !== 'ok');
+  if (loi.length) {
+    app().innerHTML = tienDo(7) + `<h2>⚠️ Còn ${loi.length} đoạn ghi âm chưa gửi được</h2><p>Kiểm tra mạng rồi bấm gửi lại.</p><button class="btn" id="lai">Gửi lại tất cả</button><button class="btn phu" id="boqua">Hoàn thành không có các đoạn này</button>`;
+    $('#lai').onclick = async () => {
+      const ds = [['truoc', S.truoc], ['sau', S.sau]];
+      for (const [loai, arr] of ds) for (let i = 0; i < arr.length; i++) { const m = MEDIA[loai + (i + 1)]; if (arr[i].up !== 'ok' && m) await guiTep(loai + (i + 1), m.blob, m.dur, arr[i]); }
+      buocXong();
+    };
+    $('#boqua').onclick = () => { S.dongYGhiAmThieu = true; luuS(); guiKetQua(); };
+    return;
+  }
+  guiKetQua();
+}
+async function guiKetQua() {
+  app().innerHTML = tienDo(7) + `<h2>⏳ Đang lưu kết quả…</h2>`;
+  const diem = a => a.reduce((s, x) => s + (x.diem || 0), 0);
+  const ct = a => a.map(x => ({ id: x.id, ticks: x.ticks, diem: x.diem || 0, fileId: x.fileId || '', dur: x.dur || 0 }));
+  try {
+    const r = await api('finishSession', { maPhien: S.ma, diemTruoc: diem(S.truoc), diemSau: diem(S.sau), chiTiet: { truoc: ct(S.truoc), sau: ct(S.sau) }, soThe: S.the.length, thucHanh: S.thucHanh });
+    const dt = diem(S.truoc), ds = diem(S.sau), ma = S.ma;
+    LS.del('lcs_phien'); S = null;
+    app().innerHTML = tienDo(7) + `<div class="center"><div style="font-size:60px">🎉</div><h2>Hoàn thành phiên!</h2></div>
+      <div class="kpi"><div><b>${dt}/9</b><span>Điểm TRƯỚC</span></div><div><b>${ds}/9</b><span>Điểm SAU</span></div><div><b>${r.thoiLuongPhut}′</b><span>Thời lượng</span></div><div><b style="font-size:1rem">${esc(ma)}</b><span>Mã phiên</span></div></div>
+      <div class="nho-box">🔁 Sau ${CONFIG.NGAY_NHAC_LAI} ngày, cháu vào mục <b>Nhắc lại</b> để hỏi lại người lớn tuổi 1 tình huống.</div>
+      <p>Cảm ơn ông/bà/bác và cháu đã cùng học. Hai thế hệ – một lá chắn!</p>
+      <a class="btn" href="#/">Về trang chủ</a><a class="btn phu" href="#/phien" onclick="setTimeout(render,0)">Mở phiên mới với người khác</a>`;
+  } catch (e) {
+    app().innerHTML = tienDo(7) + `<h2>⚠️ Chưa lưu được</h2><p>${esc(e.message)}</p><button class="btn" id="lai">Thử lại</button>`;
+    $('#lai').onclick = guiKetQua;
+  }
+}
+
+/* ===================== NHẮC LẠI ===================== */
+async function viewNhacLai() {
+  let hs = hsHienTai();
+  if (!hs) { const f = formHs('Tìm phiên của em', () => viewNhacLai()); app().innerHTML = quayLai() + `<h2>🔁 Nhắc lại sau ${CONFIG.NGAY_NHAC_LAI} ngày</h2>` + f.html; return f.mount(); }
+  app().innerHTML = quayLai() + `<h2>🔁 Nhắc lại sau ${CONFIG.NGAY_NHAC_LAI} ngày</h2><p class="muted">Đang tải các phiên của ${esc(hs.hoTen)}…</p>`;
+  let ds = [];
+  try { ds = (await api('listMySessions', { hsId: hs.hsId })).filter(p => p.trangThai === 'Hoàn thành'); } catch (e) { return toast(e.message); }
+  const now = Date.now(), ms = CONFIG.NGAY_NHAC_LAI * 864e5;
+  app().innerHTML = quayLai() + `<h2>🔁 Nhắc lại sau ${CONFIG.NGAY_NHAC_LAI} ngày</h2>
+    ${ds.length ? ds.map(p => {
+      const con = ms - (now - new Date(p.batDau).getTime());
+      const du = con <= 0;
+      return `<div class="card"><b>${esc(p.maPhien)}</b> · ${esc(p.quanHe || '')}<br><span class="muted">Ngày ${fmtNgay(p.batDau)} · Điểm ${p.diemTruoc} → ${p.diemSau}</span><br>
+        ${p.coNhacLai ? '<span class="status ok">✓ Đã nhắc lại</span>' : du || DEMO ? `<button class="btn nho" data-ma="${esc(p.maPhien)}" data-ga="${p.dongYGhiAm ? 1 : 0}">Làm nhắc lại${!du ? ' (chế độ thử)' : ''}</button>` : `<span class="status wait">Còn ${Math.ceil(con / 864e5)} ngày nữa</span>`}</div>`;
+    }).join('') : '<div class="card">Em chưa có phiên nào hoàn thành.</div>'}`;
+  $$('[data-ma]').forEach(b => b.onclick = () => lamNhacLai(b.dataset.ma, b.dataset.ga === '1'));
+}
+function lamNhacLai(ma, ghiAm) {
+  const bai = BAI_NHAC_LAI[Math.floor(Math.random() * BAI_NHAC_LAI.length)];
+  const it = { ticks: [] };
+  const sCu = S; S = { ma, dongYGhiAm: ghiAm, tam: true };
+  app().innerHTML = quayLai('#/nhaclai') + `<h2>🔁 Nhắc lại – phiên ${esc(ma)}</h2>
+    <p class="muted">Người lớn tuổi tự nói sẽ làm gì. Cháu không nhắc bài.</p>${dienThoai(bai)}
+    <button class="btn nho phu" id="doc">🔊 Đọc to</button>
+    <div class="card"><div id="ghi"></div></div>
+    ${TIEU_CHI.map(t => `<label class="tick"><input type="checkbox" data-t="${t.k}"><div><b>${t.ten}</b><span>${esc(t.mo)}</span></div></label>`).join('')}
+    <button class="btn" id="nop">Lưu kết quả nhắc lại</button>`;
+  $('#doc').onclick = () => docTo(bai.noiDung + '. Nếu gặp chuyện này, ông bà sẽ làm gì?');
+  $$('.tick input').forEach(c => c.onchange = () => { c.closest('.tick').classList.toggle('on', c.checked); it.ticks = $$('.tick input').filter(x => x.checked).map(x => x.dataset.t); });
+  veGhiAm(it, 'nhaclai', 'nhaclai');
+  $('#nop').onclick = async () => {
+    if (ghiAm && it.up !== 'ok') return toast(it.up === 'wait' ? 'Đang gửi ghi âm…' : 'Cháu ghi âm câu trả lời trước.');
+    try { await api('submitRecall', { maPhien: ma, diem: it.ticks.length, chiTiet: { id: bai.id, ticks: it.ticks, fileId: it.fileId || '', dur: it.dur || 0 } }); S = sCu; toast('Đã lưu kết quả nhắc lại. Cảm ơn cháu!'); viewNhacLai(); }
+    catch (e) { toast(e.message); }
+  };
+}
+
+/* ===================== KHU GIÁO VIÊN ===================== */
+function coNghiVan(p) {
+  const f = [];
+  if ((+p.thoiLuongPhut || 0) < CONFIG.PHUT_TOI_THIEU) f.push('Phiên dưới ' + CONFIG.PHUT_TOI_THIEU + ' phút');
+  if ((+p.diemTruoc || 0) >= 9) f.push('Bài TRƯỚC đạt tối đa');
+  const items = [...((p.chiTiet || {}).truoc || []), ...((p.chiTiet || {}).sau || [])];
+  if (p.dongYGhiAm && items.some(x => !x.fileId)) f.push('Thiếu ghi âm');
+  if (p.dongYGhiAm && items.some(x => x.fileId && (+x.dur || 0) < 3)) f.push('Ghi âm dưới 3 giây');
+  if (p.dongYAnh && !p.anhId) f.push('Đồng ý ảnh nhưng không có ảnh');
+  if ((+p.soTheDaChoi || 0) < CONFIG.SO_THE_TOI_THIEU) f.push('Chơi ít thẻ');
+  return f;
+}
+function mucMinhChung(p) {
+  if (p.xacMinh === 'Không xác nhận') return 0;
+  if (p.xacMinh === 'Xác nhận') return 3;
+  const f = coNghiVan(p);
+  const coBang = p.dongYGhiAm || p.anhId;
+  return (!f.length && coBang) ? 2 : 1;
+}
+const TEN_MUC = ['Không đạt', 'Mức 1', 'Mức 2', 'Mức 3'];
+let GV = { pw: '', tab: 'tk', data: null, ss: null, loc: '' };
+
+async function viewGv() {
+  GV.pw = SS.get('lcs_pw', '');
+  if (!GV.pw) {
+    app().innerHTML = quayLai() + `<h2>🔒 Khu giáo viên</h2><div class="card"><label class="f">Mật khẩu</label><input class="f" type="password" id="pw">
+      <button class="btn" id="vao">Đăng nhập</button>${DEMO ? '<p class="muted">Chế độ thử: mật khẩu là <b>demo</b></p>' : ''}</div>`;
+    $('#vao').onclick = async () => {
+      try { await api('tLogin', { pw: $('#pw').value }); SS.set('lcs_pw', $('#pw').value); viewGv(); } catch (e) { toast(e.message); }
+    };
+    $('#pw').onkeydown = e => { if (e.key === 'Enter') $('#vao').click(); };
+    return;
+  }
+  app().innerHTML = quayLai() + `<h2>🔒 Khu giáo viên</h2><p class="muted">Đang tải dữ liệu…</p>`;
+  try { await taiGv(); } catch (e) { SS.del('lcs_pw'); toast(e.message); return viewGv(); }
+  veGv();
+}
+async function taiGv() {
+  const [st, ss, hs] = await Promise.all([api('tStats', { pw: GV.pw }), api('tSessions', { pw: GV.pw }), api('tStudents', { pw: GV.pw })]);
+  GV.data = st; GV.ss = ss; GV.hs = hs;
+}
+function veGv() {
+  const tabs = [['tk', '📊 Thống kê'], ['ph', '📋 Phiên'], ['cl', '🎧 Chấm lại'], ['xm', '☎️ Xác minh'], ['anh', '🖼 Duyệt ảnh'], ['hs', '👥 Học sinh'], ['dl', '⬇️ Dữ liệu']];
+  app().innerHTML = quayLai() + `<div style="display:flex;justify-content:space-between;align-items:center"><h2>🔒 Khu giáo viên</h2><button class="btn nho phu" id="out">Đăng xuất</button></div>
+    <div class="tabs">${tabs.map(([k, t]) => `<button data-t="${k}" class="${GV.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div id="gvBody"></div>`;
+  $$('.tabs button').forEach(b => b.onclick = () => { GV.tab = b.dataset.t; veGv(); });
+  $('#out').onclick = () => { SS.del('lcs_pw'); viewGv(); };
+  ({ tk: gvThongKe, ph: gvPhien, cl: gvChamLai, xm: gvXacMinh, anh: gvAnh, hs: gvHocSinh, dl: gvDuLieu })[GV.tab]();
+}
+const lamMoi = async () => { await taiGv(); veGv(); toast('Đã cập nhật.'); };
+
+function barList(obj, tong, maxCo) {
+  const max = maxCo || Math.max(1, ...Object.values(obj));
+  return Object.entries(obj).sort((a, b) => maxCo ? 0 : b[1] - a[1]).map(([k, v]) => `<div class="bar"><span class="nh">${esc(k)}</span><span class="tr"><i style="width:${v / max * 100}%"></i></span><span class="so">${v}${tong ? ' (' + Math.round(v / tong * 100) + '%)' : ''}</span></div>`).join('') || '<p class="muted">Chưa có dữ liệu.</p>';
+}
+function demTheo(a, f) { const o = {}; a.forEach(x => { const k = f(x) || 'Không rõ'; o[k] = (o[k] || 0) + 1; }); return o; }
+
+function gvThongKe() {
+  const hs = GV.data.students, ss = GV.data.sessions.filter(p => p.trangThai === 'Hoàn thành');
+  const dat = hs.filter(x => x.dat);
+  const datLan1 = hs.filter(x => x.dat && +x.soLanThi === 1).length;
+  const truoc = tb(ss.map(p => +p.diemTruoc || 0)), sau = tb(ss.map(p => +p.diemSau || 0));
+  const nl = ss.filter(p => p.nhacLaiDiem !== null && p.nhacLaiDiem !== undefined && p.nhacLaiDiem !== '');
+  const tbNl = tb(nl.map(p => +p.nhacLaiDiem || 0));
+  const dat5 = ss.filter(p => (+p.diemSau || 0) >= 6).length;
+  const tienBo = ss.filter(p => (+p.diemSau || 0) > (+p.diemTruoc || 0)).length;
+  const muc = [0, 0, 0, 0]; ss.forEach(p => muc[mucMinhChung(p)]++);
+  // khớp chấm lại
+  let soCham = 0, soKhop = 0;
+  ss.forEach(p => { const gv = p.gvChamLai || {}; Object.keys(gv).forEach(k => { const [l, i] = k.split('_'); let hsD; if (l === 'nhaclai') hsD = +p.nhacLaiDiem; else hsD = (((p.chiTiet || {})[l] || [])[+i] || {}).diem; if (hsD !== undefined) { soCham++; if (+gv[k] === +hsD) soKhop++; } }); });
+  // theo tình huống
+  const theoTH = {}; ss.forEach(p => ['truoc', 'sau'].forEach(l => ((p.chiTiet || {})[l] || []).forEach(x => { (theoTH[x.id] = theoTH[x.id] || []).push(+x.diem || 0); })));
+  const tenTH = Object.fromEntries([...BAI_TRUOC, ...BAI_SAU].map(b => [b.id, b.tu + ': ' + b.noiDung.slice(0, 50) + '…']));
+  // theo trường/lớp
+  const nhom = {};
+  hs.forEach(x => { const k = x.truong + '|' + x.lop; (nhom[k] = nhom[k] || { truong: x.truong, lop: x.lop, hs: 0, ds: 0, ph: [], }); nhom[k].hs++; if (x.dat) nhom[k].ds++; });
+  ss.forEach(p => { const k = p.truong + '|' + p.lop; (nhom[k] = nhom[k] || { truong: p.truong, lop: p.lop, hs: 0, ds: 0, ph: [] }); nhom[k].ph.push(p); });
+  const dsNhom = Object.values(nhom).sort((a, b) => (a.truong + a.lop).localeCompare(b.truong + b.lop, 'vi'));
+  $('#gvBody').innerHTML = `<button class="btn nho phu" id="moi">🔄 Cập nhật</button>
+    <div class="kpi"><div><b>${hs.length}</b><span>Học sinh đăng ký</span></div><div><b>${dat.length}</b><span>Đạt Đại sứ (${hs.length ? Math.round(dat.length / hs.length * 100) : 0}%)</span></div>
+      <div><b>${datLan1}</b><span>Đạt ngay lần đầu</span></div><div><b>${ss.length}</b><span>Phiên hoàn thành</span></div></div>
+    <div class="card"><h3 style="margin-top:0">Điểm trung bình của người lớn tuổi (thang 9)</h3>
+      ${barList({ 'Bài TRƯỚC': truoc, 'Bài SAU': sau, ['Nhắc lại (' + nl.length + ' phiên, quy về /9)']: Math.round(tbNl * 3 * 100) / 100 }, 0, 9)}
+      <p class="muted">Tiến bộ: ${tienBo}/${ss.length} phiên có điểm SAU cao hơn TRƯỚC · ${dat5}/${ss.length} phiên đạt từ 6/9 ở bài SAU. Nhắc lại: TB ${tbNl}/3.</p></div>
+    <div class="card"><h3 style="margin-top:0">Mức minh chứng</h3>${barList({ 'Mức 3 (đã xác minh)': muc[3], 'Mức 2 (đủ ghi âm/ảnh)': muc[2], 'Mức 1 (thiếu/nghi vấn)': muc[1], 'Không đạt xác minh': muc[0] }, ss.length)}
+      <p class="muted">Giáo viên chấm lại: ${soCham} đoạn, khớp điểm học sinh ${soKhop}/${soCham}${soCham ? ' (' + Math.round(soKhop / soCham * 100) + '%)' : ''}.</p></div>
+    <div class="card"><h3 style="margin-top:0">Người lớn tuổi theo nhóm</h3>
+      <h4>Quan hệ</h4>${barList(demTheo(ss, p => p.quanHe), ss.length)}
+      <h4>Nhóm tuổi</h4>${barList(demTheo(ss, p => p.nhomTuoi), ss.length)}
+      <h4>Loại điện thoại</h4>${barList(demTheo(ss, p => p.loaiDienThoai), ss.length)}
+      <h4>Kênh</h4>${barList(demTheo(ss, p => p.kenh), ss.length)}</div>
+    <div class="card"><h3 style="margin-top:0">Điểm TB theo tình huống (thang 3)</h3><p class="muted">Tình huống điểm thấp là chỗ người lớn tuổi còn yếu.</p>
+      ${Object.keys(theoTH).length ? Object.keys(theoTH).sort().map(id => `<div class="bar"><span class="nh" title="${esc(tenTH[id])}">${id}</span><span class="tr"><i style="width:${tb(theoTH[id]) / 3 * 100}%"></i></span><span class="so">${tb(theoTH[id])}</span></div>`).join('') + `<p class="muted">${Object.keys(tenTH).map(id => `<b>${id}</b>: ${esc(tenTH[id])}`).join('<br>')}</p>` : '<p class="muted">Chưa có dữ liệu.</p>'}</div>
+    <div class="card"><h3 style="margin-top:0">Theo trường và lớp</h3><div class="scroll"><table class="tbl"><tr><th>Trường</th><th>Lớp</th><th>HS</th><th>Đại sứ</th><th>Phiên</th><th>TB trước</th><th>TB sau</th></tr>
+      ${dsNhom.map(n => `<tr><td>${esc(n.truong)}</td><td>${esc(n.lop)}</td><td>${n.hs}</td><td>${n.ds}</td><td>${n.ph.length}</td><td>${tb(n.ph.map(p => +p.diemTruoc || 0))}</td><td>${tb(n.ph.map(p => +p.diemSau || 0))}</td></tr>`).join('')}</table></div></div>`;
+  $('#moi').onclick = lamMoi;
+}
+
+function gvPhien() {
+  const ss = GV.ss.slice().sort((a, b) => new Date(b.batDau) - new Date(a.batDau));
+  const loc = GV.loc;
+  const ds = ss.filter(p => !loc || (p.lop + ' ' + p.hoTen + ' ' + p.maPhien + ' ' + p.truong).toLowerCase().includes(loc.toLowerCase()));
+  $('#gvBody').innerHTML = `<input class="f" id="loc" placeholder="Lọc theo lớp, tên, mã phiên…" value="${esc(loc)}"><p class="muted">${ds.length} phiên · 🚩 = nghi vấn</p>
+    <div class="scroll"><table class="tbl"><tr><th>Mã phiên</th><th>Học sinh</th><th>Người lớn</th><th>Điểm</th><th>Phút</th><th>Mức</th><th>Trạng thái</th><th></th></tr>
+    ${ds.map(p => { const f = coNghiVan(p); const m = p.trangThai === 'Hoàn thành' ? mucMinhChung(p) : null; return `<tr><td>${esc(p.maPhien)}<br><span class="muted">${fmtNgay(p.batDau)}</span></td><td>${esc(p.hoTen)}<br>${esc(p.lop)} – ${esc(p.truong)}</td><td>${esc(p.quanHe)}<br>${esc(p.nhomTuoi)} · ${esc(p.loaiDienThoai)}</td>
+      <td>${p.diemTruoc ?? ''} → ${p.diemSau ?? ''}${p.nhacLaiDiem !== null && p.nhacLaiDiem !== undefined && p.nhacLaiDiem !== '' ? '<br>NL: ' + p.nhacLaiDiem + '/3' : ''}</td><td>${p.thoiLuongPhut || ''}</td>
+      <td>${m !== null ? `<span class="lv lv${m}">${TEN_MUC[m]}</span>` : ''}${f.length && p.trangThai === 'Hoàn thành' ? `<div class="flag">🚩 ${f.map(esc).join('<br>🚩 ')}</div>` : ''}</td><td>${esc(p.trangThai)}<br><span class="muted">XM: ${esc(p.xacMinh)}</span></td>
+      <td>${p.trangThai === 'Đã hủy' ? `<button class="btn nho phu" data-kp="${esc(p.maPhien)}">Khôi phục</button>` : `<button class="btn nho do" data-huy="${esc(p.maPhien)}">Hủy</button>`}</td></tr>`; }).join('')}</table></div>`;
+  $('#loc').oninput = e => { GV.loc = e.target.value; const pos = e.target.selectionStart; gvPhien(); const i = $('#loc'); i.focus(); i.setSelectionRange(pos, pos); };
+  $$('[data-huy]').forEach(b => b.onclick = async () => { if (!confirm('Hủy phiên ' + b.dataset.huy + ' (khai không đúng)?')) return; await api('tCancel', { pw: GV.pw, maPhien: b.dataset.huy }); lamMoi(); });
+  $$('[data-kp]').forEach(b => b.onclick = async () => { await api('tCancel', { pw: GV.pw, maPhien: b.dataset.kp, khoiPhuc: true }); lamMoi(); });
+}
+
+async function moAudio(fileId, el) {
+  el.innerHTML = '<span class="muted">Đang tải…</span>';
+  try { const f = await api('tGetAudio', { pw: GV.pw, fileId }); el.innerHTML = `<audio controls autoplay src="${URL.createObjectURL(b64ToBlob(f.dataB64, f.mime))}"></audio>`; }
+  catch (e) { el.innerHTML = `<span class="status err">${esc(e.message)}</span>`; }
+}
+function gvChamLai() {
+  const ss = GV.ss.filter(p => p.trangThai === 'Hoàn thành' && p.dongYGhiAm);
+  const items = [];
+  ss.forEach(p => {
+    ['truoc', 'sau'].forEach(l => ((p.chiTiet || {})[l] || []).forEach((x, i) => { if (x.fileId) items.push({ p, key: l + '_' + i, ten: (l === 'truoc' ? 'TRƯỚC ' : 'SAU ') + (i + 1) + ' (' + x.id + ')', fileId: x.fileId, hsDiem: x.diem, ticks: x.ticks || [] }); }));
+    const nl = p.nhacLaiChiTiet || {}; if (nl.fileId) items.push({ p, key: 'nhaclai', ten: 'Nhắc lại (' + nl.id + ')', fileId: nl.fileId, hsDiem: p.nhacLaiDiem, ticks: nl.ticks || [] });
+  });
+  const chua = items.filter(x => !(x.key in (x.p.gvChamLai || {})));
+  const da = items.length - chua.length;
+  $('#gvBody').innerHTML = `<div class="card">Có <b>${items.length}</b> đoạn ghi âm, đã chấm lại <b>${da}</b> (${items.length ? Math.round(da / items.length * 100) : 0}%). Mục tiêu: chấm lại ngẫu nhiên 10–20%.</div>
+    <button class="btn" id="rut">🎲 Rút ngẫu nhiên 1 đoạn chưa chấm</button><div id="khung"></div>
+    <h3>Các đoạn đã chấm lại</h3><div class="scroll"><table class="tbl"><tr><th>Phiên</th><th>Đoạn</th><th>HS chấm</th><th>GV chấm</th><th>Khớp</th></tr>
+    ${items.filter(x => x.key in (x.p.gvChamLai || {})).map(x => { const g = x.p.gvChamLai[x.key]; return `<tr><td>${esc(x.p.maPhien)}</td><td>${esc(x.ten)}</td><td>${x.hsDiem}</td><td>${g}</td><td>${+g === +x.hsDiem ? '✓' : '<span class="flag">✗</span>'}</td></tr>`; }).join('')}</table></div>`;
+  $('#rut').onclick = () => {
+    if (!chua.length) return toast('Đã chấm lại hết.');
+    const x = chua[Math.floor(Math.random() * chua.length)];
+    const bai = [...BAI_TRUOC, ...BAI_SAU, ...BAI_NHAC_LAI].find(b => x.ten.includes(b.id));
+    $('#khung').innerHTML = `<div class="card"><b>${esc(x.p.maPhien)}</b> · ${esc(x.ten)}<br><span class="muted">${esc(x.p.hoTen)} – ${esc(x.p.lop)} · ${esc(x.p.quanHe)}</span>
+      ${bai ? `<p class="muted">Tình huống: ${esc(bai.noiDung)}</p>` : ''}<div id="au"></div>
+      <p><b>Giáo viên chấm độc lập</b> (không xem điểm học sinh trước):</p>
+      ${TIEU_CHI.map(t => `<label class="tick"><input type="checkbox" data-t="${t.k}"><div><b>${t.ten}</b><span>${esc(t.mo)}</span></div></label>`).join('')}
+      <button class="btn" id="luu">Lưu điểm chấm lại</button></div>`;
+    moAudio(x.fileId, $('#au'));
+    $$('#khung .tick input').forEach(c => c.onchange = () => c.closest('.tick').classList.toggle('on', c.checked));
+    $('#luu').onclick = async () => {
+      const d = $$('#khung .tick input').filter(c => c.checked).length;
+      await api('tRescore', { pw: GV.pw, maPhien: x.p.maPhien, key: x.key, diem: d });
+      toast(`Đã lưu. Học sinh chấm ${x.hsDiem}, giáo viên chấm ${d}.`); await taiGv(); gvChamLai();
+    };
+  };
+}
+
+function gvXacMinh() {
+  const ss = GV.ss.filter(p => p.trangThai === 'Hoàn thành');
+  const chua = ss.filter(p => !p.xacMinh || p.xacMinh === 'Chưa');
+  let rut = LS.get('lcs_rut', []).filter(ma => chua.some(p => p.maPhien === ma));
+  const ve = () => {
+    const dsRut = rut.map(ma => ss.find(p => p.maPhien === ma)).filter(Boolean);
+    const da = ss.filter(p => p.xacMinh && p.xacMinh !== 'Chưa');
+    $('#gvBody').innerHTML = `<div class="card">Phiên hoàn thành: <b>${ss.length}</b> · Đã xác minh: <b>${da.length}</b> (${ss.length ? Math.round(da.length / ss.length * 100) : 0}%) · Mục tiêu: 10–20%.</div>
+      <div class="row"><button class="btn" id="rut15">🎲 Rút ngẫu nhiên 15%</button><button class="btn phu" id="rut1">+ Rút thêm 1 phiên</button></div>
+      <div class="card"><b>Kịch bản gọi điện (khoảng 2 phút)</b> – gọi số phụ huynh lớp đã có:<ol style="margin:6px 0 0">
+        <li>“Tuần này cháu [tên] có hướng dẫn bác dùng điện thoại an toàn không? Cháu có ghi âm câu trả lời của bác không?”</li>
+        <li>“Nếu có người gọi xưng ngân hàng xin mã số gửi về điện thoại thì bác làm gì?”</li>
+        <li>“Trong danh bạ của bác đã có số ‘Gọi lại khi nghi ngờ’ chưa?”</li></ol>
+        <p class="muted">Xác nhận khi câu 1 đúng và người lớn tuổi trả lời được ít nhất 1 trong 2 câu sau.</p></div>
+      <h3>Danh sách cần xác minh (${dsRut.length})</h3>
+      ${dsRut.map(p => `<div class="card" data-ma="${esc(p.maPhien)}"><b>${esc(p.maPhien)}</b> · ${esc(p.kenh)}<br>${esc(p.hoTen)} – lớp ${esc(p.lop)} – ${esc(p.truong)}<br><span class="muted">${esc(p.quanHe)} · ${esc(p.nhomTuoi)} · ${fmtNgay(p.batDau)} · Điểm ${p.diemTruoc} → ${p.diemSau}</span>
+        <input class="f" placeholder="Ghi chú (không bắt buộc)" data-gc>
+        <div class="row"><button class="btn nho" data-kq="Xác nhận">✓ Xác nhận</button><button class="btn nho do" data-kq="Không xác nhận">✗ Không xác nhận</button><button class="btn nho phu" data-kq="Chưa">Chưa liên lạc được</button></div></div>`).join('') || '<p class="muted">Chưa rút phiên nào.</p>'}
+      <h3>Đã xác minh</h3><div class="scroll"><table class="tbl"><tr><th>Mã phiên</th><th>Học sinh</th><th>Kết quả</th><th>Ghi chú</th></tr>${da.map(p => `<tr><td>${esc(p.maPhien)}</td><td>${esc(p.hoTen)} – ${esc(p.lop)}</td><td>${esc(p.xacMinh)}</td><td>${esc(p.ghiChuXacMinh || '')}</td></tr>`).join('')}</table></div>`;
+    $('#rut15').onclick = () => { const n = Math.max(1, Math.ceil(ss.length * 0.15)); rut = shuffle(chua.map(p => p.maPhien)).slice(0, n); LS.set('lcs_rut', rut); ve(); };
+    $('#rut1').onclick = () => { const con = chua.filter(p => !rut.includes(p.maPhien)); if (!con.length) return toast('Không còn phiên chưa xác minh.'); rut.push(con[Math.floor(Math.random() * con.length)].maPhien); LS.set('lcs_rut', rut); ve(); };
+    $$('[data-kq]').forEach(b => b.onclick = async () => {
+      const c = b.closest('[data-ma]'); const ma = c.dataset.ma;
+      if (b.dataset.kq === 'Chưa') return toast('Giữ trong danh sách, gọi lại sau.');
+      await api('tVerify', { pw: GV.pw, maPhien: ma, ketQua: b.dataset.kq, ghiChu: $('[data-gc]', c).value });
+      rut = rut.filter(x => x !== ma); LS.set('lcs_rut', rut); await taiGv(); gvXacMinh();
+    });
+  };
+  ve();
+}
+
+function gvAnh() {
+  const ds = GV.ss.filter(p => p.anhId && p.trangThai !== 'Đã hủy').sort((a, b) => (a.anhDuyet === 'Chờ duyệt' ? -1 : 1));
+  $('#gvBody').innerHTML = `<p class="muted">${ds.filter(p => p.anhDuyet === 'Chờ duyệt').length} ảnh chờ duyệt. Chỉ ảnh “Đã duyệt” hiện trên trang chủ.</p>
+    <div class="anh-tuong">${ds.map(p => `<figure data-ma="${esc(p.maPhien)}" data-f="${esc(p.anhId)}"><img alt="Ảnh phiên ${esc(p.maPhien)}"><figcaption><b>${esc(p.maPhien)}</b> · ${esc(p.lop)}<br>${esc(p.anhDuyet)}<br>
+      <button class="btn nho" data-d="1">Duyệt</button><button class="btn nho phu" data-d="0">Ẩn</button></figcaption></figure>`).join('') || '<p class="muted">Chưa có ảnh.</p>'}</div>`;
+  $$('#gvBody figure').forEach(async fg => {
+    try { const f = await api('tGetPhoto', { pw: GV.pw, fileId: fg.dataset.f }); $('img', fg).src = URL.createObjectURL(b64ToBlob(f.dataB64, f.mime)); } catch (e) {}
+    $$('[data-d]', fg).forEach(b => b.onclick = async () => { await api('tPhoto', { pw: GV.pw, maPhien: fg.dataset.ma, duyet: b.dataset.d === '1' }); await taiGv(); gvAnh(); });
+  });
+}
+
+function gvHocSinh() {
+  const hs = GV.hs.slice().sort((a, b) => (a.truong + a.lop + a.hoTen).localeCompare(b.truong + b.lop + b.hoTen, 'vi'));
+  const soPhien = {}; GV.ss.forEach(p => { if (p.trangThai === 'Hoàn thành') soPhien[p.hoTen + '|' + p.lop + '|' + p.truong] = (soPhien[p.hoTen + '|' + p.lop + '|' + p.truong] || 0) + 1; });
+  $('#gvBody').innerHTML = `<p class="muted">${hs.length} học sinh. Sửa tên sai, gộp trùng bằng cách xóa bản thừa.</p>
+    <div class="scroll"><table class="tbl"><tr><th>Họ tên</th><th>Lớp</th><th>Trường</th><th>Lần thi</th><th>Điểm cao nhất</th><th>Đại sứ</th><th>Phiên</th><th></th></tr>
+    ${hs.map(x => `<tr><td>${esc(x.hoTen)}</td><td>${esc(x.lop)}</td><td>${esc(x.truong)}</td><td>${x.soLanThi}</td><td>${x.diemCaoNhat}</td><td>${x.dat ? '✓ ' + esc(x.maThe) : esc(x.trangThai === 'Thu hồi thẻ' ? 'Thu hồi' : '')}</td><td>${soPhien[x.hoTen + '|' + x.lop + '|' + x.truong] || 0}</td>
+      <td><button class="btn nho phu" data-sua="${esc(x.hsId)}">Sửa</button>${x.dat ? `<button class="btn nho phu" data-thuhoi="${esc(x.hsId)}">Thu hồi thẻ</button>` : ''}<button class="btn nho do" data-xoa="${esc(x.hsId)}">Xóa</button></td></tr>`).join('')}</table></div>`;
+  $$('[data-sua]').forEach(b => b.onclick = async () => {
+    const x = GV.hs.find(h => h.hsId === b.dataset.sua);
+    const hoTen = prompt('Họ tên', x.hoTen); if (hoTen === null) return;
+    const lop = prompt('Lớp', x.lop); if (lop === null) return;
+    const truong = prompt('Trường', x.truong); if (truong === null) return;
+    await api('tEditStudent', { pw: GV.pw, hsId: x.hsId, hoTen, lop, truong }); await taiGv(); gvHocSinh();
+  });
+  $$('[data-thuhoi]').forEach(b => b.onclick = async () => { if (!confirm('Thu hồi Thẻ Đại sứ của học sinh này?')) return; await api('tEditStudent', { pw: GV.pw, hsId: b.dataset.thuhoi, thuHoi: true }); await taiGv(); gvHocSinh(); });
+  $$('[data-xoa]').forEach(b => b.onclick = async () => { if (!confirm('Xóa học sinh này khỏi danh sách?')) return; await api('tEditStudent', { pw: GV.pw, hsId: b.dataset.xoa, xoa: true }); await taiGv(); gvHocSinh(); });
+}
+
+async function gvDuLieu() {
+  $('#gvBody').innerHTML = `<div class="card"><h3 style="margin-top:0">Tải dữ liệu làm minh chứng</h3>
+    <button class="btn" id="csvPh">⬇️ Tải bảng phiên (CSV, mở bằng Excel)</button><button class="btn phu" id="csvHs">⬇️ Tải danh sách học sinh (CSV)</button>
+    <div id="lk"></div></div>`;
+  const csv = (rows) => '﻿' + rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const tai = (ten, nd) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([nd], { type: 'text/csv;charset=utf-8' })); a.download = ten; a.click(); };
+  $('#csvPh').onclick = () => tai('phien_huong_dan.csv', csv([['Mã phiên', 'Học sinh', 'Lớp', 'Trường', 'Kênh', 'Quan hệ', 'Nhóm tuổi', 'Loại điện thoại', 'Bắt đầu', 'Phút', 'Điểm trước', 'Điểm sau', 'Nhắc lại', 'Số thẻ', 'Thực hành', 'Có ảnh', 'Mức minh chứng', 'Nghi vấn', 'Xác minh', 'Trạng thái'],
+    ...GV.ss.map(p => [p.maPhien, p.hoTen, p.lop, p.truong, p.kenh, p.quanHe, p.nhomTuoi, p.loaiDienThoai, fmtNgay(p.batDau), p.thoiLuongPhut, p.diemTruoc, p.diemSau, p.nhacLaiDiem, p.soTheDaChoi, (p.thucHanh || []).join(' '), p.anhId ? 'Có' : '', p.trangThai === 'Hoàn thành' ? TEN_MUC[mucMinhChung(p)] : '', coNghiVan(p).join('; '), p.xacMinh, p.trangThai])]));
+  $('#csvHs').onclick = () => tai('hoc_sinh.csv', csv([['Họ tên', 'Lớp', 'Trường', 'Số lần thi', 'Điểm cao nhất', 'Đại sứ', 'Mã thẻ'], ...GV.hs.map(x => [x.hoTen, x.lop, x.truong, x.soLanThi, x.diemCaoNhat, x.dat ? 'Có' : '', x.maThe])]));
+  if (!DEMO) { try { const u = await api('tSheetUrl', { pw: GV.pw }); $('#lk').innerHTML = `<p><a href="${esc(u.url)}" target="_blank">📄 Mở Google Sheet gốc</a><br><a href="${esc(u.folder)}" target="_blank">📁 Mở thư mục ảnh và ghi âm trên Drive</a></p>`; } catch (e) {} }
+  else $('#lk').innerHTML = '<p class="muted">Chế độ thử: dữ liệu chỉ nằm trên máy này. <button class="btn nho do" id="xoaDemo">Xóa dữ liệu thử</button></p>';
+  const x = $('#xoaDemo'); if (x) x.onclick = () => { if (confirm('Xóa toàn bộ dữ liệu thử trên máy này?')) { LS.del('lcs_demo_db'); LS.del('lcs_hs'); LS.del('lcs_done'); LS.del('lcs_phien'); LS.del('lcs_rut'); toast('Đã xóa.'); go('#/'); } };
+}
+
+/* ===================== KHỞI ĐỘNG ===================== */
+document.addEventListener('DOMContentLoaded', () => {
+  $('#tenWeb').textContent = CONFIG.TEN_WEB;
+  $('#donVi').textContent = CONFIG.DON_VI;
+  $('#tacGia').textContent = CONFIG.TAC_GIA;
+  if (DEMO) $('#demoBar').classList.remove('hide');
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  render();
+});
+
+</script>
+</body>
+</html>
