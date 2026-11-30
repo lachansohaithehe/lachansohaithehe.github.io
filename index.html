@@ -950,12 +950,11 @@ const DE_NHAC = [
 
 /* ===================== CHÍNH SÁCH DỮ LIỆU ===================== */
 const CHINH_SACH = {
-  hanXoa: '31/5/2027',
   muc: [
     { icon: '🎒', ten: 'Với học sinh, web lưu', ds: ['Họ tên, trường, lớp do em tự nhập', 'Tiến độ học, điểm luyện tập và kiểm tra', 'Bảng xếp hạng công khai chỉ hiện tên viết tắt (ví dụ: Hoàng V. A.) và lớp'] },
     { icon: '👵', ten: 'Với người lớn tuổi, web lưu', ds: ['Không lưu họ tên, số điện thoại hay địa chỉ', 'Khoảng tuổi, quan hệ với học sinh, loại điện thoại, nơi thực hiện', 'Câu trả lời trong bài tập', 'Ghi âm câu trả lời: chỉ khi người lớn tuổi đồng ý', 'Ảnh chụp chung: chỉ khi đồng ý; chỉ đăng lên “Tường ảnh” khi người lớn tuổi đồng ý đăng và giáo viên đã duyệt'] },
     { icon: '🔐', ten: 'Lưu ở đâu, ai được xem', ds: ['Lưu trong Google Trang tính và Google Drive của giáo viên phụ trách', 'Chỉ giáo viên phụ trách (có mật khẩu) xem được họ tên, ghi âm, ảnh chưa duyệt', 'Không bán, không chia sẻ cho bên khác; không dùng cho quảng cáo'] },
-    { icon: '🗓️', ten: 'Giữ trong bao lâu', ds: ['Dữ liệu dùng để tổng hợp kết quả học tập và báo cáo mô hình', 'Ghi âm, ảnh và họ tên học sinh được xóa chậm nhất ngày {HAN}; chỉ giữ lại số liệu tổng hợp không gắn với tên người'] },
+    { icon: '🗓️', ten: 'Giữ trong bao lâu', ds: ['Dữ liệu dùng để tổng hợp kết quả học tập và báo cáo mô hình', 'Khi không còn cần thiết hoặc khi có yêu cầu, giáo viên xóa ghi âm, ảnh và họ tên; chỉ giữ lại số liệu tổng hợp không gắn với tên người'] },
     { icon: '✋', ten: 'Quyền của em và gia đình', ds: ['Được biết dữ liệu nào được lưu và dùng để làm gì', 'Được rút lại sự đồng ý, yêu cầu xem, sửa hoặc xóa dữ liệu bất cứ lúc nào', 'Cách yêu cầu: báo với giáo viên chủ nhiệm hoặc giáo viên phụ trách; giáo viên xóa trong khu quản lý'] }
   ],
   canCu: 'Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực từ 01/01/2026): chủ thể dữ liệu có quyền được biết, đồng ý hoặc rút lại sự đồng ý, xem, sửa, yêu cầu xóa dữ liệu của mình.'
@@ -1485,7 +1484,7 @@ async function viewXepHang() {
 function viewDuLieu() {
   const C = CHINH_SACH;
   app().innerHTML = quayLai() + `<h2>🔐 Chính sách dữ liệu</h2><p>Web chỉ thu những thông tin cần cho việc học và kiểm chứng kết quả. Việc học không phụ thuộc vào việc cung cấp thông tin cá nhân không cần thiết.</p>
-    ${C.muc.map(m => `<div class="card"><h3 style="margin-top:0">${m.icon} ${esc(m.ten)}</h3><ul style="margin:0;padding-left:20px">${m.ds.map(x => `<li style="margin:4px 0">${esc(x.replace('{HAN}', C.hanXoa))}</li>`).join('')}</ul></div>`).join('')}
+    ${C.muc.map(m => `<div class="card"><h3 style="margin-top:0">${m.icon} ${esc(m.ten)}</h3><ul style="margin:0;padding-left:20px">${m.ds.map(x => `<li style="margin:4px 0">${esc(x)}</li>`).join('')}</ul></div>`).join('')}
     <div class="card" style="background:var(--em-nhat)"><b>📜 Căn cứ</b><p style="margin:6px 0 0">${esc(C.canCu)}</p></div>
     <div class="nho-box">Học sinh dưới 18 tuổi: nhà trường thông báo cho cha mẹ về hoạt động và dữ liệu được lưu trước khi tham gia.</div>`;
 }
