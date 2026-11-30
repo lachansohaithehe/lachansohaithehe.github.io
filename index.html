@@ -637,12 +637,12 @@ const NGUON = {
   S15: { ten: 'Lừa đảo công nghệ cao nhắm vào trẻ em: nhận quà miễn phí, nạp game giá rẻ, đòi OTP', noi: 'Báo Nhân Dân', ngay: '', url: 'https://nhandan.vn/ocop/lua-dao-cong-nghe-cao-nham-vao-tre-em-dip-he-post968020.html' },
   S16: { ten: 'Bắt cóc online – những con số cảnh báo (dữ liệu Bộ Công an)', noi: 'Báo Nhân Dân', ngay: '', url: 'https://nhandan.vn/ocop/video-bat-coc-online-nhung-con-so-canh-bao-post916970.html' },
   S17: { ten: 'Công an Quảng Ninh cảnh báo giả danh nhà trường, giáo viên lừa đảo đầu năm học', noi: 'Tạp chí Luật sư Việt Nam', ngay: '', url: 'https://lsvn.vn/canh-bao-thu-doan-gia-danh-nha-truong-giao-vien-lua-dao-dau-nam-hoc-moi-a178868.html' },
-  S18: { ten: 'Cẩm nang “Chung tay phòng, chống lừa đảo trực tuyến” (Bộ Công an và Google)', noi: 'Google Việt Nam', ngay: '08/2025', url: 'https://vietnamese.googleblog.com/2025/08/google-va-bo-cong-cong-bo-ket-qua-buoc.html' }
+  S18: { ten: 'Bộ Công an cảnh báo thủ đoạn mạo danh công an, công ty luật “lấy lại tiền bị lừa”', noi: 'Báo Lào Cai', ngay: '', url: 'https://baolaocai.vn/bo-cong-an-canh-bao-thu-doan-mao-danh-cong-an-cong-ty-luat-lay-lai-tien-bi-lua-post382871.html' }
 };
 
 /* Gắn nguồn và chuyện có thật vào bài học */
 const _gan = (id, nguon, that) => { const b = BAI_8.find(x => x.id === id); b.nguon = nguon; if (that) b.chuyenThat = that; };
-_gan('A1', ['S4', 'S18'], { t: 'Phòng An ninh mạng, Công an tỉnh Lạng Sơn cảnh báo hình thức lừa kiếm tiền online với lời quảng cáo “việc nhẹ, lương cao, thưởng hoa hồng lớn”: ban đầu trả tiền thật để tạo lòng tin, sau đó dụ nạp số tiền lớn.', n: 'S4' });
+_gan('A1', ['S4', 'S8'], { t: 'Phòng An ninh mạng, Công an tỉnh Lạng Sơn cảnh báo hình thức lừa kiếm tiền online với lời quảng cáo “việc nhẹ, lương cao, thưởng hoa hồng lớn”: ban đầu trả tiền thật để tạo lòng tin, sau đó dụ nạp số tiền lớn.', n: 'S4' });
 _gan('A2', ['S15', 'S6'], { t: 'Công an tỉnh Lạng Sơn cảnh báo chiêu “tặng quà miễn phí” trên mạng xã hội: không quét mã QR, không bấm đường link lạ do người không quen gửi đến.', n: 'S6' });
 _gan('A3', ['S10', 'S8']);
 _gan('A4', ['S13', 'S14', 'S16'], { t: 'Theo Bộ Công an, kẻ gian gọi video giả danh công an, nói nạn nhân liên quan vụ án, ép cắt liên lạc với gia đình rồi đòi tiền chuộc. Cơ quan công an không gọi video call để làm việc với người dân.', n: 'S14' });
