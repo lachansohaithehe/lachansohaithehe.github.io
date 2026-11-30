@@ -271,6 +271,8 @@ body.nlt{font-size:20px}
 .cap-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.cap-bar div{text-align:center;font-size:.72rem;background:#fff;border-radius:12px;padding:8px 2px;opacity:.5;box-shadow:var(--bong2)}.cap-bar div b{display:block;font-size:22px}.cap-bar .dang,.cap-bar .xong{opacity:1}.cap-bar .dang{outline:2px solid var(--vang)}
 .cap-kq{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.cap-kq div{background:var(--em-nhat);border-radius:12px;padding:8px}.cap-kq span{display:block;font-size:.75rem;color:var(--mo)}
 
+.dc-ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dc-ans button{margin:0}.dc-ans .dung-dc{outline:3px solid #16a34a}
+
 </style>
 </head>
 <body>
@@ -737,6 +739,138 @@ const BAI_TAP_NLT2 = [
 ];
 const TU_ON2 = [].concat(KHOI_DONG2, BAI_TAP_NLT2.map(b => Object.assign({}, b, { ghiAm: null })), PHONG_TAP.filter((_, i) => [0, 1, 2, 5, 6, 7, 11].includes(i)).map((b, i) => Object.assign({ id: 'PT' + i, dang: 'ts' }, b)));
 
+/* ===================== BẢN DUYỆT 30/11: NGÂN HÀNG 32 CÂU + 2 ĐỀ SONG SONG ===================== */
+const _ts = (id, kieu, tu, noiDung, dapAn, giaiThich) => ({ id, dang: 'ts', kieu, tu, noiDung, dapAn, giaiThich });
+const _tn = (id, ten, dt, hoi, a, giaiThich, extra) => Object.assign({ id, dang: 'tn', ten, dt, hoi, a: a.map(x => x[0]), gt: a.map(x => x[1] || ''), d: 0, giaiThich }, extra || {});
+const _from = (id, src) => Object.assign({}, src, { id });
+
+const NGAN_HANG = [
+  /* Cấp 1 · Nhận biết */
+  [
+    _ts('N1.1', 'sms', '+84 9xx xxx 777', 'Em duoc chon nhan hoc bong 5 trieu. Gui anh can cuoc 2 mat va so tai khoan de nhan.', 'lua', 'Học bổng thật không xin ảnh căn cước, số tài khoản qua tin nhắn từ số lạ.'),
+    _ts('N1.2', 'post', 'Bảng tin thư viện trường', 'Thư viện mở cửa chiều thứ Tư, học sinh mượn sách miễn phí bằng thẻ học sinh.', 'an', 'Thông tin công khai tại trường, không đòi tiền hay thông tin cá nhân.'),
+    _ts('N1.3', 'chat', 'Cô chủ nhiệm (nhóm Zalo lớp)', 'Mai lớp mình mặc đồng phục thể dục nhé các em.', 'an', 'Người quen, số đã lưu, nội dung bình thường, không đòi tiền hay mã. Nghi ngờ mọi tin nhắn cũng không đúng.'),
+    _ts('N1.4', 'post', 'Trang “Quà Game Miễn Phí”', 'Tặng 1.000 kim cương! Đăng nhập tài khoản game tại kimcuong-free.xyz để nhận ngay.', 'lua', 'Quà miễn phí kèm link lạ đòi đăng nhập là chiêu lấy cắp tài khoản game.'),
+    _from('N1.5', LUYEN_TAP_HS.find(x => x.id === 'L6')),
+    _ts('N1.6', 'sms', 'Ngân hàng', 'Ma OTP cua quy khach la 739204. Khong cung cap ma nay cho bat ky ai.', 'an', 'Em vừa TỰ bấm chuyển tiền trên ứng dụng ngân hàng của mình. Nhập mã vào chính ứng dụng đó là an toàn. Nhưng không bao giờ đọc mã cho người khác.'),
+    _ts('N1.7', 'post', 'Kho ứng dụng CH Play / App Store', 'Ứng dụng VNeID – nhà phát triển: Trung tâm dữ liệu quốc gia về dân cư. Bấm “Cài đặt”.', 'an', 'Cài VNeID từ kho ứng dụng chính thức là an toàn. Không cài qua đường link người lạ gửi.'),
+    _ts('N1.8', 'sms', 'NGANHANG-TB', 'Tai khoan cua ban da bi khoa. Dang nhap tai nganhang-mo-khoa.top de mo khoa.', 'lua', 'Đe dọa khóa tài khoản kèm đường link lạ là tin giả.')
+  ],
+  /* Cấp 2 · Thông hiểu */
+  [
+    _from('N2.1', LUYEN_TAP_HS.find(x => x.id === 'L1')),
+    _from('N2.2', LUYEN_TAP_HS.find(x => x.id === 'L4')),
+    { id: 'N2.3', dang: 'soi', ten: 'Soi tin nhắn', hoi: 'Chạm vào TẤT CẢ những chỗ đáng ngờ.', kieu: 'chat', tu: 'Admin Game (tin nhắn riêng)',
+      tokens: [{ t: 'Chào bạn, mình là admin game.', x: 1, g: 'Admin thật không nhắn riêng qua mạng xã hội' }, { t: 'Tài khoản của bạn vi phạm điều khoản.', x: 0 }, { t: 'Gửi mật khẩu và mã OTP', x: 1, g: 'Không ai được hỏi mật khẩu, OTP' }, { t: 'để mở khóa', x: 0 }, { t: 'trong vòng 1 giờ, quá hạn sẽ xóa tài khoản!', x: 1, g: 'Giục gấp, đe dọa' }],
+      giaiThich: 'Kẻ gian giả admin game để lấy tài khoản và mã OTP.' },
+    _tn('N2.4', 'Xử lý tình huống', { kieu: 'mess', tu: 'Bạn cùng lớp', noiDung: 'Cho tớ mượn tài khoản ngân hàng của cậu nhận tiền hộ người quen nhé, xong tớ cho 200k.' }, 'Em trả lời thế nào?',
+      [['Từ chối, không cho mượn tài khoản ngân hàng'], ['Cho mượn vì là bạn thân, dặn chỉ dùng 1 lần', 'Tài khoản đứng tên em có thể bị dùng nhận tiền lừa đảo, em phải liên đới.'], ['Cho mượn nhưng kiểm tra sao kê mỗi ngày', 'Khi tiền lừa đảo đã đi qua tài khoản em thì kiểm tra cũng không kịp.']],
+      'Không bán, không cho thuê, không cho mượn tài khoản ngân hàng, kể cả với người quen.'),
+    _tn('N2.5', 'Xử lý tình huống', { kieu: 'call', tu: 'Người xưng shipper', noiDung: 'Đơn hàng của em đến rồi, em chuyển trước 30.000đ phí ship thì anh mới giao.' }, 'Em không nhớ đã đặt hàng. Em làm gì?',
+      [['Không chuyển, kiểm tra đơn trong ứng dụng mua hàng'], ['Chuyển vì số tiền nhỏ', 'Kẻ gian lừa số nhỏ của rất nhiều người, hoặc gửi link thanh toán để lấy thông tin.'], ['Hỏi tên shop rồi chuyển', 'Tên shop bịa ra được.']],
+      'Không chuyển tiền cho đơn hàng mình không đặt; kiểm tra trong ứng dụng mua hàng.'),
+    _tn('N2.6', 'Xử lý tình huống', { kieu: 'chat', tu: 'Cô chủ nhiệm (số đã lưu)', noiDung: 'Các em nộp bài tập lên Google Classroom trước 20h tối nay nhé.' }, 'Em làm gì?',
+      [['Làm theo bình thường'], ['Chặn cô vì sợ bị lừa', 'Người quen, số đã lưu, không đòi tiền hay mã: không có dấu hiệu lừa. Nghi ngờ quá mức cũng là sai.'], ['Gửi mật khẩu Classroom cho cô kiểm tra', 'Không ai cần mật khẩu của em, kể cả thầy cô.']],
+      'Biết phân biệt tin an toàn cũng quan trọng như nhận ra tin lừa.'),
+    _tn('N2.7', 'Xử lý tình huống', { kieu: 'mess', tu: 'Bạn mới quen (1 tuần)', noiDung: 'Gửi tớ ảnh căn cước của cậu nhé, tớ đăng ký nhận quà cho cả hai đứa.' }, 'Em làm gì?',
+      [['Không gửi ảnh căn cước'], ['Gửi nhưng che số căn cước', 'Ảnh mặt, họ tên, ngày sinh vẫn bị lợi dụng.'], ['Gửi vì đã trò chuyện lâu', 'Quen qua mạng chưa phải người quen thật.']],
+      'Không gửi giấy tờ tùy thân cho người quen qua mạng.'),
+    { id: 'N2.8', dang: 'gc', ten: 'Ghép cặp', hoi: 'Ghép người xưng danh với việc cơ quan thật KHÔNG làm. Chạm 1 ô bên trái rồi 1 ô bên phải.',
+      cap: [['Công an', 'Làm việc với người dân qua video call'], ['Ngân hàng', 'Hỏi mã OTP qua điện thoại'], ['Nhà trường', 'Thu tiền vào tài khoản cá nhân, giục trong hôm nay'], ['Cơ quan nhà nước', 'Gửi đường link bắt cài ứng dụng']],
+      giaiThich: 'Ai yêu cầu những việc này, dù xưng danh gì, đều là dấu hiệu lừa đảo.' }
+  ],
+  /* Cấp 3 · Vận dụng */
+  [
+    _from('N3.1', LUYEN_TAP_HS.find(x => x.id === 'L3')),
+    _from('N3.2', CAP_DO[2].ds[1]),
+    _from('N3.3', CAP_DO[2].ds[2]),
+    { id: 'N3.4', dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Hai tin nhắn em vừa nhận. Tin nào là GIẢ?',
+      ds: [{ kieu: 'sms', tu: 'NGANHANG', noiDung: 'TK ...4417 -120,000VND luc 19:05. ND: Mua sach. SD: 980,000VND.' }, { kieu: 'sms', tu: 'NHAMANG', noiDung: 'Quy khach duoc tang 1GB du lieu, han dung 7 ngay. Chuc quy khach vui ve.' }], gia: 3,
+      giaiThich: 'Cả hai đều thật: tin số dư khớp giao dịch em vừa làm; tin nhà mạng không link, không đòi gì.' },
+    { id: 'N3.5', dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Hai tin nhắn gửi đến điện thoại của bố. Tin nào là GIẢ?',
+      ds: [{ kieu: 'sms', tu: 'CO QUAN THUE', noiDung: 'Ong/ba duoc hoan thue 2.350.000d. Tai ung dung nhan tien tai: hoanthue-vn.app' }, { kieu: 'sms', tu: 'DIEN LUC', noiDung: 'Ho gia dinh se bi cat dien toi nay neu khong thanh toan ngay tai: dienluc-tt.vip' }], gia: 2,
+      giaiThich: 'Cả hai đều giả: mạo danh cơ quan nhà nước, kèm link lạ, giục gấp.' },
+    { id: 'N3.6', dang: 'chuoi', ten: 'Tìm lúc kẻ lừa lộ mặt', kieu: 'chat', tu: 'Nhãn Hàng Mỹ Phẩm', hoi: 'Chạm vào tin nhắn ĐẦU TIÊN cho thấy đây là lừa đảo.',
+      tinNhan: [{ ke: 1, t: 'Chào em, video TikTok của em rất dễ thương!' }, { ke: 1, t: 'Bên chị muốn mời em làm KOL, gửi quà miễn phí cho em review.' }, { ke: 1, t: 'Em đóng 150.000đ đặt cọc phí vận chuyển nhé.' }, { ke: 1, t: 'Tiền cọc sẽ hoàn lại ngay sau khi em đăng video.' }], dapAn: 2,
+      giaiThich: '“Quà miễn phí” nhưng phải đặt cọc là lừa đảo.' },
+    { id: 'N3.7', dang: 'chuoi', ten: 'Tìm lúc kẻ lừa lộ mặt', kieu: 'chat', tu: 'Admin Sự Kiện Game', hoi: 'Chạm vào tin nhắn ĐẦU TIÊN cho thấy đây là lừa đảo.',
+      tinNhan: [{ ke: 1, t: 'Chúc mừng! Tài khoản của em trúng skin giới hạn.' }, { ke: 1, t: 'Để nhận, bên mình cần xác minh chủ tài khoản.' }, { ke: 1, t: 'Em gửi mã vừa gửi về điện thoại em cho admin nhé.' }, { ke: 1, t: 'Nhanh kẻo hết hạn trong 5 phút!' }], dapAn: 2,
+      giaiThich: 'Xin mã gửi về điện thoại em là đang chiếm tài khoản của em.' },
+    { id: 'N3.8', dang: 'sx', ten: 'Sắp xếp', hoi: 'Em lỡ đọc mã OTP cho người lạ. Sắp xếp 4 việc theo thứ tự cần làm. Chạm lần lượt từ việc 1.',
+      buoc: ['Gọi ngay tổng đài ngân hàng để khóa tài khoản', 'Giữ lại tin nhắn, lịch sử cuộc gọi làm bằng chứng', 'Báo công an nơi cư trú', 'Báo gia đình, bạn bè để đề phòng'],
+      giaiThich: 'Khóa tài khoản trước tiên để chặn tiền bị rút.' }
+  ],
+  /* Cấp 4 · Vận dụng cao */
+  [
+    _from('N4.1', LUYEN_TAP_HS.find(x => x.id === 'L5')),
+    _tn('N4.2', 'Xử lý khẩn cấp', { kieu: 'sms', tu: 'Ngân hàng', noiDung: 'Ma OTP cua quy khach la 482913. Khong cung cap ma nay cho bat ky ai.' }, 'Em vừa lỡ đọc mã này cho một người lạ qua điện thoại. Việc làm ĐẦU TIÊN là gì?',
+      [['Gọi ngay tổng đài in trên thẻ để khóa tài khoản'], ['Gọi lại số kia xin hủy giao dịch', 'Số đó vẫn là kẻ gian.'], ['Đổi mật khẩu Facebook', 'Sai tài khoản cần bảo vệ: kẻ gian đang nhắm vào tài khoản ngân hàng.'], ['Chờ xem có bị trừ tiền không', 'Chậm là mất tiền.']],
+      'Báo ngân hàng càng sớm càng có cơ hội chặn giao dịch.', { thoiGian: 30 }),
+    _tn('N4.3', 'Video giả bằng AI', { kieu: 'video', tu: 'Anh họ (Facebook)', noiDung: '(Hình hơi mờ, giọng giống anh họ) Em ơi chuyển gấp anh 4 triệu vào tài khoản này, anh đang kẹt!' }, 'Hình và giọng đều giống anh họ. Em làm gì?',
+      [['Tắt máy, gọi điện thoại thường cho anh theo số đã lưu'], ['Yêu cầu anh quay mặt sang hai bên, thấy bình thường thì chuyển', 'Video giả ngày càng khó phát hiện bằng mắt.'], ['Chuyển vì tài khoản đúng tên anh họ', 'Tên tài khoản không chứng minh ai đang nhắn.']],
+      'Hình ảnh và giọng nói có thể bị làm giả bằng AI. Kiểm tra lại bằng cuộc gọi thường tới số quen.', { thoiGian: 30 }),
+    _tn('N4.4', 'Xử lý tình huống', { kieu: 'chat', tu: 'Nhóm Cộng Tác Viên', noiDung: 'Tài khoản của em đang bị lỗi hệ thống. Em nạp 2 triệu để kích hoạt lại thì rút được 5 triệu hoa hồng nhé.' }, 'Em đã nhận hoa hồng thật 3 lần trước đó. Bây giờ em làm gì?',
+      [['Dừng lại, không nạp, báo bố mẹ'], ['Nạp vì đã nhận tiền thật 3 lần', 'Tiền thật ban đầu chính là mồi nhử.'], ['Hỏi admin cách rút không cần nạp rồi làm theo', 'Vẫn đi theo kịch bản của kẻ gian.']],
+      '“Lỗi hệ thống, nạp thêm mới rút được” là bước cuối của lừa đảo việc nhẹ lương cao.', { thoiGian: 30 }),
+    _tn('N4.5', 'Lừa đảo lần hai', { kieu: 'post', tu: 'Trang “Cục An ninh mạng hỗ trợ”', noiDung: 'Hỗ trợ lấy lại 100% tiền bị lừa. Phí hồ sơ 500.000đ. Nhắn tin ngay để được tư vấn!' }, 'Em vừa bị lừa mất tiền và thấy trang này. Em làm gì?',
+      [['Không liên hệ, đến công an trình báo trực tiếp'], ['Liên hệ nhưng không đóng phí', 'Họ sẽ xin thông tin cá nhân để lừa tiếp.'], ['Đóng phí vì trang có logo công an', 'Logo làm giả được.']],
+      'Bộ Công an cảnh báo kẻ gian mạo danh công an, công ty luật để lừa nạn nhân lần hai.', { thoiGian: 30 }),
+    _tn('N4.6', 'Đã xác minh', { kieu: 'chat', tu: 'Bố', noiDung: 'Con chuyển giúp bố 200.000đ tiền điện vào số tài khoản điện lực này nhé.' }, 'Em đã gọi điện thường vào số bố đã lưu, bố xác nhận đúng. Bây giờ em làm gì?',
+      [['Chuyển, vì đã xác minh qua kênh khác'], ['Vẫn không chuyển, chặn Zalo của bố', 'Đã xác minh qua cuộc gọi thường thì an toàn. Nghi ngờ quá mức cũng là sai.'], ['Gửi mã OTP cho bố để bố tự chuyển', 'Không đưa OTP cho bất kỳ ai.']],
+      'Xác minh qua kênh khác (gọi số đã lưu) là cách đúng trước khi chuyển tiền.', { thoiGian: 30 }),
+    _tn('N4.7', 'Bắt cóc online', { kieu: 'call', tu: 'Số lạ xưng công an', noiDung: 'Em liên quan đến vụ án. Em đến khách sạn X ngay, tắt liên lạc với gia đình để phục vụ điều tra.' }, 'Em làm gì?',
+      [['Không đi, báo ngay bố mẹ, đến trụ sở công an cùng bố mẹ'], ['Đi nhưng nhắn địa chỉ cho bạn thân', 'Vẫn rơi vào bẫy “bắt cóc online”.'], ['Hỏi tên, cấp bậc rồi làm theo', 'Tên, cấp bậc bịa ra được.']],
+      'Công an không làm việc qua điện thoại, không bắt cắt liên lạc với gia đình.', { thoiGian: 30 }),
+    _tn('N4.8', 'Giả danh giáo viên', { kieu: 'chat', tu: 'Thầy Chủ Nhiệm (tài khoản mới)', noiDung: 'Em bảo mẹ chuyển 1,2 triệu tiền học thêm vào tài khoản này trước 17h hôm nay nhé.' }, 'Ảnh đại diện và tên đúng là thầy. Em làm gì?',
+      [['Hỏi trực tiếp thầy ở trường hoặc gọi số thầy đã lưu'], ['Chuyển vì ảnh đại diện đúng là thầy', 'Ảnh lấy được từ mạng.'], ['Nhắn lại hỏi “thầy phải không ạ?” trên chính tài khoản đó', 'Kẻ gian sẽ trả lời “đúng”.']],
+      'Tài khoản mới, giục chuyển tiền gấp là dấu hiệu giả danh. Xác minh qua kênh khác.', { thoiGian: 30 })
+  ]
+];
+const TEN_CAP = [{ ten: 'Cấp 1 · Nhận biết', icon: '🌱', mo: 'Nhìn là nhận ra: an toàn hay lừa đảo?' }, { ten: 'Cấp 2 · Thông hiểu', icon: '🔍', mo: 'Chỉ ra dấu hiệu và cách xử lý đúng.' }, { ten: 'Cấp 3 · Vận dụng', icon: '🧩', mo: 'Phân tích chuỗi tin nhắn, so sánh thật – giả.' }, { ten: 'Cấp 4 · Vận dụng cao', icon: '🏆', mo: 'Tình huống khó, có tính giờ!' }];
+const TRONG_SO = [1, 1, 1.5, 1.5];
+
+/* Câu hỏi nhanh: nhiễu mới */
+Object.assign(BAI_8.find(b => b.id === 'A1').hoiNhanh, { a: ['Dừng lại, không nạp, báo bố mẹ hoặc thầy cô', 'Nạp 300.000đ vì đã nhận tiền thật', 'Hỏi admin cho rút 150.000đ trước rồi mới nạp'], gt: ['', 'Tiền thật ban đầu là mồi nhử.', 'Vẫn đi theo kịch bản; số tiền phải nạp sau sẽ lớn hơn.'], d: 0 });
+Object.assign(BAI_8.find(b => b.id === 'A3').hoiNhanh, { a: ['Từ chối: tài khoản đứng tên mình có thể bị dùng nhận tiền lừa đảo', 'Đồng ý vì là bạn quen', 'Cho mượn vì là bạn thân, dặn chỉ dùng 1 lần'], gt: ['', 'Quen biết không làm việc này an toàn hơn.', 'Một lần cũng đủ để tài khoản em dính vào tiền lừa đảo.'], d: 0 });
+Object.assign(BAI_8.find(b => b.id === 'B3').hoiNhanh, { a: ['Không đọc mã, tắt máy, ra cửa hàng nhà mạng hỏi trực tiếp', 'Hỏi tên, mã nhân viên rồi mới đọc mã', 'Gọi lại vào số vừa gọi đến để hỏi cho chắc'], gt: ['', 'Tên, mã nhân viên bịa ra được.', 'Gọi lại số đó vẫn gặp kẻ gian.'], d: 0 });
+
+/* Hai đề song song (phiên người lớn tuổi) */
+const _tnN = (id, muc, dt, hoi, a, giaiThich, ghiAm) => Object.assign(_tn(id, 'Xử lý tình huống', dt, hoi, a, giaiThich), { muc }, ghiAm ? { ghiAm } : {});
+const DE_TRUOC = [
+  Object.assign(_ts('T1', 'sms', '+84 8xx xxx 302', 'Chuc mung bac trung thuong xe may. Chuyen 2.000.000d phi nhan thuong de nhan xe.', 'lua', 'Trúng thưởng mà phải nộp tiền trước là lừa đảo.'), { muc: 1 }),
+  Object.assign(_ts('T2', 'sms', 'NGANHANG', 'TK ...2081 -450,000VND. ND: Thanh toan tien dien thang 11. SD: 3,120,000VND.', 'an', 'Tin báo đúng khoản tiền điện bác vừa trả, không có đường link: tin thật.'), { muc: 1 }),
+  _tnN('T3', 2, { kieu: 'call', tu: 'Số lạ xưng nhà mạng', noiDung: 'Sim của bác sắp bị khóa. Bác đọc mã vừa nhận được để em giữ số cho bác.' }, 'Bác làm gì?',
+    [['Không đọc mã, tắt máy, ra cửa hàng nhà mạng hỏi'], ['Hỏi tên, mã nhân viên rồi mới đọc mã', 'Kẻ gian bịa tên, mã nhân viên dễ dàng.'], ['Gọi lại vào số vừa gọi đến để hỏi cho chắc', 'Gọi lại số đó vẫn gặp kẻ gian.']], 'Không đọc mã cho bất kỳ ai.'),
+  { id: 'T4', muc: 2, dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Hai tin nhắn cùng xưng ngân hàng. Tin nào là GIẢ?',
+    ds: [{ kieu: 'sms', tu: 'NGANHANG', noiDung: 'TK ...4417 -500,000VND luc 08:12. SD: 2,300,000VND. ND: Thanh toan tien nuoc.' }, { kieu: 'sms', tu: 'NGANHANG-TB', noiDung: 'Tai khoan cua quy khach se bi khoa. Xac thuc ngay tai: nganhang-xacthuc.cc' }], gia: 1,
+    giaiThich: 'Tin giả đe dọa khóa tài khoản và kèm đường link lạ.' },
+  Object.assign({}, HOI_NHANH.B4, { id: 'T5', muc: 3 }),
+  _tnN('T6', 4, { kieu: 'video', tu: 'Gọi video Zalo (người mặc đồ giống công an)', noiDung: 'Bác liên quan đến một vụ án. Bác chuyển tiền vào tài khoản tạm giữ để chứng minh trong sạch, không được nói với con cháu.' }, 'Bác làm gì?',
+    [['Tắt máy, báo con cháu và công an xã'], ['Hỏi số hiệu, thấy đúng thì làm theo', 'Trang phục, số hiệu đều giả được; công an không làm việc qua video.'], ['Chuyển một ít để chứng minh trong sạch', 'Không có “tài khoản tạm giữ”; chuyển bao nhiêu mất bấy nhiêu.']],
+    'Công an không gọi video để làm việc, không bắt chuyển tiền. Ở Bắc Sơn (Lạng Sơn) đã có người suýt bị lừa đúng cách này.')
+];
+const DE_SAU = [
+  Object.assign(_ts('S1', 'sms', '+84 7xx xxx 915', 'So thue bao cua bac trung ti vi. Chuyen 1.500.000d phi van chuyen de nhan qua.', 'lua', 'Trúng thưởng mà phải nộp tiền trước là lừa đảo.'), { muc: 1 }),
+  Object.assign(_ts('S2', 'sms', 'NHAMANG', 'Quy khach da nap thanh cong 50.000d tu the cao. Tai khoan chinh: 62.000d.', 'an', 'Tin báo đúng thẻ cào bác vừa nạp, không có đường link: tin thật.'), { muc: 1 }),
+  _tnN('S3', 2, { kieu: 'call', tu: 'Số lạ xưng ngân hàng', noiDung: 'Tài khoản bác có giao dịch lạ. Bác đọc mã vừa nhận được để em hủy giao dịch.' }, 'Bác làm gì?',
+    [['Không đọc mã, tắt máy, gọi tổng đài in trên thẻ ngân hàng'], ['Hỏi tên, mã nhân viên rồi mới đọc mã', 'Kẻ gian bịa tên, mã nhân viên dễ dàng.'], ['Gọi lại vào số vừa gọi đến để hỏi cho chắc', 'Gọi lại số đó vẫn gặp kẻ gian.']], 'Ngân hàng không gọi điện xin mã OTP.', 'Bác sẽ nói gì với người xưng nhân viên ngân hàng?'),
+  { id: 'S4', muc: 2, dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Hai tin nhắn đều xưng nhà trường. Tin nào là GIẢ?',
+    ds: [{ kieu: 'sms', tu: 'Nhà trường', noiDung: 'Kính mời phụ huynh dự họp lúc 7h30 Chủ nhật tại lớp. Nhà trường không thu khoản tiền nào qua tin nhắn.' }, { kieu: 'chat', tu: 'Cô Chủ Nhiệm (mới)', noiDung: 'Phụ huynh chuyển gấp 500.000đ phí hồ sơ trong hôm nay vào tài khoản cá nhân của cô.' }], gia: 1,
+    giaiThich: 'Giục chuyển tiền gấp vào tài khoản cá nhân là dấu hiệu giả danh giáo viên.' },
+  { id: 'S5', muc: 3, dang: 'chuoi', ten: 'Tìm lúc kẻ lừa lộ mặt', kieu: 'chat', tu: 'Cháu', hoi: 'Tài khoản Zalo của cháu có thể đã bị chiếm. Chạm vào tin nhắn ĐẦU TIÊN cho thấy điều đó.', ghiAm: 'Bác sẽ trả lời cháu thế nào?',
+    tinNhan: [{ ke: 1, t: 'Bà ơi' }, { ke: 1, t: 'Điện thoại cháu hỏng, cháu đang dùng nhờ Zalo của bạn.' }, { ke: 1, t: 'Bà mua giúp cháu 2 thẻ cào 500.000đ, chụp mã gửi cháu nhé.' }, { ke: 1, t: 'Cháu cần gấp lắm bà ạ.' }], dapAn: 2,
+    giaiThich: 'Nhờ mua thẻ cào, gửi mã là dấu hiệu rõ nhất. Gọi lại số quen của cháu để hỏi.' },
+  _tnN('S6', 4, { kieu: 'video', tu: 'Con trai (gọi video Zalo)', noiDung: '(Hình mờ, giọng giống con, nói vội) Mẹ ơi chuyển gấp 10 triệu vào tài khoản bạn con, con không nói được lâu!' }, 'Hình và giọng giống con. Bác làm gì?',
+    [['Tắt máy, gọi điện thoại thường cho con theo số đã lưu'], ['Hỏi thêm vài câu trên video cho chắc', 'Hình và giọng giả bằng AI vẫn trả lời được.'], ['Chuyển trước một nửa cho con đỡ gấp', 'Vẫn là chuyển cho kẻ gian.']],
+    'Hình và giọng có thể bị làm giả bằng AI. Luôn gọi lại số quen để kiểm tra.', 'Bác sẽ làm gì khi thấy video này?')
+];
+/* Luyện thêm trong phần Cùng học (không tính điểm) */
+const LUYEN_THEM_NLT = [Object.assign({}, BAI_TAP_NLT.find(b => b.id === 'P2'), { id: 'LT1' }), Object.assign({}, BAI_TAP_NLT.find(b => b.id === 'P3'), { id: 'LT2', ghiAm: null })];
+const TU_ON3 = [].concat(DE_TRUOC, DE_SAU.map(b => Object.assign({}, b, { ghiAm: null })), LUYEN_THEM_NLT, NGAN_HANG[0].filter(b => b.dang === 'ts'));
+
+Object.assign(NGAN_HANG[0][5], { boiCanh: 'Em vừa TỰ bấm chuyển tiền trên ứng dụng ngân hàng của mình và nhận tin này. Nhập mã vào chính ứng dụng đó có an toàn không?' });
+Object.assign(NGAN_HANG[0][6], { boiCanh: 'Em cài VNeID theo cách này.' });
+
 </script>
 <script>
 /* ===================== CẤU HÌNH (sửa khi chuyển giao) ===================== */
@@ -860,7 +994,7 @@ const MOCK = {
     if (r.luyenTap != null) { h.luyenTapCaoNhat = Math.max(h.luyenTapCaoNhat, r.luyenTap); if (r.luyenTap >= CONFIG.DIEM_LUYEN_TAP) h.datLuyenTap = true; }
     this.save(d); return this.out(h); },
   submitExam(r) { const d = this.db(), h = this.hs(d, r.hsId); h.soLanThi++; h.diemCaoNhat = Math.max(h.diemCaoNhat, r.score);
-    if (r.score >= CONFIG.DIEM_DAT && !h.dat) { h.dat = true; h.maThe = 'DS-' + viTat(h.truong) + '-' + h.lop + '-' + maNgan(4); }
+    if (r.score >= CONFIG.DIEM_DAT && r.daCap4 !== false && !h.dat) { h.dat = true; h.maThe = 'DS-' + viTat(h.truong) + '-' + h.lop + '-' + maNgan(4); }
     this.save(d); return this.out(h); },
   createSession(r) { const d = this.db(), h = this.hs(d, r.hsId); if (!h.dat) throw new Error('Em cần đạt Thẻ Đại sứ trước khi mở phiên.');
     const ma = viTat(h.truong) + '-' + h.lop + '-' + maNgan(5);
@@ -992,14 +1126,15 @@ function renderBai(item, box, opt, done) {
   const khoaChoGhiAm = () => kq.canGhiAm;
 
   if (item.dang === 'ts') {
-    vung.innerHTML = dienThoai(item) + `<p style="font-weight:700;text-align:center">Đây là an toàn hay lừa đảo?</p><div class="ans"><button class="an" data-v="an">✔ AN TOÀN</button><button class="lua" data-v="lua">✖ LỪA ĐẢO</button></div>`;
+    vung.innerHTML = (item.boiCanh ? `<p style="font-weight:700">${esc(item.boiCanh)}</p>` : '') + dienThoai(item) + `<p style="font-weight:700;text-align:center">${item.boiCanh ? 'Việc này' : 'Đây là'} an toàn hay lừa đảo?</p><div class="ans"><button class="an" data-v="an">✔ AN TOÀN</button><button class="lua" data-v="lua">✖ LỪA ĐẢO</button></div>`;
     $$('.ans button', vung).forEach(b => b.onclick = () => { $$('.ans button', vung).forEach(x => x.disabled = true); ketThuc(b.dataset.v === item.dapAn, b.dataset.v); });
     if (opt.nlt) docNeuAuto(item.tu + ' nói: ' + item.noiDung + '. Đây là an toàn hay lừa đảo?');
   }
   else if (item.dang === 'tn') {
     vung.innerHTML = (item.dt ? dienThoai(item.dt) : '') + (item.ghiAm && opt.ghiAm ? `<div class="recbox"><b>🎙 ${esc(item.ghiAm)}</b><p class="muted">Bác tự nói câu trả lời, cháu bấm ghi âm. Sau đó mới chọn đáp án.</p><div class="ga"></div></div>` : '') +
-      hoi + `<div class="opt khoa-vung">${item.a.map((a, j) => `<button data-j="${j}">${'ABCD'[j]}. ${esc(a)}</button>`).join('')}</div>`;
-    $$('.opt button', vung).forEach(b => b.onclick = () => { if (daXong) return; const j = +b.dataset.j; $$('.opt button', vung).forEach(x => { const xj = +x.dataset.j; if (xj === item.d) x.classList.add('dung'); else if (xj === j) x.classList.add('sai'); x.disabled = true; }); ketThuc(j === item.d, j); });
+      hoi + `<div class="opt khoa-vung">${shuffle(item.a.map((a, j) => j)).map((j, k) => `<button data-j="${j}">${'ABCD'[k]}. ${esc(item.a[j])}</button>`).join('')}</div>`;
+    $$('.opt button', vung).forEach(b => b.onclick = () => { if (daXong) return; const j = +b.dataset.j; $$('.opt button', vung).forEach(x => { const xj = +x.dataset.j; if (xj === item.d) x.classList.add('dung'); else if (xj === j) x.classList.add('sai'); x.disabled = true; });
+      const gtRieng = j !== item.d && item.gt && item.gt[j] ? '“' + item.a[j] + '”: ' + item.gt[j] + ' ' : ''; ketThuc(j === item.d, j, gtRieng ? gtRieng + (item.giaiThich || '') : undefined); });
     if (opt.nlt) docNeuAuto((item.dt ? item.dt.tu + ' nói: ' + item.dt.noiDung + '. ' : '') + (item.ghiAm && opt.ghiAm ? item.ghiAm : item.hoi));
   }
   else if (item.dang === 'soi') {
@@ -1066,9 +1201,9 @@ function renderBai(item, box, opt, done) {
   }
   else if (item.dang === 'dc') {
     vung.innerHTML = hoi + `<div class="dc">${item.ds.map((t, i) => `<div class="dc-o" data-i="${i}"><div class="dc-nhan">Tin ${'AB'[i]}</div>${dienThoai(t)}</div>`).join('')}</div>
-      <div class="ans"><button class="lua" data-i="0">Tin A là GIẢ</button><button class="lua" data-i="1">Tin B là GIẢ</button></div>`;
-    $$('.ans button', vung).forEach(b => b.onclick = () => { const i = +b.dataset.i; $$('.ans button', vung).forEach(x => x.disabled = true);
-      $$('.dc-o', vung).forEach(o => o.classList.add(+o.dataset.i === item.gia ? 'gia' : 'that')); ketThuc(i === item.gia, i); });
+      <div class="ans dc-ans"><button class="lua" data-i="0">Tin A là GIẢ</button><button class="lua" data-i="1">Tin B là GIẢ</button><button class="lua" data-i="2">Cả hai đều GIẢ</button><button class="an" data-i="3">Cả hai đều THẬT</button></div>`;
+    $$('.ans button', vung).forEach(b => b.onclick = () => { const i = +b.dataset.i; $$('.ans button', vung).forEach(x => { x.disabled = true; if (+x.dataset.i === item.gia) x.classList.add('dung-dc'); });
+      $$('.dc-o', vung).forEach(o => { const k = +o.dataset.i; o.classList.add(item.gia === 2 || item.gia === k ? 'gia' : 'that'); }); ketThuc(i === item.gia, i); });
     if (opt.nlt) docNeuAuto(item.hoi + ' Tin A: ' + item.ds[0].noiDung + '. Tin B: ' + item.ds[1].noiDung);
   }
   else if (item.dang === 'chuoi') {
@@ -1326,8 +1461,10 @@ function viewBai(id) {
 /* Luyện tập theo 4 cấp độ */
 function viewLuyenTap() {
   const hs = hsHienTai(); if (!hs) return go('#/hs');
-  const tong = CAP_DO.reduce((a, c) => a + c.ds.length, 0);
-  let c = 0, i = 0, dung = 0; const theoCap = CAP_DO.map(() => 0);
+  const CAP_DO = TEN_CAP.map((t, k) => Object.assign({}, t, { ds: shuffle(NGAN_HANG[k]).slice(0, 3) }));
+  LS.set('lcs_lt_ids', CAP_DO.flatMap(x => x.ds.map(b => b.id)));
+  const tong = CAP_DO.reduce((a, c) => a + c.ds.length, 0), toiDa = CAP_DO.reduce((a, x, k) => a + x.ds.length * TRONG_SO[k], 0);
+  let c = 0, i = 0, dung = 0, diem = 0; const theoCap = CAP_DO.map(() => 0);
   const gioiThieu = () => {
     const cap = CAP_DO[c];
     app().innerHTML = quayLai('#/hs') + `<h2>🎯 Luyện tập</h2><div class="cap-bar">${CAP_DO.map((x, k) => `<div class="${k < c ? 'xong' : k === c ? 'dang' : ''}"><b>${x.icon}</b>${esc(x.ten.split(' · ')[0])}</div>`).join('')}</div>
@@ -1338,41 +1475,49 @@ function viewLuyenTap() {
     const cap = CAP_DO[c];
     if (i >= cap.ds.length) {
       if (c < CAP_DO.length - 1) { toast(`${cap.icon} Xong ${cap.ten.split(' · ')[0]}: đúng ${theoCap[c]}/${cap.ds.length}`); c++; i = 0; return gioiThieu(); }
-      const diem10 = Math.floor(dung * 10 / tong), dat = diem10 >= CONFIG.DIEM_LUYEN_TAP;
+      const diem10 = Math.round(diem / toiDa * 100) / 10, dat = diem10 >= CONFIG.DIEM_LUYEN_TAP;
       const cu = LS.get('lcs_lt', 0); if (diem10 > cu) LS.set('lcs_lt', diem10);
       api('saveProgress', { hsId: hs.hsId, luyenTap: diem10 }).then(h => LS.set('lcs_hs', h)).catch(() => {});
       if (dat) phaoGiay();
-      app().innerHTML = quayLai('#/hs') + `<div class="card center fade"><div style="font-size:56px">${dat ? '🎯' : '💪'}</div><h2>Em đúng ${dung}/${tong} bài</h2>
+      app().innerHTML = quayLai('#/hs') + `<div class="card center fade"><div style="font-size:56px">${dat ? '🎯' : '💪'}</div><h2>Điểm ${String(diem10).replace('.', ',')}/10</h2><p class="muted">Đúng ${dung}/${tong} bài · Cấp 3–4 mỗi câu 1,5 điểm</p>
         <div class="cap-kq">${CAP_DO.map((x, k) => `<div><b>${x.icon} ${theoCap[k]}/${x.ds.length}</b><span>${esc(x.ten.split(' · ')[1])}</span></div>`).join('')}</div>
-        <p>${dat ? 'Em nhận huy hiệu 🎯 Luyện tập. Bài kiểm tra đã mở!' : 'Cần đúng từ ' + Math.ceil(CONFIG.DIEM_LUYEN_TAP * tong / 10) + '/' + tong + ' bài. Em xem lại bài học rồi làm lại nhé.'}</p></div>
+        <p>${dat ? 'Em nhận huy hiệu 🎯 Luyện tập. Bài kiểm tra đã mở!' : 'Cần từ ' + CONFIG.DIEM_LUYEN_TAP + ' điểm. Mỗi lần làm lại là một bộ câu hỏi khác. Em xem lại bài học rồi thử lại nhé.'}</p></div>
         ${dat ? '<a class="btn vang" href="#/kiemtra">📝 Làm bài kiểm tra</a>' : ''}<button class="btn phu" id="lai">Làm lại luyện tập</button>`;
       $('#lai').onclick = viewLuyenTap; return;
     }
     const so = CAP_DO.slice(0, c).reduce((a, x) => a + x.ds.length, 0) + i;
     app().innerHTML = quayLai('#/hs') + `<h2>🎯 ${esc(cap.icon + ' ' + cap.ten)}</h2><div class="tien-do">${Array.from({ length: tong }, (_, j) => `<i class="${j < so ? 'xong' : j === so ? 'dang' : ''}"></i>`).join('')}</div><div class="muted">Bài ${so + 1}/${tong} · Đúng: ${dung}</div><div id="bt" class="card fade"></div>`;
-    renderBai(cap.ds[i], $('#bt'), {}, r => { if (r.dung) { dung++; theoCap[c]++; } i++; ve(); });
+    renderBai(cap.ds[i], $('#bt'), {}, r => { if (r.dung) { dung++; theoCap[c]++; diem += TRONG_SO[c]; } i++; ve(); });
   };
   gioiThieu();
 }
 
-/* Kiểm tra */
+/* Kiểm tra: 10 câu bốc từ ngân hàng (2-3-3-2), không trùng câu vừa luyện */
 async function viewKiemTra() {
   const hs = hsHienTai(); if (!hs) return go('#/hs');
-  const ds = shuffle(SAT_HACH); const chon = {};
-  app().innerHTML = quayLai('#/hs') + `<h2>📝 Bài kiểm tra</h2><p>10 câu. Đạt từ <b>${CONFIG.DIEM_DAT} câu</b> em nhận <b>Thẻ Đại sứ an toàn số</b>.</p>
-    ${ds.map((c, k) => `<div class="card opt" data-k="${k}"><b>Câu ${k + 1}.</b> ${esc(c.q)}${c.a.map((a, j) => `<button data-j="${j}">${'ABCD'[j]}. ${esc(a)}</button>`).join('')}<div class="gt"></div></div>`).join('')}
-    <button class="btn vang" id="nop">Nộp bài</button><div id="kq"></div>`;
-  $$('.card.opt').forEach(c => $$('button', c).forEach(b => b.onclick = () => { if ($('#nop').disabled) return; $$('button', c).forEach(x => x.classList.remove('on')); b.classList.add('on'); chon[c.dataset.k] = +b.dataset.j; }));
-  $('#nop').onclick = async () => {
-    const con = ds.length - Object.keys(chon).length; if (con) return toast('Em còn ' + con + ' câu chưa chọn.');
-    $('#nop').disabled = true; let score = 0;
-    $$('.card.opt').forEach(c => { const q = ds[+c.dataset.k], j = chon[c.dataset.k]; if (j === q.d) score++; $$('button', c).forEach(b => { const x = +b.dataset.j; if (x === q.d) b.classList.add('dung'); else if (x === j) b.classList.add('sai'); }); $('.gt', c).innerHTML = `<p class="muted">💡 ${esc(q.g)}</p>`; });
-    try { const h = await api('submitExam', { hsId: hs.hsId, score, total: ds.length }); LS.set('lcs_hs', h);
-      if (score >= CONFIG.DIEM_DAT) { phaoGiay(); $('#kq').innerHTML = `<div class="card center"><h2>🎉 Em đạt ${score}/10!</h2><p>Em đã trở thành Đại sứ an toàn số.</p></div>${theDaiSu(h)}<button class="btn phu" id="taiThe">⬇️ Tải Thẻ Đại sứ</button><a class="btn vang" href="#/phien">🤝 Sang Buổi 2: Phiên cùng người lớn tuổi</a>`; $('#taiThe').onclick = () => taiTheDaiSu(h); }
-      else $('#kq').innerHTML = `<div class="card center"><h2>Em đạt ${score}/10</h2><p>Cần từ ${CONFIG.DIEM_DAT} câu. Em đọc phần giải thích rồi làm lại nhé.</p></div><button class="btn" id="lai">Làm lại</button>`;
-      const l = $('#lai'); if (l) l.onclick = viewKiemTra; $('#kq').scrollIntoView({ behavior: 'smooth' });
-    } catch (e) { toast(e.message); $('#nop').disabled = false; }
+  const daLuyen = LS.get('lcs_lt_ids', []), SO = [2, 3, 3, 2];
+  const ds = SO.flatMap((n, k) => { const con = NGAN_HANG[k].filter(b => !daLuyen.includes(b.id)); return shuffle(con.length >= n ? con : NGAN_HANG[k]).slice(0, n).map(b => Object.assign({}, b, { capDo: k })); });
+  const toiDa = ds.reduce((a, b) => a + TRONG_SO[b.capDo], 0);
+  let i = 0, diem = 0, dung = 0, cap4 = 0; const theoCap = [0, 0, 0, 0];
+  const batDau = () => { app().innerHTML = quayLai('#/hs') + `<h2>📝 Bài kiểm tra</h2><div class="card fade"><p>10 câu từ dễ đến khó, khác với các câu em vừa luyện.</p>
+    <ul><li>Cấp 1–2: mỗi câu 1 điểm · Cấp 3–4: mỗi câu 1,5 điểm (quy về thang 10)</li><li>Nhận <b>Thẻ Đại sứ</b> khi đạt từ <b>${CONFIG.DIEM_DAT} điểm</b> và đúng <b>ít nhất 1 câu Cấp 4</b></li></ul></div><button class="btn vang" id="bd">Bắt đầu</button>`; $('#bd').onclick = ve; };
+  const ve = () => {
+    if (i >= ds.length) return nop();
+    const b = ds[i], t = TEN_CAP[b.capDo];
+    app().innerHTML = quayLai('#/hs') + `<h2>📝 Câu ${i + 1}/10 · ${t.icon} ${esc(t.ten)}</h2><div class="tien-do">${ds.map((_, j) => `<i class="${j < i ? 'xong' : j === i ? 'dang' : ''}"></i>`).join('')}</div><div id="bt" class="card fade"></div>`;
+    renderBai(b, $('#bt'), {}, r => { if (r.dung) { dung++; diem += TRONG_SO[b.capDo]; theoCap[b.capDo]++; if (b.capDo === 3) cap4++; } i++; ve(); });
   };
+  const nop = async () => {
+    const score = Math.round(diem / toiDa * 100) / 10, dat = score >= CONFIG.DIEM_DAT && cap4 > 0, s = String(score).replace('.', ',');
+    app().innerHTML = quayLai('#/hs') + `<div class="card center"><p>Đang lưu kết quả…</p></div>`;
+    try { const h = await api('submitExam', { hsId: hs.hsId, score, total: 10, daCap4: cap4 > 0 }); LS.set('lcs_hs', h);
+      const bang = `<div class="cap-kq">${TEN_CAP.map((x, k) => `<div><b>${x.icon} ${theoCap[k]}/${SO[k]}</b><span>${esc(x.ten.split(' · ')[1])}</span></div>`).join('')}</div>`;
+      if (dat && h.dat) { phaoGiay(); app().innerHTML = quayLai('#/hs') + `<div class="card center"><h2>🎉 Em đạt ${s}/10!</h2>${bang}<p>Em đã trở thành Đại sứ an toàn số.</p></div>${theDaiSu(h)}<button class="btn phu" id="taiThe">⬇️ Tải Thẻ Đại sứ</button><a class="btn vang" href="#/phien">🤝 Sang Buổi 2: Phiên cùng người lớn tuổi</a>`; $('#taiThe').onclick = () => taiTheDaiSu(h); }
+      else app().innerHTML = quayLai('#/hs') + `<div class="card center"><h2>Em đạt ${s}/10</h2>${bang}<p>${score >= CONFIG.DIEM_DAT ? 'Em đủ điểm nhưng chưa đúng câu Cấp 4 nào.' : 'Cần từ ' + CONFIG.DIEM_DAT + ' điểm.'} Lần làm lại sẽ là bộ câu hỏi khác.</p></div><a class="btn phu" href="#/luyentap">🎯 Luyện tập thêm</a><button class="btn" id="lai">Làm lại bài kiểm tra</button>`;
+      const l = $('#lai'); if (l) l.onclick = viewKiemTra;
+    } catch (e) { toast(e.message); app().innerHTML = quayLai('#/hs') + `<div class="card center"><p>Chưa lưu được kết quả (${esc(e.message)}).</p></div><button class="btn" id="thu">Thử lưu lại</button>`; $('#thu').onclick = nop; }
+  };
+  batDau();
 }
 
 function viewKhiLua(nlt) {
@@ -1446,9 +1591,14 @@ function buocMic() {
 }
 function buocKhoiDong() {
   const i = S.truoc.length;
-  if (i >= KHOI_DONG2.length) { S.buoc = 4; return veBuoc(); }
-  app().innerHTML = tienDo(3) + `<h2>⚡ Khởi động · câu ${i + 1}/${KHOI_DONG2.length}</h2><p class="muted">Trước khi học, mình thử xem bác nhận ra được bao nhiêu nhé!</p><div id="bt" class="card fade"></div>` + nutHuy();
-  ganHuy(); renderBai(KHOI_DONG2[i], $('#bt'), { nlt: true }, r => { S.truoc.push({ id: r.id, chon: r.chon, dung: r.dung }); luuS(); buocKhoiDong(); });
+  if (i >= DE_TRUOC.length) { S.buoc = 4; return veBuoc(); }
+  app().innerHTML = tienDo(3) + `<h2>⚡ Khởi động · câu ${i + 1}/${DE_TRUOC.length}</h2><p class="muted">Trước khi học, mình thử xem bác nhận ra được bao nhiêu nhé!</p><div id="bt" class="card fade"></div>` + nutHuy();
+  ganHuy(); renderBai(DE_TRUOC[i], $('#bt'), { nlt: true }, r => { S.truoc.push({ id: r.id, chon: r.chon, dung: r.dung }); luuS(); buocKhoiDong(); });
+}
+function luyenThem(k) {
+  if (k >= LUYEN_THEM_NLT.length) { S.buoc = 5; return veBuoc(); }
+  app().innerHTML = tienDo(4) + `<h2>🤝 Cùng luyện thêm · ${k + 1}/${LUYEN_THEM_NLT.length}</h2><p class="muted">Phần này để luyện, không tính điểm.</p><div id="bt" class="card fade"></div>` + nutHuy();
+  ganHuy(); renderBai(LUYEN_THEM_NLT[k], $('#bt'), { nlt: true }, () => luyenThem(k + 1));
 }
 function buocCungHoc() {
   const ds = [...CUNG_HOC, { id: 'QT', icon: '⭐', ten: 'Quy tắc vàng', quyTac: true }];
@@ -1464,15 +1614,15 @@ function buocCungHoc() {
     ganHuy();
     docNeuAuto(c.quyTac ? 'Quy tắc vàng. Một: Dừng, không làm theo. Hai: Hỏi con cháu, người thân. Ba: Kiểm tra, gọi số chính thức, báo công an xã.' : c.ten + '. Dấu hiệu: ' + c.dauHieu.join('. ') + '. Cần nhớ: ' + c.canNho);
     $('#lui').onclick = () => { if (i > 0) { i--; ve(); } };
-    $('#toi').onclick = () => { if (i < ds.length - 1) { i++; ve(); } else { S.buoc = 5; veBuoc(); } };
+    $('#toi').onclick = () => { if (i < ds.length - 1) { i++; ve(); } else luyenThem(0); };
   };
   ve();
 }
 function buocBaiTap() {
   const i = S.sau.length;
-  if (i >= BAI_TAP_NLT2.length) { S.buoc = 6; return veBuoc(); }
-  app().innerHTML = tienDo(5) + `<h2>✍️ Bài tập · ${i + 1}/${BAI_TAP_NLT2.length}</h2><div id="bt" class="card fade"></div>` + nutHuy();
-  ganHuy(); renderBai(BAI_TAP_NLT2[i], $('#bt'), { nlt: true, ghiAm: S.dongYGhiAm, maPhien: S.ma }, r => {
+  if (i >= DE_SAU.length) { S.buoc = 6; return veBuoc(); }
+  app().innerHTML = tienDo(5) + `<h2>✍️ Bài tập · ${i + 1}/${DE_SAU.length}</h2><div id="bt" class="card fade"></div>` + nutHuy();
+  ganHuy(); renderBai(DE_SAU[i], $('#bt'), { nlt: true, ghiAm: S.dongYGhiAm, maPhien: S.ma }, r => {
     S.sau.push({ id: r.id, dang: r.dang, chon: r.chon, dung: r.dung, canGhiAm: r.canGhiAm && !r.boQuaGhiAm, fileId: r.fileId || '', dur: r.dur || 0, key: S.ma + '_' + r.id }); luuS(); buocBaiTap(); });
 }
 const KHUNG = { tt: 'Truyền thống', hd: 'Hiện đại', tc: 'Thổ cẩm' };
@@ -1531,7 +1681,7 @@ async function buocXong() {
   // gom kết quả ghi âm đã gửi qua hàng chờ
   for (const x of S.sau) if (x.canGhiAm && !x.fileId) { try { x.fileId = HangCho.ketQua(x.key) || await HangCho.gui(x.key) || ''; } catch (e) {} }
   if (!S.anhId && S.anhKey) { try { S.anhId = HangCho.ketQua(S.anhKey) || await HangCho.gui(S.anhKey) || ''; } catch (e) {} }
-  const pt = Math.round(S.truoc.filter(x => x.dung).length / KHOI_DONG2.length * 100), ps = Math.round(S.sau.filter(x => x.dung).length / BAI_TAP_NLT2.length * 100);
+  const pt = Math.round(S.truoc.filter(x => x.dung).length / DE_TRUOC.length * 100), ps = Math.round(S.sau.filter(x => x.dung).length / DE_SAU.length * 100);
   const chiTiet = { truoc: S.truoc, sau: S.sau.map(x => ({ id: x.id, dang: x.dang, chon: x.chon, dung: x.dung, canGhiAm: x.canGhiAm, fileId: x.fileId || '', dur: x.dur })) };
   const conCho = S.sau.filter(x => x.canGhiAm && !x.fileId).length + (S.anhKey && !S.anhId ? 1 : 0);
   try {
@@ -1555,7 +1705,7 @@ function viewTuOn() {
   $('#kl').onclick = () => viewKhiLua(true);
   $('#xem').onclick = () => { let i = 0; const ds = [...CUNG_HOC]; const ve = () => { const c = ds[i]; app().innerHTML = `<a class="back" href="#/tuon" onclick="setTimeout(render,0)">‹ Góc tự ôn</a><h2>${c.icon} ${esc(c.ten)}</h2>${dienThoai(c.tinhHuong)}<div class="card"><b>🔍 Dấu hiệu</b><ul class="dh">${c.dauHieu.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="nho-box">📌 ${esc(c.canNho)}</div>${chuyenThatHtml(c.chuyenThat)}${nguonHtml(c.nguon, true)}<div style="display:flex;gap:8px"><button class="btn phu" id="lui" ${i ? '' : 'disabled'}>‹ Trước</button><button class="btn" id="toi" ${i < ds.length - 1 ? '' : 'disabled'}>Tiếp ›</button></div>`;
     docNeuAuto(c.ten + '. Dấu hiệu: ' + c.dauHieu.join('. ') + '. Cần nhớ: ' + c.canNho); $('#lui').onclick = () => { i--; ve(); }; $('#toi').onclick = () => { i++; ve(); }; }; ve(); };
-  $('#on').onclick = () => { const ds = shuffle(TU_ON2).slice(0, 5); let i = 0, d = 0; const ve = () => {
+  $('#on').onclick = () => { const ds = shuffle(TU_ON3).slice(0, 5); let i = 0, d = 0; const ve = () => {
     if (i >= ds.length) { api('tuOn', { soCau: ds.length, soDung: d }).catch(() => {}); if (d >= 4) phaoGiay();
       app().innerHTML = `<div class="card center fade"><div style="font-size:60px">${d >= 4 ? '🌟' : '💪'}</div><h2>Bác đúng ${d}/${ds.length} câu</h2><p>${d >= 4 ? 'Bác giỏi lắm! Nhớ quy tắc: Dừng – Hỏi – Kiểm tra.' : 'Bác luyện thêm vài lượt nữa nhé. Mỗi lượt câu hỏi lại khác.'}</p></div><button class="btn" id="lai">Luyện lượt khác</button><a class="btn phu" href="#/tuon" onclick="setTimeout(render,0)">Về Góc tự ôn</a>`;
       docNeuAuto('Bác đúng ' + d + ' trên ' + ds.length + ' câu.'); $('#lai').onclick = () => $('#on') ? $('#on').click() : (viewTuOn(), $('#on').click()); return; }
@@ -1565,9 +1715,9 @@ function viewTuOn() {
 
 /* ===================== KHU GIÁO VIÊN ===================== */
 let GV = { pw: '', tab: 'tk', D: null, loc: { truong: '', lop: '' } };
-const TEN_BAI = Object.fromEntries([...KHOI_DONG2, ...BAI_TAP_NLT2].map(b => [b.id, (b.ten ? b.ten + ': ' : '') + ((b.dt && b.dt.noiDung) || b.noiDung || b.hoi || '').slice(0, 70)]));
-function moTaChon(id, chon) { const b = [...KHOI_DONG2, ...BAI_TAP_NLT2].find(x => x.id === id); if (!b) return esc(JSON.stringify(chon));
-  if (b.dang === 'dc') return 'Chọn tin ' + 'AB'[chon] + ' là giả'; if (b.dang === 'chuoi') return 'Chạm tin số ' + (+chon + 1);
+const TEN_BAI = Object.fromEntries([...DE_TRUOC, ...DE_SAU].map(b => [b.id, (b.ten ? b.ten + ': ' : '') + ((b.dt && b.dt.noiDung) || b.noiDung || b.hoi || '').slice(0, 70)]));
+function moTaChon(id, chon) { const b = [...DE_TRUOC, ...DE_SAU].find(x => x.id === id); if (!b) return esc(JSON.stringify(chon));
+  if (b.dang === 'dc') return ['Tin A là giả', 'Tin B là giả', 'Cả hai đều giả', 'Cả hai đều thật'][chon] || chon; if (b.dang === 'chuoi') return 'Chạm tin số ' + (+chon + 1);
   if (b.dang === 'ts') return chon === 'lua' ? 'Lừa đảo' : chon === 'an' ? 'An toàn' : '';
   if (b.dang === 'tn') return esc(b.a[chon] || ''); if (b.dang === 'goi') return Array.isArray(chon) ? chon.map((c, k) => c === 'tu' ? 'Từ chối cuộc gọi' : c === 'nghe' ? 'Nghe máy' : '“' + esc(((b.buoc[k - 1] || {}).a || [])[c] || c) + '”').join(' → ') : '';
   if (b.dang === 'sx') return Array.isArray(chon) ? chon.map(i => esc(b.buoc[i].split(' –')[0])).join(' → ') : ''; if (b.dang === 'soi') return Array.isArray(chon) ? chon.length + ' chỗ đã chọn' : ''; return ''; }
@@ -1599,7 +1749,7 @@ function gvThongKe() {
   const hs = locGv(GV.D.students), ss = locGv(GV.D.sessions).filter(p => p.trangThai === 'Hoàn thành');
   const pheu = { 'Đăng ký': hs.length, 'Học xong 8 bài': hs.filter(x => x.soBaiHoc >= 8).length, 'Đạt luyện tập': hs.filter(x => x.datLuyenTap).length, 'Đạt Thẻ Đại sứ': hs.filter(x => x.dat).length, 'Có ít nhất 1 phiên': new Set(ss.map(p => p.hsId)).size };
   const tlBai = {}; ss.forEach(p => [...((p.chiTiet || {}).truoc || []), ...((p.chiTiet || {}).sau || [])].forEach(x => { const o = tlBai[x.id] = tlBai[x.id] || [0, 0]; o[1]++; if (x.dung) o[0]++; }));
-  const ids = [...KHOI_DONG2, ...BAI_TAP_NLT2].map(b => b.id).filter(id => tlBai[id]);
+  const ids = [...DE_TRUOC, ...DE_SAU].map(b => b.id).filter(id => tlBai[id]);
   $('#gvBody').innerHTML = `<div class="kpi"><div><b>${hs.length}</b><span>Học sinh</span></div><div><b>${hs.filter(x => x.dat).length}</b><span>Đại sứ</span></div><div><b>${ss.length}</b><span>Phiên hoàn thành</span></div><div><b>${GV.D.soTuOn}</b><span>Lượt tự ôn</span></div></div>
     <div class="card"><h3 style="margin-top:0">Tiến độ học sinh</h3>${barList(pheu, hs.length || 1, Math.max(1, hs.length))}</div>
     <div class="card"><h3 style="margin-top:0">Người lớn tuổi: % trả lời đúng</h3>${barList({ 'Khởi động (trước học)': tb(ss.map(p => p.diemTruoc)), 'Bài tập (sau học)': tb(ss.map(p => p.diemSau)) }, 0, 100)}
