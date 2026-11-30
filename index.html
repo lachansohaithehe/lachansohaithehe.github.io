@@ -1308,6 +1308,14 @@ function chuyenThatHtml(c) { if (!c) return ''; const n = NGUON[c.n]; return `<d
 /* ===================== ĐIỀU HƯỚNG ===================== */
 const app = () => $('#app');
 function go(h) { location.hash = h; }
+/* Số liệu công khai: hiện ngay bản đã lưu, cập nhật ngầm */
+function layPub(cb) {
+  const c = PUB ? { t: layPub.t || 0, d: PUB } : SS.get('lcs_pub', null);
+  if (c && c.d) { PUB = c.d; try { cb(c.d); } catch (e) {} }
+  if (c && Date.now() - c.t < 60000) return;
+  api('publicStats').then(d => { PUB = d; layPub.t = Date.now(); SS.set('lcs_pub', { t: layPub.t, d }); if (document.body.contains(app())) cb(d); })
+    .catch(e => { if (!c) cb(null, e); });
+}
 window.addEventListener('hashchange', render);
 function render() {
   window.scrollTo(0, 0); if ('speechSynthesis' in window) speechSynthesis.cancel(); GhiAm.dung(); Chuong.tat();
@@ -1382,8 +1390,9 @@ async function viewHome() {
   <a class="btn phu" href="#/xephang">Xem bảng xếp hạng đầy đủ</a>
   <h3>📸 Hai thế hệ – một lá chắn</h3><div class="anh-tuong" id="tuong"></div>
   <p class="center" style="margin-top:22px"><a href="#/gioithieu">Giới thiệu mô hình</a> · <a href="#/nguon">Nguồn tham khảo</a> · <a href="#/gv" class="muted">Khu giáo viên</a></p>`;
-  try {
-    PUB = await api('publicStats');
+  const trang = location.hash;
+  layPub((PUB, err) => { if (location.hash !== trang) return;
+    if (!PUB) { $('#kpi').innerHTML = `<div style="grid-column:1/-1"><span>${esc(err.message)}</span></div>`; $('#xh').innerHTML = ''; return; }
     $('#soHs').textContent = PUB.soDaiSu + ' Đại sứ an toàn số'; $('#soNl').textContent = PUB.soNguoiHoc + ' người lớn tuổi';
     const anh = PUB.photos.slice(0, 5);
     if (anh.length) $$('#vienThuoc>div').forEach((o, i) => { if (anh[i]) o.innerHTML = `<img loading="lazy" src="${esc(anh[i].url)}" alt="Ảnh kỷ niệm hai thế hệ">`; });
@@ -1392,7 +1401,7 @@ async function viewHome() {
     $('#xh').innerHTML = bangXepHang(PUB, { gon: true });
     ganBangXH($('#xh'), PUB, { gon: true });
     $('#tuong').innerHTML = PUB.photos.length ? PUB.photos.map(p => `<figure><img loading="lazy" src="${esc(p.url)}" alt="Ảnh kỷ niệm"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('') : '<p class="muted">Ảnh kỷ niệm sẽ xuất hiện ở đây.</p>';
-  } catch (e) { $('#kpi').innerHTML = `<div style="grid-column:1/-1"><span>${esc(e.message)}</span></div>`; $('#xh').innerHTML = ''; }
+    });
 }
 
 /* ===================== XẾP HẠNG ===================== */
@@ -1425,7 +1434,7 @@ async function viewXepHang() {
     <li>Mỗi phiên cùng người lớn tuổi đủ ghi âm và ảnh: +${CONFIG.DIEM.phien} (tối đa ${CONFIG.SO_PHIEN_TINH_DIEM} phiên)</li>
     <li>Người lớn tuổi tiến bộ sau khi học: +${CONFIG.DIEM.tienBo} · Ảnh được duyệt lên tường: +${CONFIG.DIEM.anhDuyet}</li>
     <li>Danh hiệu: Chiến binh số (100) · Lá chắn bạc (200) · Lá chắn vàng (300)</li></ul></div>`;
-  try { PUB = await api('publicStats'); $('#xh').innerHTML = bangXepHang(PUB); ganBangXH($('#xh'), PUB, {}); } catch (e) { $('#xh').innerHTML = `<p class="muted">${esc(e.message)}</p>`; }
+  const trang = location.hash; layPub((P, err) => { if (location.hash !== trang) return; if (!P) { $('#xh').innerHTML = `<p class="muted">${esc(err.message)}</p>`; return; } $('#xh').innerHTML = bangXepHang(P); ganBangXH($('#xh'), P, {}); });
 }
 
 /* ===================== GIỚI THIỆU ===================== */
@@ -1435,7 +1444,7 @@ async function viewGioiThieu() {
   <h3>Cách làm: 3 bước</h3><div class="steps"><div><b>🎓</b>Học sinh học 8 bài, luyện tập, đạt bài kiểm tra</div><div><b>🤝</b>Về nhà cùng người lớn tuổi học và làm bài tập</div><div><b>📸</b>Ghi âm, ảnh kỷ niệm; người lớn tự ôn tiếp</div></div>
   <h3>Kết quả cập nhật trực tiếp</h3><div class="kpi" id="kpi"><div><b>…</b><span>Đang tải</span></div></div>
   <h3>Video giới thiệu</h3><div class="card center muted">Video giới thiệu sẽ được cập nhật.</div><a class="btn phu" href="#/nguon">📚 Nguồn tham khảo</a>`;
-  try { const P = await api('publicStats'); $('#kpi').innerHTML = `<div><b>${P.soHocSinh}</b><span>Học sinh tham gia</span></div><div><b>${P.soDaiSu}</b><span>Đại sứ an toàn số</span></div><div><b>${P.soNguoiHoc}</b><span>Người lớn tuổi được hướng dẫn</span></div><div><b>${P.tbTruoc}% → ${P.tbSau}%</b><span>Trả lời đúng trước → sau</span></div>`; } catch (e) {}
+  const trang = location.hash; layPub(P => { if (location.hash !== trang || !P) return; $('#kpi').innerHTML = `<div><b>${P.soHocSinh}</b><span>Học sinh tham gia</span></div><div><b>${P.soDaiSu}</b><span>Đại sứ an toàn số</span></div><div><b>${P.soNguoiHoc}</b><span>Người lớn tuổi được hướng dẫn</span></div><div><b>${P.tbTruoc}% → ${P.tbSau}%</b><span>Trả lời đúng trước → sau</span></div>`; });
 }
 
 /* ===================== HỌC SINH ===================== */
@@ -1463,9 +1472,13 @@ function soBaiXong() { const d = LS.get('lcs_done2', {}); return BAI_8.filter(b 
 async function viewHs() {
   let hs = hsHienTai();
   if (!hs) { if (!PUB) try { PUB = await api('publicStats'); } catch (e) {} const f = formHs('Bắt đầu học', () => viewHs()); app().innerHTML = quayLai() + `<h2>🎓 Buổi 1 · Học và trở thành Đại sứ</h2><p>Khoảng 30 phút. Web tự lưu, em có thể làm tiếp lần sau.</p>` + f.html; return f.mount(); }
-  hs = await lamMoiHs();
+  veHs(hs, LS.get('lcs_sophien', 0));
+  const trang = location.hash, cu = JSON.stringify([hs, LS.get('lcs_sophien', 0)]);
+  Promise.all([lamMoiHs(), api('listMySessions', { hsId: hs.hsId }).then(d => d.filter(p => p.trangThai === 'Hoàn thành').length).catch(() => LS.get('lcs_sophien', 0))])
+    .then(([h2, sp]) => { LS.set('lcs_sophien', sp); if (location.hash === trang && JSON.stringify([h2, sp]) !== cu) veHs(h2, sp); });
+}
+function veHs(hs, soPhien) {
   const nBai = Math.max(soBaiXong(), hs.soBaiHoc || 0), hocXong = nBai >= BAI_8.length, ltOk = hs.datLuyenTap || (LS.get('lcs_lt', 0) >= CONFIG.DIEM_LUYEN_TAP);
-  let soPhien = 0; try { soPhien = (await api('listMySessions', { hsId: hs.hsId })).filter(p => p.trangThai === 'Hoàn thành').length; } catch (e) {}
   const done = LS.get('lcs_done2', {});
   app().innerHTML = quayLai() + `
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${esc(hs.hoTen)}</b><br><span class="muted">Lớp ${esc(hs.lop)} · ${esc(hs.truong)}</span></div><button class="btn nho phu" id="doiHs">Đổi</button></div>
@@ -1478,11 +1491,11 @@ async function viewHs() {
     <h3 style="font-size:1rem">Phần A · Bẫy tuổi học trò</h3><div class="chang">${dsBai('A', done)}</div>
     <h3 style="font-size:1rem">Phần B · Bẫy với người lớn tuổi</h3><div class="chang">${dsBai('B', done)}</div>
     <div class="chang" style="margin-top:14px">
-      ${hocXong ? `<a href="#/luyentap" class="${ltOk ? 'xong' : ''}"><span class="so">${ltOk ? '✓' : '2'}</span><div><b>Luyện tập 10 bài</b><small>Khoảng 10 phút · đạt từ ${CONFIG.DIEM_LUYEN_TAP}/10</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">2</span><div><b>Luyện tập 10 bài</b><small>Học xong 8 bài để mở</small></div><span class="r">🔒</span></div>`}
+      ${hocXong ? `<a href="#/luyentap" class="${ltOk ? 'xong' : ''}"><span class="so">${ltOk ? '✓' : '2'}</span><div><b>Luyện tập 12 bài · 4 cấp</b><small>Khoảng 10 phút · đạt từ ${CONFIG.DIEM_LUYEN_TAP}/10</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">2</span><div><b>Luyện tập 12 bài · 4 cấp</b><small>Học xong 8 bài để mở</small></div><span class="r">🔒</span></div>`}
       ${hocXong && ltOk ? `<a href="#/kiemtra" class="${hs.dat ? 'xong' : ''}"><span class="so">${hs.dat ? '✓' : '3'}</span><div><b>Kiểm tra 10 câu</b><small>Đạt từ ${CONFIG.DIEM_DAT}/10 nhận Thẻ Đại sứ</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">3</span><div><b>Kiểm tra 10 câu</b><small>Đạt luyện tập để mở</small></div><span class="r">🔒</span></div>`}
     </div>
     <a class="btn phu" href="#/khilua" style="margin-top:14px">🆘 Khi lỡ bị lừa: 4 việc làm ngay</a>`;
-  $('#doiHs').onclick = () => { if (confirm('Đăng xuất khỏi máy này?')) { LS.del('lcs_hs'); LS.del('lcs_done2'); LS.del('lcs_lt'); viewHs(); } };
+  $('#doiHs').onclick = () => { if (confirm('Đăng xuất khỏi máy này?')) { LS.del('lcs_hs'); LS.del('lcs_done2'); LS.del('lcs_lt'); LS.del('lcs_sophien'); viewHs(); } };
   const tt = $('#taiThe'); if (tt) tt.onclick = () => taiTheDaiSu(hs);
 }
 function dsBai(p, done) {
@@ -1528,7 +1541,7 @@ function viewBai(id) {
     if (!r.dung) { toast('Chưa đúng, em thử lại nhé.'); return qn(); }
     const d = LS.get('lcs_done2', {}); d[b.id] = 1; LS.set('lcs_done2', d);
     const hs = hsHienTai(); const n = soBaiXong();
-    try { if (hs) LS.set('lcs_hs', await api('saveProgress', { hsId: hs.hsId, soBaiHoc: n })); } catch (e) {}
+    if (hs) api('saveProgress', { hsId: hs.hsId, soBaiHoc: n }).then(h => LS.set('lcs_hs', h)).catch(() => {});
     if (n === BAI_8.length) { phaoGiay(); toast('🎉 Em nhận huy hiệu 📘 Học xong! Chặng Luyện tập đã mở.'); go('#/hs'); }
     else { const tiep = BAI_8[i + 1]; tiep ? go('#/bai/' + tiep.id) : go('#/hs'); }
   });
@@ -1623,7 +1636,7 @@ async function viewPhien() {
   if (S && S.buoc >= 1 && S.buoc <= 6) { if (S.buoc >= 2) cheDoNLT(); return veBuoc(); }
   let hs = hsHienTai();
   if (!hs) { const f = formHs('Tiếp tục', () => viewPhien()); app().innerHTML = quayLai() + `<h2>🤝 Buổi 2 · Phiên cùng người lớn tuổi</h2><p>Em nhập thông tin của em (học sinh hướng dẫn).</p>` + f.html; return f.mount(); }
-  hs = await lamMoiHs();
+  if (hs.dat) lamMoiHs(); else hs = await lamMoiHs();
   if (!hs.dat) { app().innerHTML = quayLai() + `<h2>🤝 Buổi 2 · Phiên cùng người lớn tuổi</h2><div class="card"><p><b>${esc(hs.hoTen)}</b> · lớp ${esc(hs.lop)}</p><p>Em cần hoàn thành Buổi 1 và nhận <b>Thẻ Đại sứ</b> trước khi hướng dẫn người lớn tuổi.</p></div><a class="btn" href="#/hs">Sang Buổi 1</a>`; return; }
   S = { buoc: 0, hsId: hs.hsId, info: {}, truoc: [], sau: [], hoc: [] }; veBuoc();
 }
