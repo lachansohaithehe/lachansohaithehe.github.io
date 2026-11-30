@@ -322,6 +322,14 @@ footer{background:#fff;max-width:820px;margin:0 auto;border-radius:0 0 22px 22px
 .trich .xanh{color:var(--em)}
 .kpi>div{border-radius:22px!important}
 
+.vd{position:relative;border-radius:24px;overflow:hidden;background:#dbe8fb;aspect-ratio:16/9;margin-bottom:12px;box-shadow:var(--bong2)}
+.vd img,.vd video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vd-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--xanh-sang);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 10px 30px rgba(43,143,230,.5)}
+.vd-play span{margin-left:6px}
+.vd-info{position:absolute;left:12px;bottom:10px;background:rgba(17,24,39,.7);color:#fff;font-size:.8rem;padding:4px 12px;border-radius:999px}
+.vd-tai{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--em-dam)}
+.vd-tai i{display:block;width:60%;height:10px;border-radius:5px;background:#fff;overflow:hidden}.vd-tai u{display:block;height:100%;width:0;background:var(--xanh-sang)}
+
 </style>
 </head>
 <body>
@@ -1382,7 +1390,7 @@ async function viewHome() {
       <a href="#/phien" class="dam"><div class="t"><b>Buổi 2<br>Cùng người lớn tuổi</b><span class="mui">↗</span></div><hr><p>Cháu hướng dẫn · ghi âm câu trả lời · ảnh kỷ niệm</p><div class="minh">${MINH.manHinh}</div></a>
       <a href="#/tuon"><div class="t"><b>Góc tự ôn<br>cho người lớn</b><span class="mui">↗</span></div><hr><p>Không cần đăng nhập · chữ to · có đọc to</p><div class="minh">${MINH.ongBa}</div></a>
     </div>
-    <div class="trich"><span class="sao" style="left:4px;top:-6px">${SAO(26)}</span><h2>Mỗi gia đình thêm <span class="khung-chu">một</span><br><span class="xanh">lá chắn số</span></h2><p class="muted" style="margin-top:6px">${esc(CONFIG.KHAU_HIEU)}</p></div>
+    <div class="trich"><span class="sao" style="left:4px;top:-6px">${SAO(26)}</span><h2>Mỗi gia đình thêm <span class="khung-chu">một</span><br><span class="xanh">lá chắn số</span></h2><p class="muted" style="margin-top:6px">${esc(CONFIG.KHAU_HIEU)}</p><a class="vao" href="#/gioithieu" style="margin-top:8px"><span>Xem video giới thiệu</span><i>▶</i></a></div>
   </section>
   <h3>Kết quả đến hôm nay</h3>
   <div class="kpi" id="kpi"><div><b>…</b><span>Đang tải</span></div></div>
@@ -1437,13 +1445,31 @@ async function viewXepHang() {
   const trang = location.hash; layPub((P, err) => { if (location.hash !== trang) return; if (!P) { $('#xh').innerHTML = `<p class="muted">${esc(err.message)}</p>`; return; } $('#xh').innerHTML = bangXepHang(P); ganBangXH($('#xh'), P, {}); });
 }
 
+/* ===================== VIDEO GIỚI THIỆU ===================== */
+const VIDEO = { phan: ['lcs-video-0.bin', 'lcs-video-1.bin', 'lcs-video-2.bin'], poster: 'lcs-video-poster.jpg', mb: 10, phut: '2 phút 46 giây' };
+function videoHtml() { return `<div class="vd" id="vd"><img src="${VIDEO.poster}" alt="Video giới thiệu Lá chắn số hai thế hệ" onerror="this.style.display='none'"><button class="vd-play" id="vdPlay"><span>▶</span></button><div class="vd-info">Phim hoạt hình · ${VIDEO.phut} · khoảng ${VIDEO.mb} MB</div></div>`; }
+function ganVideo() {
+  const b = $('#vdPlay'); if (!b) return;
+  b.onclick = async () => {
+    const box = $('#vd'); box.innerHTML = '<div class="vd-tai"><b>Đang tải video… <span id="vdPt">0</span>%</b><i><u id="vdBar"></u></i></div>';
+    try {
+      if (!VIDEO.url) {
+        const parts = []; for (let i = 0; i < VIDEO.phan.length; i++) { const r = await fetch(VIDEO.phan[i]); if (!r.ok) throw new Error(); parts.push(await r.blob()); const pt = Math.round((i + 1) / VIDEO.phan.length * 100); $('#vdPt').textContent = pt; $('#vdBar').style.width = pt + '%'; }
+        VIDEO.url = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+      }
+      box.innerHTML = `<video controls playsinline autoplay src="${VIDEO.url}" poster="${VIDEO.poster}"></video>`;
+    } catch (e) { box.innerHTML = '<p class="muted center" style="padding:30px">Chưa tải được video. Kiểm tra mạng rồi thử lại.</p>'; }
+  };
+}
+
 /* ===================== GIỚI THIỆU ===================== */
 async function viewGioiThieu() {
   app().innerHTML = quayLai() + `<section class="hero"><div><span class="slogan">${esc(CONFIG.KHAU_HIEU)}</span><h1>Mô hình “${esc(CONFIG.TEN_WEB)}”</h1><p>Học sinh học trước, kiểm tra đạt mới được hướng dẫn người lớn tuổi trong gia đình. Kết quả được ghi nhận bằng bài tập chấm tự động, ghi âm và ảnh kỷ niệm.</p></div>${ART}</section>
   <h3>Vấn đề</h3><div class="card">${SO_LIEU_CHUNG.map(x => `<p style="margin:0 0 8px">📊 ${esc(x.t)} ${nguonHtml([x.n], true)}</p>`).join('')}Lừa đảo qua điện thoại và mạng xã hội ngày càng tinh vi. Người lớn tuổi khó tiếp cận kiến thức mới; học sinh cũng là đối tượng bị nhắm tới (việc nhẹ lương cao, “bắt cóc online”, thuê tài khoản ngân hàng…).</div>
   <h3>Cách làm: 3 bước</h3><div class="steps"><div><b>🎓</b>Học sinh học 8 bài, luyện tập, đạt bài kiểm tra</div><div><b>🤝</b>Về nhà cùng người lớn tuổi học và làm bài tập</div><div><b>📸</b>Ghi âm, ảnh kỷ niệm; người lớn tự ôn tiếp</div></div>
   <h3>Kết quả cập nhật trực tiếp</h3><div class="kpi" id="kpi"><div><b>…</b><span>Đang tải</span></div></div>
-  <h3>Video giới thiệu</h3><div class="card center muted">Video giới thiệu sẽ được cập nhật.</div><a class="btn phu" href="#/nguon">📚 Nguồn tham khảo</a>`;
+  <h3 id="video">🎬 Video giới thiệu</h3>${videoHtml()}<a class="btn phu" href="#/nguon">📚 Nguồn tham khảo</a>`;
+  ganVideo();
   const trang = location.hash; layPub(P => { if (location.hash !== trang || !P) return; $('#kpi').innerHTML = `<div><b>${P.soHocSinh}</b><span>Học sinh tham gia</span></div><div><b>${P.soDaiSu}</b><span>Đại sứ an toàn số</span></div><div><b>${P.soNguoiHoc}</b><span>Người lớn tuổi được hướng dẫn</span></div><div><b>${P.tbTruoc}% → ${P.tbSau}%</b><span>Trả lời đúng trước → sau</span></div>`; });
 }
 
