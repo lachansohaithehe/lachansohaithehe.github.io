@@ -338,7 +338,7 @@ footer{background:#fff;max-width:820px;margin:0 auto;border-radius:0 0 22px 22px
 <header class="top"><div class="wrap"><a href="#/"><span id="logo"></span><span><b id="tenWeb"></b><small id="khauHieu"></small></span></a><a class="sp" href="#/xephang" title="Bảng xếp hạng" style="font-size:1.3rem">🏆</a></div></header>
 <div class="demo-bar hide" id="demoBar">CHẾ ĐỘ CHẠY THỬ – dữ liệu chỉ lưu trên máy này · mật khẩu giáo viên: <b>demo</b></div>
 <main class="wrap" id="app"></main>
-<footer><b id="ftTen"></b><br><span id="ftKh"></span><br><span style="font-size:.75rem">Các tình huống trên web là mô phỏng, dùng tên và số điện thoại giả.</span></footer>
+<footer><b id="ftTen"></b><br><span id="ftKh"></span><br><span style="font-size:.75rem">Các tình huống trên web là mô phỏng, dùng tên và số điện thoại giả. · <a href="#/dulieu">Chính sách dữ liệu</a></span></footer>
 <script>
 /* ===================== NỘI DUNG HỌC LIỆU ===================== */
 // Kiểu hình: sms (tin nhắn), call (cuộc gọi), video (gọi video), chat (Zalo/Messenger), post (bài đăng)
@@ -930,6 +930,37 @@ const TU_ON3 = [].concat(DE_TRUOC, DE_SAU.map(b => Object.assign({}, b, { ghiAm:
 Object.assign(NGAN_HANG[0][5], { boiCanh: 'Em vừa TỰ bấm chuyển tiền trên ứng dụng ngân hàng của mình và nhận tin này. Nhập mã vào chính ứng dụng đó có an toàn không?' });
 Object.assign(NGAN_HANG[0][6], { boiCanh: 'Em cài VNeID theo cách này.' });
 
+/* ===================== ĐỀ NHẮC LẠI (song song với Trước/Sau, làm sau ≥ 14 ngày) ===================== */
+const DE_NHAC = [
+  Object.assign(_ts('N1', 'sms', '+84 9xx xxx 646', 'Quy khach trung thuong 1 chi vang. Nop 1.000.000d phi lam ho so de nhan thuong.', 'lua', 'Trúng thưởng mà phải nộp tiền trước là lừa đảo.'), { muc: 1 }),
+  Object.assign(_ts('N2', 'sms', 'NGANHANG', 'TK ...3302 +2,000,000VND luc 18:20. ND: Con gui tien bo me. SD: 5,450,000VND.', 'an', 'Tin báo cộng tiền đúng khoản con gửi, không có đường link, không yêu cầu gì: tin thật.'), { muc: 1 }),
+  _tnN('N3', 2, { kieu: 'call', tu: 'Số lạ xưng nhân viên bưu điện', noiDung: 'Bác có bưu phẩm đang bị giữ. Bác đọc mã vừa nhận được để em xác nhận giao hàng.' }, 'Bác làm gì?',
+    [['Không đọc mã, tắt máy, hỏi con cháu hoặc ra bưu điện hỏi trực tiếp'], ['Hỏi tên, mã nhân viên rồi mới đọc mã', 'Kẻ gian bịa tên, mã nhân viên dễ dàng.'], ['Gọi lại vào số vừa gọi đến để hỏi cho chắc', 'Gọi lại số đó vẫn gặp kẻ gian.']],
+    'Không đọc mã cho bất kỳ ai, dù người gọi xưng là ai.', 'Bác sẽ nói gì với người xưng nhân viên bưu điện?'),
+  { id: 'N4', muc: 2, dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Bác nhận được hai tin nhắn. Tin nào là GIẢ?',
+    ds: [{ kieu: 'sms', tu: 'NGANHANG-CSKH', noiDung: 'Tai khoan cua quy khach bi tam khoa. Cap nhat VNeID ngay tai: vneid-capnhat.com' }, { kieu: 'sms', tu: 'Tram Y te xa', noiDung: 'Moi ong/ba di tiem phong cum sang thu Bay tai tram y te xa. Khong thu phi.' }], gia: 0,
+    giaiThich: 'Tin giả dọa khóa tài khoản, kèm đường link lạ để cài VNeID giả. VNeID chỉ cài từ kho ứng dụng chính thức.' },
+  { id: 'N5', muc: 3, dang: 'chuoi', ten: 'Tìm lúc kẻ lừa lộ mặt', kieu: 'mess', tu: 'Cháu (Facebook)', hoi: 'Tài khoản Facebook của cháu có thể đã bị chiếm. Chạm vào tin nhắn ĐẦU TIÊN cho thấy điều đó.',
+    tinNhan: [{ ke: 1, t: 'Bà ơi, cháu đây.' }, { ke: 1, t: 'Điện thoại cháu hết pin, cháu mượn máy bạn.' }, { ke: 1, t: 'Bà chuyển giúp cháu 3 triệu đóng tiền học gấp vào tài khoản cô giáo nhé.' }, { ke: 1, t: 'Bà đừng gọi cho bố mẹ cháu kẻo cháu bị mắng.' }], dapAn: 2,
+    giaiThich: 'Nhờ chuyển tiền gấp vào tài khoản người khác là dấu hiệu rõ nhất. Gọi điện thoại cho cháu hoặc bố mẹ cháu để hỏi.' },
+  _tnN('N6', 4, { kieu: 'video', tu: 'Gọi video Zalo (xưng cán bộ ngân hàng, giơ thẻ ngành)', noiDung: 'Bác cài ứng dụng em gửi để nhận hỗ trợ lãi suất. Em hướng dẫn bác từng bước, làm ngay hôm nay mới được.' }, 'Bác làm gì?',
+    [['Tắt máy, không cài, hỏi con cháu hoặc ra ngân hàng hỏi trực tiếp'], ['Cài thử vì thấy có thẻ ngành', 'Thẻ ngành làm giả được; ngân hàng không gọi video bắt cài ứng dụng.'], ['Cài nhưng không nhập mật khẩu', 'Ứng dụng lạ có thể chiếm quyền điện thoại dù bác không nhập gì.']],
+    'Không cài ứng dụng theo hướng dẫn của người lạ qua điện thoại.')
+];
+
+/* ===================== CHÍNH SÁCH DỮ LIỆU ===================== */
+const CHINH_SACH = {
+  hanXoa: '31/5/2027',
+  muc: [
+    { icon: '🎒', ten: 'Với học sinh, web lưu', ds: ['Họ tên, trường, lớp do em tự nhập', 'Tiến độ học, điểm luyện tập và kiểm tra', 'Bảng xếp hạng công khai chỉ hiện tên viết tắt (ví dụ: Hoàng V. A.) và lớp'] },
+    { icon: '👵', ten: 'Với người lớn tuổi, web lưu', ds: ['Không lưu họ tên, số điện thoại hay địa chỉ', 'Khoảng tuổi, quan hệ với học sinh, loại điện thoại, nơi thực hiện', 'Câu trả lời trong bài tập', 'Ghi âm câu trả lời: chỉ khi người lớn tuổi đồng ý', 'Ảnh chụp chung: chỉ khi đồng ý; chỉ đăng lên “Tường ảnh” khi người lớn tuổi đồng ý đăng và giáo viên đã duyệt'] },
+    { icon: '🔐', ten: 'Lưu ở đâu, ai được xem', ds: ['Lưu trong Google Trang tính và Google Drive của giáo viên phụ trách', 'Chỉ giáo viên phụ trách (có mật khẩu) xem được họ tên, ghi âm, ảnh chưa duyệt', 'Không bán, không chia sẻ cho bên khác; không dùng cho quảng cáo'] },
+    { icon: '🗓️', ten: 'Giữ trong bao lâu', ds: ['Dữ liệu dùng để tổng hợp kết quả học tập và báo cáo mô hình', 'Ghi âm, ảnh và họ tên học sinh được xóa chậm nhất ngày {HAN}; chỉ giữ lại số liệu tổng hợp không gắn với tên người'] },
+    { icon: '✋', ten: 'Quyền của em và gia đình', ds: ['Được biết dữ liệu nào được lưu và dùng để làm gì', 'Được rút lại sự đồng ý, yêu cầu xem, sửa hoặc xóa dữ liệu bất cứ lúc nào', 'Cách yêu cầu: báo với giáo viên chủ nhiệm hoặc giáo viên phụ trách; giáo viên xóa trong khu quản lý'] }
+  ],
+  canCu: 'Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực từ 01/01/2026): chủ thể dữ liệu có quyền được biết, đồng ý hoặc rút lại sự đồng ý, xem, sửa, yêu cầu xóa dữ liệu của mình.'
+};
+
 </script>
 <script>
 /* ===================== CẤU HÌNH (sửa khi chuyển giao) ===================== */
@@ -942,7 +973,8 @@ const CONFIG = {
   PHUT_TOI_THIEU: 10,
   GHI_AM_TOI_DA: 30,
   SO_PHIEN_TINH_DIEM: 3,
-  DIEM: { baiHoc: 5, luyenTap: 20, daiSu: 30, daiSuTuyetDoi: 10, phien: 50, tienBo: 10, anhDuyet: 10 }
+  SO_NGAY_NHAC_LAI: 14,     // bài nhắc lại: làm sau ít nhất 14 ngày
+  DIEM: { baiHoc: 5, luyenTap: 20, daiSu: 30, daiSuTuyetDoi: 10, phien: 50, tienBo: 10, anhDuyet: 10, nhacLai: 10 }
 };
 const DEMO = !CONFIG.API_URL;
 
@@ -1029,7 +1061,7 @@ function tinhDiem(hs, ds) {
   const D = CONFIG.DIEM; let d = Math.min(8, +hs.soBaiHoc || 0) * D.baiHoc;
   if (hs.datLuyenTap) d += D.luyenTap; if (hs.dat) { d += D.daiSu; if ((+hs.diemCaoNhat || 0) >= 10) d += D.daiSuTuyetDoi; }
   const ok = ds.filter(phienTinhDiem).sort((a, b) => new Date(a.batDau) - new Date(b.batDau)).slice(0, CONFIG.SO_PHIEN_TINH_DIEM);
-  ok.forEach(p => { d += D.phien; if ((+p.diemSau || 0) > (+p.diemTruoc || 0)) d += D.tienBo; if (p.anhDuyet === 'Đã duyệt') d += D.anhDuyet; });
+  ok.forEach(p => { d += D.phien; if ((+p.diemSau || 0) > (+p.diemTruoc || 0)) d += D.tienBo; if (p.anhDuyet === 'Đã duyệt') d += D.anhDuyet; if (p.nhacLai) d += D.nhacLai; });
   d += +hs.diemDieuChinh || 0; return { diem: Math.max(0, d), soPhienTinh: ok.length };
 }
 const danhHieu = d => d >= 300 ? 'Lá chắn vàng' : d >= 200 ? 'Lá chắn bạc' : d >= 100 ? 'Chiến binh số' : '';
@@ -1064,14 +1096,16 @@ const MOCK = {
   finishSession(r) { const d = this.db(), p = this.ph(d, r.maPhien); p.ketThuc = new Date().toISOString(); p.thoiLuongPhut = Math.round((new Date(p.ketThuc) - new Date(p.batDau)) / 6000) / 10;
     Object.assign(p, { diemTruoc: r.diemTruoc, diemSau: r.diemSau, chiTiet: r.chiTiet, trangThai: 'Hoàn thành' }); if (r.anhId) p.anhId = r.anhId; this.save(d);
     return { thoiLuongPhut: p.thoiLuongPhut, tinhDiem: phienTinhDiem(p), coNghiVan: coNghiVan(p) }; },
-  listMySessions(r) { return this.db().ph.filter(p => p.hsId === r.hsId && p.trangThai !== 'Đã hủy'); },
+  listMySessions(r) { return this.db().ph.filter(p => p.hsId === r.hsId && p.trangThai !== 'Đã hủy').map(p => Object.assign({}, p, { nhacLai: p.nhacLai ? { diem: p.nhacLai.diem, soNgay: p.nhacLai.soNgay } : null })); },
+  saveFollowUp(r) { const d = this.db(), p = this.ph(d, r.maPhien); if (p.hsId !== r.hsId) throw new Error('Không tìm thấy phiên của em.'); if (p.nhacLai) throw new Error('Phiên này đã làm bài nhắc lại.');
+    const soNgay = Math.floor((Date.now() - new Date(p.ketThuc || p.batDau)) / 86400000); p.nhacLai = { diem: +r.diemNhacLai || 0, soNgay, thoiGian: new Date().toISOString(), chiTiet: r.chiTiet || {} }; this.save(d); return { soNgay }; },
   tuOn() { const d = this.db(); d.to = (d.to || 0) + 1; this.save(d); return { ok: true }; },
   async publicStats() {
     const d = this.db(); const hs = d.hs.filter(x => x.trangThai !== 'Đã xóa'); const done = d.ph.filter(p => p.trangThai === 'Hoàn thành');
     const bang = hs.map(x => { const t = tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId)); return { ten: tenTat(x.hoTen), lop: x.lop, truong: x.truong, diem: t.diem, dat: x.dat, soPhien: t.soPhienTinh, danhHieu: danhHieu(t.diem) }; });
     const lm = {}; bang.forEach(b => { const k = b.truong + '|' + b.lop; const o = lm[k] = lm[k] || { truong: b.truong, lop: b.lop, diem: 0, daiSu: 0, nguoiLon: 0, hs: 0 }; o.diem += b.diem; o.hs++; if (b.dat) o.daiSu++; o.nguoiLon += b.soPhien; });
     const photos = []; for (const p of done.filter(p => p.anhId && p.anhDuyet === 'Đã duyệt').slice(-24).reverse()) { const f = await IDB.get('f_' + p.anhId); if (f) photos.push({ url: 'data:' + f.mime + ';base64,' + f.dataB64, caption: (p.quanHe || 'Người thân') + ' và một bạn lớp ' + p.lop }); }
-    return { soHocSinh: hs.length, soDaiSu: hs.filter(x => x.dat).length, soNguoiHoc: done.length, tbTruoc: tb(done.map(p => +p.diemTruoc || 0)), tbSau: tb(done.map(p => +p.diemSau || 0)), soTuOn: d.to || 0,
+    return { soHocSinh: hs.length, soDaiSu: hs.filter(x => x.dat).length, soNguoiHoc: done.length, tbTruoc: tb(done.map(p => +p.diemTruoc || 0)), tbSau: tb(done.map(p => +p.diemSau || 0)), soTuOn: d.to || 0, soNhacLai: done.filter(p => p.nhacLai).length, tbNhacLai: tb(done.filter(p => p.nhacLai).map(p => p.nhacLai.diem)),
       truongs: [...new Set(hs.map(x => x.truong))].sort(), top: bang.filter(b => b.diem > 0).sort((a, b) => b.diem - a.diem).slice(0, 50), lop: Object.values(lm).sort((a, b) => b.diem - a.diem), photos };
   },
   tLogin(r) { if (r.pw !== 'demo') throw new Error('Sai mật khẩu. (Chế độ thử: demo)'); return { ok: true }; },
@@ -1331,7 +1365,7 @@ function render() {
   window.scrollTo(0, 0); if ('speechSynthesis' in window) speechSynthesis.cancel(); GhiAm.dung(); Chuong.tat();
   document.body.classList.remove('nlt'); const da = $('.doc-auto'); if (da) da.remove();
   const h = location.hash.replace(/^#\/?/, ''); const [p0, p1] = h.split('/');
-  const r = { '': viewHome, gioithieu: viewGioiThieu, hs: viewHs, bai: () => viewBai(p1), luyentap: viewLuyenTap, kiemtra: viewKiemTra, khilua: viewKhiLua, nguon: viewNguon, phien: viewPhien, tuon: viewTuOn, xephang: viewXepHang, gv: viewGv };
+  const r = { '': viewHome, gioithieu: viewGioiThieu, hs: viewHs, bai: () => viewBai(p1), luyentap: viewLuyenTap, kiemtra: viewKiemTra, khilua: viewKhiLua, nguon: viewNguon, dulieu: viewDuLieu, nhaclai: viewNhacLai, phien: viewPhien, tuon: viewTuOn, xephang: viewXepHang, gv: viewGv };
   (r[p0] || viewHome)();
 }
 const quayLai = (h = '#/', t = '‹ Quay lại') => `<a class="back" href="${h}">${t}</a>`;
@@ -1399,7 +1433,7 @@ async function viewHome() {
   <h3>🏆 Bảng thành tích</h3><div id="xh"><p class="muted">Đang tải…</p></div>
   <a class="btn phu" href="#/xephang">Xem bảng xếp hạng đầy đủ</a>
   <h3>📸 Hai thế hệ – một lá chắn</h3><div class="anh-tuong" id="tuong"></div>
-  <p class="center" style="margin-top:22px"><a href="#/gioithieu">Giới thiệu mô hình</a> · <a href="#/nguon">Nguồn tham khảo</a> · <a href="#/gv" class="muted">Khu giáo viên</a></p>`;
+  <p class="center" style="margin-top:22px"><a href="#/gioithieu">Giới thiệu mô hình</a> · <a href="#/nguon">Nguồn tham khảo</a> · <a href="#/dulieu">Chính sách dữ liệu</a> · <a href="#/gv" class="muted">Khu giáo viên</a></p>`;
   const trang = location.hash;
   layPub((PUB, err) => { if (location.hash !== trang) return;
     if (!PUB) { $('#kpi').innerHTML = `<div style="grid-column:1/-1"><span>${esc(err.message)}</span></div>`; $('#xh').innerHTML = ''; return; }
@@ -1442,9 +1476,61 @@ async function viewXepHang() {
     <div class="card"><b>Cách tính điểm</b><ul style="margin:6px 0 0;padding-left:18px">
     <li>Học xong mỗi bài: +${CONFIG.DIEM.baiHoc} · Đạt luyện tập: +${CONFIG.DIEM.luyenTap} · Đạt Thẻ Đại sứ: +${CONFIG.DIEM.daiSu} (đạt 10/10 thêm +${CONFIG.DIEM.daiSuTuyetDoi})</li>
     <li>Mỗi phiên cùng người lớn tuổi đủ ghi âm và ảnh: +${CONFIG.DIEM.phien} (tối đa ${CONFIG.SO_PHIEN_TINH_DIEM} phiên)</li>
-    <li>Người lớn tuổi tiến bộ sau khi học: +${CONFIG.DIEM.tienBo} · Ảnh được duyệt lên tường: +${CONFIG.DIEM.anhDuyet}</li>
+    <li>Người lớn tuổi tiến bộ sau khi học: +${CONFIG.DIEM.tienBo} · Ảnh được duyệt lên tường: +${CONFIG.DIEM.anhDuyet} · Làm bài nhắc lại sau ${CONFIG.SO_NGAY_NHAC_LAI} ngày: +${CONFIG.DIEM.nhacLai}</li>
     <li>Danh hiệu: Chiến binh số (100) · Lá chắn bạc (200) · Lá chắn vàng (300)</li></ul></div>`;
   const trang = location.hash; layPub((P, err) => { if (location.hash !== trang) return; if (!P) { $('#xh').innerHTML = `<p class="muted">${esc(err.message)}</p>`; return; } $('#xh').innerHTML = bangXepHang(P); ganBangXH($('#xh'), P, {}); });
+}
+
+/* ===================== CHÍNH SÁCH DỮ LIỆU ===================== */
+function viewDuLieu() {
+  const C = CHINH_SACH;
+  app().innerHTML = quayLai() + `<h2>🔐 Chính sách dữ liệu</h2><p>Web chỉ thu những thông tin cần cho việc học và kiểm chứng kết quả. Việc học không phụ thuộc vào việc cung cấp thông tin cá nhân không cần thiết.</p>
+    ${C.muc.map(m => `<div class="card"><h3 style="margin-top:0">${m.icon} ${esc(m.ten)}</h3><ul style="margin:0;padding-left:20px">${m.ds.map(x => `<li style="margin:4px 0">${esc(x.replace('{HAN}', C.hanXoa))}</li>`).join('')}</ul></div>`).join('')}
+    <div class="card" style="background:var(--em-nhat)"><b>📜 Căn cứ</b><p style="margin:6px 0 0">${esc(C.canCu)}</p></div>
+    <div class="nho-box">Học sinh dưới 18 tuổi: nhà trường thông báo cho cha mẹ về hoạt động và dữ liệu được lưu trước khi tham gia.</div>`;
+}
+
+/* ===================== BÀI NHẮC LẠI ===================== */
+let NL = null;
+async function viewNhacLai() {
+  const hs = hsHienTai(); if (!hs) return go('#/hs');
+  if (!hs.dat) return manKhoaPhien(hs);
+  app().innerHTML = quayLai('#/hs') + `<h2>🔁 Bài nhắc lại</h2><div class="card"><p>Sau buổi học ít nhất <b>${CONFIG.SO_NGAY_NHAC_LAI} ngày</b>, em quay lại cùng người lớn tuổi làm <b>6 câu</b> (không học lại trước). Kết quả cho biết bác còn nhớ được bao nhiêu.</p></div><div id="dsP"><p class="muted">Đang tải các phiên của em…</p></div>`;
+  let ds = []; try { ds = (await api('listMySessions', { hsId: hs.hsId })).filter(p => p.trangThai === 'Hoàn thành'); } catch (e) { $('#dsP').innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  const ngay = p => Math.floor((Date.now() - new Date(p.ketThuc || p.batDau)) / 86400000), toiThieu = DEMO ? 0 : CONFIG.SO_NGAY_NHAC_LAI;
+  $('#dsP').innerHTML = ds.length ? `<div class="chang">${ds.map((p, i) => { const n = ngay(p), du = n >= toiThieu;
+    return p.nhacLai ? `<div class="k xong"><span class="so">✓</span><div><b>${esc(p.quanHe || 'Người lớn tuổi')} · ${fmtNgay(p.batDau)}</b><small>Trước ${p.diemTruoc}% → Sau ${p.diemSau}% → Nhắc lại ${p.nhacLai.diem}% (sau ${p.nhacLai.soNgay} ngày)</small></div></div>`
+      : du ? `<a href="#" data-i="${i}"><span class="so">🔁</span><div><b>${esc(p.quanHe || 'Người lớn tuổi')} · ${fmtNgay(p.batDau)}</b><small>Đã ${n} ngày · bấm để làm bài nhắc lại</small></div><span class="r">›</span></a>`
+      : `<div class="k khoa"><span class="so">⏳</span><div><b>${esc(p.quanHe || 'Người lớn tuổi')} · ${fmtNgay(p.batDau)}</b><small>Còn ${toiThieu - n} ngày nữa mới làm được</small></div></div>`; }).join('')}</div>`
+    : '<p class="muted">Em chưa có phiên nào hoàn thành. Hãy làm Buổi 2 trước.</p>';
+  $$('#dsP [data-i]').forEach(a => a.onclick = e => { e.preventDefault(); const p = ds[+a.dataset.i]; NL = { ma: p.maPhien, p, kq: [], ghiAm: false }; nlMo(); });
+}
+function nlMo() {
+  cheDoNLT();
+  app().innerHTML = `<h2>🔁 Nhắc lại cùng ${esc(NL.p.quanHe || 'người lớn tuổi')}</h2><div class="card"><p style="font-size:1.1rem">Cháu đọc cho bác nghe: “Hôm nay mình làm lại 6 câu, xem bác còn nhớ cách nhận ra lừa đảo không nhé. Bác tự chọn, cháu không nhắc.”</p></div>
+    ${NL.p.dongYGhiAm ? `<label class="tick"><input type="checkbox" id="gA"><div><b>Người lớn tuổi đồng ý ghi âm 1 câu trả lời</b><span>Chỉ thầy cô nghe để kiểm tra.</span></div></label>` : ''}
+    <button class="btn" id="bd">Bắt đầu 6 câu ›</button><button class="btn phu" id="huy">Để sau</button>`;
+  const g = $('#gA'); if (g) g.onchange = () => g.closest('.tick').classList.toggle('on', g.checked);
+  $('#huy').onclick = () => { NL = null; render(); };
+  $('#bd').onclick = () => { NL.ghiAm = !!(g && g.checked); nlCau(0); };
+}
+function nlCau(i) {
+  if (i >= DE_NHAC.length) return nlXong();
+  app().innerHTML = `<h2>🔁 Câu ${i + 1}/${DE_NHAC.length}</h2><div class="tien-do">${DE_NHAC.map((_, j) => `<i class="${j < i ? 'xong' : j === i ? 'dang' : ''}"></i>`).join('')}</div><div id="bt" class="card fade"></div>`;
+  renderBai(DE_NHAC[i], $('#bt'), { nlt: true, ghiAm: NL.ghiAm, maPhien: NL.ma }, r => { NL.kq.push({ id: r.id, chon: r.chon, dung: r.dung, fileId: r.fileId || '', dur: r.dur || 0, canGhiAm: !!r.canGhiAm, key: r.key }); nlCau(i + 1); });
+}
+async function nlXong() {
+  const diem = Math.round(NL.kq.filter(x => x.dung).length / DE_NHAC.length * 100), hs = hsHienTai();
+  app().innerHTML = `<div class="card center"><p>Đang lưu kết quả…</p></div>`;
+  for (const x of NL.kq) if (x.canGhiAm && !x.fileId && x.key) { try { x.fileId = HangCho.ketQua(x.key) || await HangCho.gui(x.key) || ''; } catch (e) {} }
+  try { const r = await api('saveFollowUp', { hsId: hs.hsId, maPhien: NL.ma, diemNhacLai: diem, chiTiet: { nl: NL.kq } });
+    if (diem >= 67) phaoGiay();
+    app().innerHTML = `<div class="card center"><div style="font-size:54px">${diem >= 67 ? '🎉' : '💪'}</div><h2>Sau ${r.soNgay} ngày, bác đúng ${diem}%</h2>
+      <div class="kpi"><div><b>${NL.p.diemTruoc}%</b><span>Trước khi học</span></div><div><b>${NL.p.diemSau}%</b><span>Ngay sau khi học</span></div><div><b>${diem}%</b><span>Nhắc lại sau ${r.soNgay} ngày</span></div></div>
+      <p>${diem >= NL.p.diemSau ? 'Bác vẫn nhớ rất tốt!' : 'Mình cùng xem lại các thẻ ở Góc tự ôn để bác nhớ lâu hơn nhé.'}</p></div>
+      <a class="btn" href="#/tuon">👵 Góc tự ôn</a><a class="btn phu" href="#/hs">Về trang của em</a>`;
+    NL = null;
+  } catch (e) { app().innerHTML = `<div class="card center"><p>${esc(e.message)}</p></div><button class="btn" id="thu">Thử lưu lại</button><a class="btn phu" href="#/hs">Về trang của em</a>`; $('#thu').onclick = nlXong; }
 }
 
 /* ===================== VIDEO GIỚI THIỆU ===================== */
@@ -1483,7 +1569,7 @@ function formHs(btn, onDone) {
     <label class="f" for="hoTen">Họ và tên</label><input class="f" id="hoTen" autocomplete="name" placeholder="Ví dụ: Hoàng Văn An" value="${esc(cu ? cu.hoTen : '')}">
     <label class="f" for="truong">Trường</label><input class="f" id="truong" list="dsTruong" placeholder="Ví dụ: THPT …" value="${esc(cu ? cu.truong : '')}"><datalist id="dsTruong">${ts.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
     <label class="f" for="lop">Lớp</label><input class="f" id="lop" placeholder="Ví dụ: 10A3" value="${esc(cu ? cu.lop : '')}">
-    <button class="btn" id="btnHs">${btn}</button><p class="muted">Họ tên đầy đủ chỉ giáo viên xem được. Bảng xếp hạng chỉ hiện tên viết tắt.</p></div>`;
+    <button class="btn" id="btnHs">${btn}</button><p class="muted">Họ tên đầy đủ chỉ giáo viên xem được. <a href="#/dulieu">Xem chính sách dữ liệu</a>. Bảng xếp hạng chỉ hiện tên viết tắt.</p></div>`;
   const mount = () => { $('#btnHs').onclick = async () => {
     const hoTen = $('#hoTen').value, truong = $('#truong').value, lop = $('#lop').value;
     if (!hoTen.trim() || !truong.trim() || !lop.trim()) return toast('Em nhập đủ họ tên, trường, lớp nhé.');
@@ -1522,6 +1608,7 @@ function veHs(hs, soPhien) {
       ${hocXong ? `<a href="#/luyentap" class="${ltOk ? 'xong' : ''}"><span class="so">${ltOk ? '✓' : '2'}</span><div><b>Luyện tập 12 bài · 4 cấp</b><small>Khoảng 10 phút · đạt từ ${CONFIG.DIEM_LUYEN_TAP}/10</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">2</span><div><b>Luyện tập 12 bài · 4 cấp</b><small>Học xong 8 bài để mở</small></div><span class="r">🔒</span></div>`}
       ${hocXong && ltOk ? `<a href="#/kiemtra" class="${hs.dat ? 'xong' : ''}"><span class="so">${hs.dat ? '✓' : '3'}</span><div><b>Kiểm tra 10 câu</b><small>Đạt từ ${CONFIG.DIEM_DAT}/10 nhận Thẻ Đại sứ</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">3</span><div><b>Kiểm tra 10 câu</b><small>Đạt luyện tập để mở</small></div><span class="r">🔒</span></div>`}
     </div>
+    ${hs.dat ? `<a class="btn phu" href="#/nhaclai" style="margin-top:14px">🔁 Bài nhắc lại sau ${CONFIG.SO_NGAY_NHAC_LAI} ngày cùng người lớn tuổi</a>` : ''}
     <a class="btn phu" href="#/khilua" style="margin-top:14px">🆘 Khi lỡ bị lừa: 4 việc làm ngay</a>`;
   $('#doiHs').onclick = () => { if (confirm('Đăng xuất khỏi máy này?')) { LS.del('lcs_hs'); LS.del('lcs_done2'); LS.del('lcs_lt'); LS.del('lcs_sophien'); viewHs(); } };
   const tt = $('#taiThe'); if (tt) tt.onclick = () => taiTheDaiSu(hs);
@@ -1700,6 +1787,7 @@ function buocDongY() {
     <label class="tick"><input type="radio" name="anh" value="dang"><div><b>Chụp ảnh, đồng ý đăng lên tường ảnh của web</b><span>Người lớn tuổi và bố mẹ của em đều đồng ý.</span></div></label>
     <label class="tick"><input type="radio" name="anh" value="mc" checked><div><b>Chụp ảnh làm kỷ niệm và minh chứng, không đăng</b><span>Chỉ thầy cô xem được.</span></div></label>
     <label class="tick"><input type="radio" name="anh" value="khong"><div><b>Không chụp ảnh</b></div></label>
+    <p class="muted" style="font-size:.85rem">Họ tên, số điện thoại của người lớn tuổi không được lưu. <a href="#/dulieu" target="_blank">Chính sách dữ liệu</a></p>
     <button class="btn" id="tiep">Bắt đầu ›</button>` + nutHuy();
   ganHuy(); $('[data-doc]').onclick = () => docTo('Trong buổi học, cháu sẽ ghi âm câu trả lời và chụp một ảnh kỷ niệm. Ghi âm chỉ thầy cô nghe. Ảnh chỉ đăng lên web khi mình đồng ý và được thầy cô duyệt, không ghi họ tên.');
   const ch = () => $$('.tick input').forEach(i => i.closest('.tick').classList.toggle('on', i.checked)); $$('.tick input').forEach(i => i.onchange = ch); ch();
@@ -1845,8 +1933,8 @@ function viewTuOn() {
 
 /* ===================== KHU GIÁO VIÊN ===================== */
 let GV = { pw: '', tab: 'tk', D: null, loc: { truong: '', lop: '' } };
-const TEN_BAI = Object.fromEntries([...DE_TRUOC, ...DE_SAU].map(b => [b.id, (b.ten ? b.ten + ': ' : '') + ((b.dt && b.dt.noiDung) || b.noiDung || b.hoi || '').slice(0, 70)]));
-function moTaChon(id, chon) { const b = [...DE_TRUOC, ...DE_SAU].find(x => x.id === id); if (!b) return esc(JSON.stringify(chon));
+const TEN_BAI = Object.fromEntries([...DE_TRUOC, ...DE_SAU, ...DE_NHAC].map(b => [b.id, (b.ten ? b.ten + ': ' : '') + ((b.dt && b.dt.noiDung) || b.noiDung || b.hoi || '').slice(0, 70)]));
+function moTaChon(id, chon) { const b = [...DE_TRUOC, ...DE_SAU, ...DE_NHAC].find(x => x.id === id); if (!b) return esc(JSON.stringify(chon));
   if (b.dang === 'dc') return ['Tin A là giả', 'Tin B là giả', 'Cả hai đều giả', 'Cả hai đều thật'][chon] || chon; if (b.dang === 'chuoi') return 'Chạm tin số ' + (+chon + 1);
   if (b.dang === 'ts') return chon === 'lua' ? 'Lừa đảo' : chon === 'an' ? 'An toàn' : '';
   if (b.dang === 'tn') return esc(b.a[chon] || ''); if (b.dang === 'goi') return Array.isArray(chon) ? chon.map((c, k) => c === 'tu' ? 'Từ chối cuộc gọi' : c === 'nghe' ? 'Nghe máy' : '“' + esc(((b.buoc[k - 1] || {}).a || [])[c] || c) + '”').join(' → ') : '';
@@ -1879,14 +1967,18 @@ function gvThongKe() {
   const hs = locGv(GV.D.students), ss = locGv(GV.D.sessions).filter(p => p.trangThai === 'Hoàn thành');
   const pheu = { 'Đăng ký': hs.length, 'Học xong 8 bài': hs.filter(x => x.soBaiHoc >= 8).length, 'Đạt luyện tập': hs.filter(x => x.datLuyenTap).length, 'Đạt Thẻ Đại sứ': hs.filter(x => x.dat).length, 'Có ít nhất 1 phiên': new Set(ss.map(p => p.hsId)).size };
   const tlBai = {}; ss.forEach(p => [...((p.chiTiet || {}).truoc || []), ...((p.chiTiet || {}).sau || [])].forEach(x => { const o = tlBai[x.id] = tlBai[x.id] || [0, 0]; o[1]++; if (x.dung) o[0]++; }));
-  const ids = [...DE_TRUOC, ...DE_SAU].map(b => b.id).filter(id => tlBai[id]);
+  const nls = ss.filter(p => p.nhacLai); nls.forEach(p => ((p.nhacLai.chiTiet || {}).nl || []).forEach(x => { const o = tlBai[x.id] = tlBai[x.id] || [0, 0]; o[1]++; if (x.dung) o[0]++; }));
+  const ids = [...DE_TRUOC, ...DE_SAU, ...DE_NHAC].map(b => b.id).filter(id => tlBai[id]);
+  const bangNhom = f => { const g = {}; ss.forEach(p => (g[f(p) || 'Không rõ'] = g[f(p) || 'Không rõ'] || []).push(p)); return `<table class="tbl"><tr><th>Nhóm</th><th>Số phiên</th><th>Trước</th><th>Sau</th><th>Nhắc lại</th></tr>${Object.entries(g).map(([k, a]) => { const n = a.filter(p => p.nhacLai); return `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${tb(a.map(p => p.diemTruoc))}%</td><td>${tb(a.map(p => p.diemSau))}%</td><td>${n.length ? tb(n.map(p => p.nhacLai.diem)) + '% (' + n.length + ')' : '–'}</td></tr>`; }).join('')}</table>`; };
   $('#gvBody').innerHTML = `<div class="kpi"><div><b>${hs.length}</b><span>Học sinh</span></div><div><b>${hs.filter(x => x.dat).length}</b><span>Đại sứ</span></div><div><b>${ss.length}</b><span>Phiên hoàn thành</span></div><div><b>${GV.D.soTuOn}</b><span>Lượt tự ôn</span></div></div>
     <div class="card"><h3 style="margin-top:0">Tiến độ học sinh</h3>${barList(pheu, hs.length || 1, Math.max(1, hs.length))}</div>
-    <div class="card"><h3 style="margin-top:0">Người lớn tuổi: % trả lời đúng</h3>${barList({ 'Khởi động (trước học)': tb(ss.map(p => p.diemTruoc)), 'Bài tập (sau học)': tb(ss.map(p => p.diemSau)) }, 0, 100)}
+    <div class="card"><h3 style="margin-top:0">Người lớn tuổi: % trả lời đúng</h3>${barList(Object.assign({ 'Khởi động (trước học)': tb(ss.map(p => p.diemTruoc)), 'Bài tập (sau học)': tb(ss.map(p => p.diemSau)) }, nls.length ? { ['Nhắc lại (' + nls.length + ' phiên, TB ' + tb(nls.map(p => p.nhacLai.soNgay)) + ' ngày)']: tb(nls.map(p => p.nhacLai.diem)) } : {}), 0, 100)}
+      ${nls.length ? `<p class="muted">So sánh trên ${nls.length} phiên có nhắc lại: trước ${tb(nls.map(p => p.diemTruoc))}% → sau ${tb(nls.map(p => p.diemSau))}% → nhắc lại ${tb(nls.map(p => p.nhacLai.diem))}%</p>` : '<p class="muted">Chưa có bài nhắc lại.</p>'}
       <p class="muted">${ss.filter(p => p.diemSau > p.diemTruoc).length}/${ss.length} phiên tiến bộ · ${ss.filter(p => p.tinhDiem).length} phiên đủ điều kiện · ${ss.filter(p => p.coNghiVan.length).length} phiên có 🚩</p></div>
     <div class="card"><h3 style="margin-top:0">Tỉ lệ đúng từng bài</h3>${ids.map(id => `<div class="bar"><span class="nh" title="${esc(TEN_BAI[id])}">${id}</span><span class="tr"><i style="width:${tlBai[id][0] / tlBai[id][1] * 100}%"></i></span><span class="so">${Math.round(tlBai[id][0] / tlBai[id][1] * 100)}%</span></div>`).join('') || '<p class="muted">Chưa có dữ liệu.</p>'}
       <p class="muted" style="font-size:.78rem">${ids.map(id => `<b>${id}</b>: ${esc(TEN_BAI[id])}`).join('<br>')}</p></div>
-    <div class="card"><h3 style="margin-top:0">Người lớn tuổi theo nhóm</h3><h4>Khoảng tuổi</h4>${barList(demTheo(ss, p => p.nhomTuoi), ss.length)}<h4>Quan hệ</h4>${barList(demTheo(ss, p => p.quanHe), ss.length)}<h4>Loại điện thoại</h4>${barList(demTheo(ss, p => p.loaiDienThoai), ss.length)}<h4>Nơi thực hiện</h4>${barList(demTheo(ss, p => p.kenh), ss.length)}</div>`;
+    <div class="card"><h3 style="margin-top:0">Người lớn tuổi theo nhóm</h3><h4>Khoảng tuổi</h4>${barList(demTheo(ss, p => p.nhomTuoi), ss.length)}<h4>Quan hệ</h4>${barList(demTheo(ss, p => p.quanHe), ss.length)}<h4>Loại điện thoại</h4>${barList(demTheo(ss, p => p.loaiDienThoai), ss.length)}<h4>Nơi thực hiện</h4>${barList(demTheo(ss, p => p.kenh), ss.length)}</div>
+    <div class="card"><h3 style="margin-top:0">Điểm trung bình theo nhóm</h3><h4>Theo khoảng tuổi</h4>${bangNhom(p => p.nhomTuoi)}<h4>Theo loại điện thoại</h4>${bangNhom(p => p.loaiDienThoai)}<p class="muted">Phiên bị gắn 🚩: ${ss.filter(p => p.coNghiVan.length).length} · Đã được giáo viên xử lý: ${ss.filter(p => p.coNghiVan.length && p.duyetDiem).length}</p></div>`;
 }
 async function moFile(fileId, el, kieu) { el.innerHTML = '<span class="muted">Đang tải…</span>'; try { const f = await api('tGetFile', { pw: GV.pw, fileId }); const u = URL.createObjectURL(b64ToBlob(f.dataB64, f.mime)); el.innerHTML = kieu === 'anh' ? `<img src="${u}" style="max-width:100%;border-radius:12px">` : `<audio controls autoplay src="${u}"></audio>`; } catch (e) { el.innerHTML = `<span class="status err">${esc(e.message)}</span>`; } }
 function gvPhien() {
@@ -1894,11 +1986,11 @@ function gvPhien() {
   $('#gvBody').innerHTML = `<div class="tabs"><button data-f="" class="on">Tất cả (${ss.length})</button><button data-f="co">🚩 Cần xem (${ss.filter(p => p.coNghiVan.length && !p.duyetDiem).length})</button></div><div id="ds"></div>`;
   const ve = f => { $('#ds').innerHTML = ss.filter(p => !f || (p.coNghiVan.length && !p.duyetDiem)).map(p => `<div class="card" data-ma="${esc(p.maPhien)}">
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(p.hoTen)}</b> · ${esc(p.lop)} · <span class="muted">${esc(p.truong)}</span><br><small class="muted">${esc(p.maPhien)} · ${fmtNgay(p.batDau)} · ${p.thoiLuongPhut} phút · ${esc(p.quanHe)} · ${esc(p.nhomTuoi)} · ${esc(p.loaiDienThoai)}</small></div>
-      <div style="text-align:right"><b>${p.diemTruoc}% → ${p.diemSau}%</b><br>${p.trangThai === 'Đã hủy' ? '<span class="lv no">Đã hủy</span>' : p.tinhDiem ? '<span class="lv ok">Được tính điểm</span>' : '<span class="lv wait">Chưa tính điểm</span>'}</div></div>
+      <div style="text-align:right"><b>${p.diemTruoc}% → ${p.diemSau}%</b>${p.nhacLai ? `<br><small>🔁 Nhắc lại ${p.nhacLai.diem}% (sau ${p.nhacLai.soNgay} ngày)</small>` : ''}<br>${p.trangThai === 'Đã hủy' ? '<span class="lv no">Đã hủy</span>' : p.tinhDiem ? '<span class="lv ok">Được tính điểm</span>' : '<span class="lv wait">Chưa tính điểm</span>'}</div></div>
       ${p.coNghiVan.length ? `<div class="flag">🚩 ${p.coNghiVan.map(esc).join(' · ')}</div>` : ''}
       <details><summary style="cursor:pointer;margin-top:6px;font-weight:600">Xem chi tiết, nghe ghi âm</summary>
         <table class="tbl" style="margin-top:8px"><tr><th>Bài</th><th>Đã chọn</th><th>Kết quả</th><th>Ghi âm</th></tr>
-        ${[...((p.chiTiet || {}).truoc || []).map(x => Object.assign({ nhom: 'KĐ' }, x)), ...((p.chiTiet || {}).sau || []).map(x => Object.assign({ nhom: 'BT' }, x))].map(x => `<tr><td><b>${x.nhom} ${esc(x.id)}</b><br><small>${esc(TEN_BAI[x.id] || '')}</small></td><td>${moTaChon(x.id, x.chon)}</td><td>${x.dung ? '✅ Đúng' : '❌ Sai'}</td><td>${x.fileId ? `<button class="btn nho phu" data-au="${esc(x.fileId)}">▶ Nghe</button><div></div>` : x.canGhiAm ? '<span class="flag">Thiếu</span>' : ''}</td></tr>`).join('')}</table>
+        ${[...((p.chiTiet || {}).truoc || []).map(x => Object.assign({ nhom: 'KĐ' }, x)), ...((p.chiTiet || {}).sau || []).map(x => Object.assign({ nhom: 'BT' }, x)), ...(((p.nhacLai || {}).chiTiet || {}).nl || []).map(x => Object.assign({ nhom: 'NL' }, x))].map(x => `<tr><td><b>${x.nhom} ${esc(x.id)}</b><br><small>${esc(TEN_BAI[x.id] || '')}</small></td><td>${moTaChon(x.id, x.chon)}</td><td>${x.dung ? '✅ Đúng' : '❌ Sai'}</td><td>${x.fileId ? `<button class="btn nho phu" data-au="${esc(x.fileId)}">▶ Nghe</button><div></div>` : x.canGhiAm ? '<span class="flag">Thiếu</span>' : ''}</td></tr>`).join('')}</table>
         ${p.anhId ? `<button class="btn nho phu" data-anh="${esc(p.anhId)}">🖼 Xem ảnh</button><div></div>` : ''}
         <div style="margin-top:8px">${p.coNghiVan.length && p.trangThai !== 'Đã hủy' ? `<button class="btn nho" data-dd="Duyệt">✓ Duyệt cộng điểm</button>` : ''}<button class="btn nho phu" data-dd="Không">✗ Không cộng điểm</button>${p.trangThai === 'Đã hủy' ? '<button class="btn nho phu" data-huy="0">Khôi phục</button>' : '<button class="btn nho do" data-huy="1">Hủy phiên</button>'}<button class="btn nho phu" data-xm="Xác nhận">☎️ Đã gọi xác minh: đúng</button></div>
       </details></div>`).join('') || '<p class="muted">Chưa có phiên.</p>';
@@ -1937,7 +2029,7 @@ async function gvDuLieu() {
   $('#gvBody').innerHTML = `<div class="card"><button class="btn" id="c1">⬇️ Bảng phiên (CSV)</button><button class="btn phu" id="c2">⬇️ Bảng học sinh và điểm (CSV)</button><div id="lk"></div></div>`;
   const csv = rows => '﻿' + rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
   const tai = (t, nd) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([nd], { type: 'text/csv;charset=utf-8' })); a.download = t; a.click(); };
-  $('#c1').onclick = () => tai('phien.csv', csv([['Mã phiên', 'Học sinh', 'Lớp', 'Trường', 'Khoảng tuổi', 'Quan hệ', 'Điện thoại', 'Nơi', 'Bắt đầu', 'Phút', '% Khởi động', '% Bài tập', 'Có ảnh', 'Đăng tường', 'Cờ', 'Tính điểm', 'Trạng thái'], ...locGv(GV.D.sessions).map(p => [p.maPhien, p.hoTen, p.lop, p.truong, p.nhomTuoi, p.quanHe, p.loaiDienThoai, p.kenh, fmtNgay(p.batDau), p.thoiLuongPhut, p.diemTruoc, p.diemSau, p.anhId ? 'Có' : '', p.dangTuong ? 'Có' : '', (p.coNghiVan || []).join('; '), p.tinhDiem ? 'Có' : '', p.trangThai])]));
+  $('#c1').onclick = () => tai('phien.csv', csv([['Mã phiên', 'Học sinh', 'Lớp', 'Trường', 'Khoảng tuổi', 'Quan hệ', 'Điện thoại', 'Nơi', 'Bắt đầu', 'Phút', '% Khởi động', '% Bài tập', '% Nhắc lại', 'Số ngày nhắc lại', 'Có ảnh', 'Đăng tường', 'Cờ', 'Tính điểm', 'Trạng thái'], ...locGv(GV.D.sessions).map(p => [p.maPhien, p.hoTen, p.lop, p.truong, p.nhomTuoi, p.quanHe, p.loaiDienThoai, p.kenh, fmtNgay(p.batDau), p.thoiLuongPhut, p.diemTruoc, p.diemSau, p.nhacLai ? p.nhacLai.diem : '', p.nhacLai ? p.nhacLai.soNgay : '', p.anhId ? 'Có' : '', p.dangTuong ? 'Có' : '', (p.coNghiVan || []).join('; '), p.tinhDiem ? 'Có' : '', p.trangThai])]));
   $('#c2').onclick = () => tai('hoc_sinh.csv', csv([['Họ tên', 'Lớp', 'Trường', 'Bài học', 'Luyện tập cao nhất', 'Đạt LT', 'Kiểm tra cao nhất', 'Số lần', 'Đại sứ', 'Mã thẻ', 'Phiên tính điểm', 'Điều chỉnh', 'Tổng điểm'], ...locGv(GV.D.students).map(x => [x.hoTen, x.lop, x.truong, x.soBaiHoc, x.luyenTapCaoNhat, x.datLuyenTap ? 'Có' : '', x.diemCaoNhat, x.soLanThi, x.dat ? 'Có' : '', x.maThe, x.soPhienTinh, x.diemDieuChinh, x.diem])]));
   if (!DEMO) { try { const u = await api('tSheetUrl', { pw: GV.pw }); $('#lk').innerHTML = `<p><a href="${esc(u.url)}" target="_blank">📄 Mở Google Sheet</a> · <a href="${esc(u.folder)}" target="_blank">📁 Thư mục ảnh và ghi âm</a></p>`; } catch (e) {} }
   else { $('#lk').innerHTML = '<p class="muted">Chế độ thử: dữ liệu chỉ trên máy này. <button class="btn nho do" id="xoa">Xóa dữ liệu thử</button></p>'; $('#xoa').onclick = () => { if (confirm('Xóa toàn bộ dữ liệu thử?')) { ['lcs2_demo', 'lcs_hs', 'lcs_done2', 'lcs_lt', 'lcs_phien2', 'lcs_q', 'lcs_qkq'].forEach(LS.del); toast('Đã xóa.'); go('#/'); } }; }
