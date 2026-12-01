@@ -973,7 +973,7 @@ const CONFIG = {
   GHI_AM_TOI_DA: 30,
   SO_PHIEN_TINH_DIEM: 3,
   SO_NGAY_NHAC_LAI: 14,     // bài nhắc lại: làm sau ít nhất 14 ngày
-  DIEM: { baiHoc: 5, luyenTap: 20, daiSu: 30, daiSuTuyetDoi: 10, phien: 50, tienBo: 10, anhDuyet: 10, nhacLai: 10 }
+  DIEM: { baiHoc: 5, luyenTap: 20, daiSu: 30, daiSuTuyetDoi: 10, phien: 50, tienBo: 10, anhDuyet: 10, nhacLai: 10, tocDoToiDa: 30, daiSuSom: [15, 10, 5] }
 };
 const DEMO = !CONFIG.API_URL;
 
@@ -1056,8 +1056,10 @@ function coNghiVan(p) {
   return f;
 }
 function phienTinhDiem(p) { if (p.trangThai !== 'Hoàn thành' || p.duyetDiem === 'Không' || p.xacMinh === 'Không xác nhận') return false; if (p.duyetDiem === 'Duyệt') return true; return coNghiVan(p).length === 0; }
-function tinhDiem(hs, ds) {
-  const D = CONFIG.DIEM; let d = Math.min(8, +hs.soBaiHoc || 0) * D.baiHoc;
+function somMap(hs) { const g = {}, m = {}; hs.filter(x => x.dat && x.thoiGianDat).forEach(x => (g[x.truong + '|' + x.lop] = g[x.truong + '|' + x.lop] || []).push(x));
+  Object.values(g).forEach(a => a.sort((x, y) => new Date(x.thoiGianDat) - new Date(y.thoiGianDat)).forEach((x, i) => { if (i < CONFIG.DIEM.daiSuSom.length) m[x.hsId] = CONFIG.DIEM.daiSuSom[i]; })); return m; }
+function tinhDiem(hs, ds, som) {
+  const D = CONFIG.DIEM; let d = Math.min(8, +hs.soBaiHoc || 0) * D.baiHoc + Math.min(D.tocDoToiDa, +hs.thuongTocDo || 0) + ((som || {})[hs.hsId] || 0);
   if (hs.datLuyenTap) d += D.luyenTap; if (hs.dat) { d += D.daiSu; if ((+hs.diemCaoNhat || 0) >= 10) d += D.daiSuTuyetDoi; }
   const ok = ds.filter(phienTinhDiem).sort((a, b) => new Date(a.batDau) - new Date(b.batDau)).slice(0, CONFIG.SO_PHIEN_TINH_DIEM);
   ok.forEach(p => { d += D.phien; if ((+p.diemSau || 0) > (+p.diemTruoc || 0)) d += D.tienBo; if (p.anhDuyet === 'Đã duyệt') d += D.anhDuyet; if (p.nhacLai) d += D.nhacLai; });
@@ -1084,7 +1086,8 @@ const MOCK = {
     if (r.luyenTap != null) { h.luyenTapCaoNhat = Math.max(h.luyenTapCaoNhat, r.luyenTap); if (r.luyenTap >= CONFIG.DIEM_LUYEN_TAP) h.datLuyenTap = true; }
     this.save(d); return this.out(h); },
   submitExam(r) { const d = this.db(), h = this.hs(d, r.hsId); h.soLanThi++; h.diemCaoNhat = Math.max(h.diemCaoNhat, r.score);
-    if (r.score >= CONFIG.DIEM_DAT && r.daCap4 !== false && !h.dat) { h.dat = true; h.maThe = 'DS-' + viTat(h.truong) + '-' + h.lop + '-' + maNgan(4); }
+    const dat = r.score >= CONFIG.DIEM_DAT && r.daCap4 !== false; if (dat) h.thuongTocDo = Math.max(h.thuongTocDo || 0, Math.min(CONFIG.DIEM.tocDoToiDa, Math.round(+r.thuongTocDo || 0)));
+    if (dat && !h.dat) { h.dat = true; h.thoiGianDat = new Date().toISOString(); h.maThe = 'DS-' + viTat(h.truong) + '-' + h.lop + '-' + maNgan(4); }
     this.save(d); return this.out(h); },
   createSession(r) { const d = this.db(), h = this.hs(d, r.hsId); if (!h.dat) throw new Error('Em cần đạt Thẻ Đại sứ trước khi mở phiên.');
     const ma = viTat(h.truong) + '-' + h.lop + '-' + maNgan(5);
@@ -1101,15 +1104,15 @@ const MOCK = {
   tuOn() { const d = this.db(); d.to = (d.to || 0) + 1; this.save(d); return { ok: true }; },
   async publicStats() {
     const d = this.db(); const hs = d.hs.filter(x => x.trangThai !== 'Đã xóa'); const done = d.ph.filter(p => p.trangThai === 'Hoàn thành');
-    const bang = hs.map(x => { const t = tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId)); return { ten: tenTat(x.hoTen), lop: x.lop, truong: x.truong, diem: t.diem, dat: x.dat, soPhien: t.soPhienTinh, danhHieu: danhHieu(t.diem) }; });
+    const som = somMap(hs); const bang = hs.map(x => { const t = tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId), som); return { ten: tenTat(x.hoTen), lop: x.lop, truong: x.truong, diem: t.diem, dat: x.dat, soPhien: t.soPhienTinh, danhHieu: danhHieu(t.diem), tg: x.thoiGianDat ? new Date(x.thoiGianDat).getTime() : 9e15 }; });
     const lm = {}; bang.forEach(b => { const k = b.truong + '|' + b.lop; const o = lm[k] = lm[k] || { truong: b.truong, lop: b.lop, diem: 0, daiSu: 0, nguoiLon: 0, hs: 0 }; o.diem += b.diem; o.hs++; if (b.dat) o.daiSu++; o.nguoiLon += b.soPhien; });
     const photos = []; for (const p of done.filter(p => p.anhId && p.anhDuyet === 'Đã duyệt').slice(-24).reverse()) { const f = await IDB.get('f_' + p.anhId); if (f) photos.push({ url: 'data:' + f.mime + ';base64,' + f.dataB64, caption: (p.quanHe || 'Người thân') + ' và một bạn lớp ' + p.lop }); }
     return { soHocSinh: hs.length, soDaiSu: hs.filter(x => x.dat).length, soNguoiHoc: done.length, tbTruoc: tb(done.map(p => +p.diemTruoc || 0)), tbSau: tb(done.map(p => +p.diemSau || 0)), soTuOn: d.to || 0, soNhacLai: done.filter(p => p.nhacLai).length, tbNhacLai: tb(done.filter(p => p.nhacLai).map(p => p.nhacLai.diem)),
-      truongs: [...new Set(hs.map(x => x.truong))].sort(), top: bang.filter(b => b.diem > 0).sort((a, b) => b.diem - a.diem).slice(0, 50), lop: Object.values(lm).sort((a, b) => b.diem - a.diem), photos };
+      truongs: [...new Set(hs.map(x => x.truong))].sort(), top: bang.filter(b => b.diem > 0).sort((a, b) => b.diem - a.diem || a.tg - b.tg), lop: Object.values(lm).sort((a, b) => b.diem - a.diem), photos };
   },
   tLogin(r) { if (r.pw !== 'demo') throw new Error('Sai mật khẩu. (Chế độ thử: demo)'); return { ok: true }; },
   tSheetUrl() { return { url: '', folder: '' }; },
-  tStats() { const d = this.db(); return { students: d.hs.filter(x => x.trangThai !== 'Đã xóa').map(x => Object.assign(this.out(x), tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId)), { diemDieuChinh: x.diemDieuChinh || 0 })), sessions: d.ph.map(p => Object.assign({}, p, { coNghiVan: p.trangThai === 'Hoàn thành' ? coNghiVan(p) : [], tinhDiem: phienTinhDiem(p) })), soTuOn: d.to || 0 }; },
+  tStats() { const d = this.db(), som = somMap(d.hs); return { students: d.hs.filter(x => x.trangThai !== 'Đã xóa').map(x => Object.assign(this.out(x), tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId), som), { diemDieuChinh: x.diemDieuChinh || 0, thuongTocDo: x.thuongTocDo || 0, thuongSom: som[x.hsId] || 0 })), sessions: d.ph.map(p => Object.assign({}, p, { coNghiVan: p.trangThai === 'Hoàn thành' ? coNghiVan(p) : [], tinhDiem: phienTinhDiem(p) })), soTuOn: d.to || 0 }; },
   async tGetFile(r) { const f = await IDB.get('f_' + r.fileId); if (!f) throw new Error('Không tìm thấy tệp.'); return f; },
   tEditStudent(r) { const d = this.db(), h = this.hs(d, r.hsId); if (r.hoTen) h.hoTen = chuanTen(r.hoTen); if (r.truong) h.truong = chuanTruong(r.truong); if (r.lop) h.lop = chuanLop(r.lop);
     if (r.thuHoi) { h.dat = false; h.trangThai = 'Thu hồi thẻ'; } if (r.xoa) h.trangThai = 'Đã xóa'; if (r.diemDieuChinh != null) h.diemDieuChinh = +r.diemDieuChinh || 0; h.khoa = khoaHs(h.hoTen, h.truong, h.lop); this.save(d); return { ok: true }; },
@@ -1197,7 +1200,7 @@ function renderBai(item, box, opt, done) {
   const kq = { id: item.id, dang: item.dang, dung: false, chon: null, canGhiAm: !!(item.ghiAm && opt.ghiAm) };
   let daXong = false;
   const ketThuc = (dung, chon, gt) => {
-    if (daXong) return; daXong = true; Chuong.tat(); if (dongHo) clearInterval(dongHo); kq.dung = dung; kq.chon = chon;
+    if (daXong) return; daXong = true; Chuong.tat(); if (dongHo) clearInterval(dongHo); kq.dung = dung; kq.chon = chon; kq.giay = (Date.now() - t0Bai) / 1000;
     const fb = document.createElement('div'); fb.className = 'kq ' + (dung ? 'dung' : 'sai');
     fb.innerHTML = (dung ? '✓ Chính xác! ' : '✗ Chưa đúng. ') + esc(gt || item.giaiThich || '');
     box.appendChild(fb);
@@ -1207,7 +1210,7 @@ function renderBai(item, box, opt, done) {
   };
   const hoi = item.hoi ? `<p style="font-weight:700;font-size:1.05em">${esc(item.hoi)}</p>` : '';
   box.innerHTML = `<div class="muted" style="font-weight:700;color:var(--em);display:flex;justify-content:space-between;gap:8px"><span>${esc(item.ten || tenDang(item.dang))}</span>${item.muc ? `<span class="muc">Mức ${item.muc}</span>` : ''}</div>`;
-  let dongHo = null;
+  let dongHo = null; const t0Bai = Date.now();
   if (item.thoiGian && !opt.nlt) {
     const tg = document.createElement('div'); tg.className = 'dong-ho'; let con = item.thoiGian; tg.innerHTML = `⏱ <b>${con}</b> giây`; box.appendChild(tg);
     dongHo = setInterval(() => { if (!document.body.contains(tg) || daXong) return clearInterval(dongHo); con--; tg.innerHTML = `⏱ <b>${con}</b> giây`; if (con <= 5) tg.classList.add('gap');
@@ -1448,21 +1451,23 @@ async function viewHome() {
 }
 
 /* ===================== XẾP HẠNG ===================== */
-let XH = { tab: 'lop', truong: '', khoi: '' };
+let XH = { tab: 'lop', truong: '', khoi: '', lop: '' };
 function bangXepHang(P, o = {}) {
   const lt = x => (!XH.truong || x.truong === XH.truong) && (!XH.khoi || khoi(x.lop) === XH.khoi);
   const khois = [...new Set([...P.lop.map(x => khoi(x.lop))].filter(Boolean))].sort((a, b) => a - b);
+  const dsLop = P.lop.filter(lt).map(x => ({ k: x.truong + '|' + x.lop, lop: x.lop, truong: x.truong })).sort((a, b) => a.lop.localeCompare(b.lop, 'vi', { numeric: true }));
   const loc = `<div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${P.truongs.length > 1 ? `<select class="f" data-loc="truong" style="flex:1;min-width:150px"><option value="">Tất cả trường</option>${P.truongs.map(t => `<option ${t === XH.truong ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}
-    ${khois.length > 1 ? `<select class="f" data-loc="khoi" style="flex:1;min-width:120px"><option value="">Tất cả khối</option>${khois.map(k => `<option value="${k}" ${k === XH.khoi ? 'selected' : ''}>Khối ${k}</option>`).join('')}</select>` : ''}</div>`;
+    ${khois.length > 1 ? `<select class="f" data-loc="khoi" style="flex:1;min-width:120px"><option value="">Tất cả khối</option>${khois.map(k => `<option value="${k}" ${k === XH.khoi ? 'selected' : ''}>Khối ${k}</option>`).join('')}</select>` : ''}
+    ${XH.tab === 'cn' ? `<select class="f" data-loc="lop" style="flex:1;min-width:140px"><option value="">Tất cả lớp</option>${dsLop.map(l => `<option value="${esc(l.k)}" ${l.k === XH.lop ? 'selected' : ''}>Lớp ${esc(l.lop)}${P.truongs.length > 1 ? ' · ' + esc(l.truong) : ''}</option>`).join('')}</select>` : ''}</div>`;
   const tabs = `<div class="tabs"><button data-xt="lop" class="${XH.tab === 'lop' ? 'on' : ''}">🏫 Thi đua lớp</button><button data-xt="cn" class="${XH.tab === 'cn' ? 'on' : ''}">🥇 Cá nhân</button></div>`;
   let body = '';
   if (XH.tab === 'lop') {
     const ds = P.lop.filter(lt).slice(0, o.gon ? 5 : 30);
     body = ds.length ? `<table class="rank">${ds.map((x, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td><b>Lớp ${esc(x.lop)}</b><br><small class="muted">${esc(x.truong)} · ${x.daiSu} Đại sứ · ${x.nguoiLon} người lớn tuổi</small></td><td class="d">${x.diem}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>';
   } else {
-    const ds = P.top.filter(lt).slice(0, o.gon ? 10 : 50);
+    const trongLop = !!XH.lop, ds = P.top.filter(x => lt(x) && (!trongLop || x.truong + '|' + x.lop === XH.lop)).slice(0, o.gon ? 10 : trongLop ? 200 : 50);
     const pd = ds.length >= 3 ? `<div class="podium">${[1, 0, 2].map(i => `<div class="h${i + 1}"><div class="md">${['🥇', '🥈', '🥉'][i]}</div><b>${esc(ds[i].ten)}</b>${esc(ds[i].lop)}<br><b>${ds[i].diem}</b></div>`).join('')}</div>` : '';
-    body = pd + (ds.length ? `<table class="rank">${ds.slice(ds.length >= 3 ? 3 : 0).map((x, i) => `<tr><td>${i + (ds.length >= 3 ? 4 : 1)}</td><td><b>${esc(x.ten)}</b> <small class="muted">${esc(x.lop)}</small>${x.danhHieu ? `<span class="dh-tag">${esc(x.danhHieu)}</span>` : ''}</td><td class="d">${x.diem}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>');
+    body = (trongLop ? `<p class="muted" style="margin:6px 0">Xếp hạng trong lớp ${esc(XH.lop.split('|')[1])} · ${ds.length} bạn có điểm. Bằng điểm thì bạn nhận Thẻ Đại sứ sớm hơn đứng trên.</p>` : '') + pd + (ds.length ? `<table class="rank">${ds.slice(ds.length >= 3 ? 3 : 0).map((x, i) => `<tr><td>${i + (ds.length >= 3 ? 4 : 1)}</td><td><b>${esc(x.ten)}</b> <small class="muted">${esc(x.lop)}</small>${x.danhHieu ? `<span class="dh-tag">${esc(x.danhHieu)}</span>` : ''}</td><td class="d">${x.diem}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>');
   }
   return `<div class="card">${tabs}${loc}${body}</div>`;
 }
@@ -1476,6 +1481,8 @@ async function viewXepHang() {
     <li>Học xong mỗi bài: +${CONFIG.DIEM.baiHoc} · Đạt luyện tập: +${CONFIG.DIEM.luyenTap} · Đạt Thẻ Đại sứ: +${CONFIG.DIEM.daiSu} (đạt 10/10 thêm +${CONFIG.DIEM.daiSuTuyetDoi})</li>
     <li>Mỗi phiên cùng người lớn tuổi đủ ghi âm và ảnh: +${CONFIG.DIEM.phien} (tối đa ${CONFIG.SO_PHIEN_TINH_DIEM} phiên)</li>
     <li>Người lớn tuổi tiến bộ sau khi học: +${CONFIG.DIEM.tienBo} · Ảnh được duyệt lên tường: +${CONFIG.DIEM.anhDuyet} · Làm bài nhắc lại sau ${CONFIG.SO_NGAY_NHAC_LAI} ngày: +${CONFIG.DIEM.nhacLai}</li>
+    <li>⚡ Thưởng tốc độ bài kiểm tra (đúng càng nhanh càng cao): tối đa +${CONFIG.DIEM.tocDoToiDa} · 🏃 3 bạn đầu tiên mỗi lớp nhận Thẻ Đại sứ: +${CONFIG.DIEM.daiSuSom.join(' / +')}</li>
+    <li>Bằng điểm: bạn nhận Thẻ Đại sứ sớm hơn xếp trên.</li>
     <li>Danh hiệu: Chiến binh số (100) · Lá chắn bạc (200) · Lá chắn vàng (300)</li></ul></div>`;
   const trang = location.hash; layPub((P, err) => { if (location.hash !== trang) return; if (!P) { $('#xh').innerHTML = `<p class="muted">${esc(err.message)}</p>`; return; } $('#xh').innerHTML = bangXepHang(P); ganBangXH($('#xh'), P, {}); });
 }
@@ -1695,27 +1702,29 @@ function viewLuyenTap() {
   gioiThieu();
 }
 
+/* Thời gian chuẩn (giây) mỗi dạng câu để tính thưởng tốc độ */
+const MOC_GIAY = { ts: 20, link: 25, tn: 30, soi: 35, dc: 35, chuoi: 35, gc: 45, sx: 45, goi: 60 };
 /* Kiểm tra: 10 câu bốc từ ngân hàng (2-3-3-2), không trùng câu vừa luyện */
 async function viewKiemTra() {
   const hs = hsHienTai(); if (!hs) return go('#/hs');
   const daLuyen = LS.get('lcs_lt_ids', []), SO = [2, 3, 3, 2];
   const ds = SO.flatMap((n, k) => { const con = NGAN_HANG[k].filter(b => !daLuyen.includes(b.id)); return shuffle(con.length >= n ? con : NGAN_HANG[k]).slice(0, n).map(b => Object.assign({}, b, { capDo: k })); });
   const toiDa = ds.reduce((a, b) => a + TRONG_SO[b.capDo], 0);
-  let i = 0, diem = 0, dung = 0, cap4 = 0; const theoCap = [0, 0, 0, 0];
+  let i = 0, diem = 0, dung = 0, cap4 = 0, thuong = 0; const theoCap = [0, 0, 0, 0];
   const batDau = () => { app().innerHTML = quayLai('#/hs') + `<h2>📝 Bài kiểm tra</h2><div class="card fade"><p>10 câu từ dễ đến khó, khác với các câu em vừa luyện.</p>
-    <ul><li>Cấp 1–2: mỗi câu 1 điểm · Cấp 3–4: mỗi câu 1,5 điểm (quy về thang 10)</li><li>Nhận <b>Thẻ Đại sứ</b> khi đạt từ <b>${CONFIG.DIEM_DAT} điểm</b> và đúng <b>ít nhất 1 câu Cấp 4</b></li></ul></div><button class="btn vang" id="bd">Bắt đầu</button>`; $('#bd').onclick = ve; };
+    <ul><li>Cấp 1–2: mỗi câu 1 điểm · Cấp 3–4: mỗi câu 1,5 điểm (quy về thang 10)</li><li>Nhận <b>Thẻ Đại sứ</b> khi đạt từ <b>${CONFIG.DIEM_DAT} điểm</b> và đúng <b>ít nhất 1 câu Cấp 4</b></li><li>⚡ <b>Đúng càng nhanh, thưởng càng cao:</b> mỗi câu đúng trong thời gian chuẩn +3, chậm hơn một chút +1 (tối đa +${CONFIG.DIEM.tocDoToiDa} điểm xếp hạng, chỉ tính khi bài đạt)</li><li>🏃 3 bạn đầu tiên mỗi lớp nhận Thẻ: thêm +${CONFIG.DIEM.daiSuSom.join(' / +')}</li></ul></div><button class="btn vang" id="bd">Bắt đầu</button>`; $('#bd').onclick = ve; };
   const ve = () => {
     if (i >= ds.length) return nop();
     const b = ds[i], t = TEN_CAP[b.capDo];
     app().innerHTML = quayLai('#/hs') + `<h2>📝 Câu ${i + 1}/10 · ${t.icon} ${esc(t.ten)}</h2><div class="tien-do">${ds.map((_, j) => `<i class="${j < i ? 'xong' : j === i ? 'dang' : ''}"></i>`).join('')}</div><div id="bt" class="card fade"></div>`;
-    renderBai(b, $('#bt'), {}, r => { if (r.dung) { dung++; diem += TRONG_SO[b.capDo]; theoCap[b.capDo]++; if (b.capDo === 3) cap4++; } i++; ve(); });
+    renderBai(b, $('#bt'), {}, r => { if (r.dung) { dung++; diem += TRONG_SO[b.capDo]; theoCap[b.capDo]++; if (b.capDo === 3) cap4++; const T = MOC_GIAY[b.dang] || 30; thuong += r.giay <= T ? 3 : r.giay <= 2 * T ? 1 : 0; } i++; ve(); });
   };
   const nop = async () => {
     const score = Math.round(diem / toiDa * 100) / 10, dat = score >= CONFIG.DIEM_DAT && cap4 > 0, s = String(score).replace('.', ',');
     app().innerHTML = quayLai('#/hs') + `<div class="card center"><p>Đang lưu kết quả…</p></div>`;
-    try { const h = await api('submitExam', { hsId: hs.hsId, score, total: 10, daCap4: cap4 > 0 }); LS.set('lcs_hs', h);
+    try { const h = await api('submitExam', { hsId: hs.hsId, score, total: 10, daCap4: cap4 > 0, thuongTocDo: thuong }); LS.set('lcs_hs', h);
       const bang = `<div class="cap-kq">${TEN_CAP.map((x, k) => `<div><b>${x.icon} ${theoCap[k]}/${SO[k]}</b><span>${esc(x.ten.split(' · ')[1])}</span></div>`).join('')}</div>`;
-      if (dat && h.dat) { phaoGiay(); app().innerHTML = quayLai('#/hs') + `<div class="card center"><h2>🎉 Em đạt ${s}/10!</h2>${bang}<p>Em đã trở thành Đại sứ an toàn số.</p></div>${theDaiSu(h)}<button class="btn phu" id="taiThe">⬇️ Tải Thẻ Đại sứ</button><a class="btn vang" href="#/phien">🤝 Sang Buổi 2: Phiên cùng người lớn tuổi</a>`; $('#taiThe').onclick = () => taiTheDaiSu(h); }
+      if (dat && h.dat) { phaoGiay(); app().innerHTML = quayLai('#/hs') + `<div class="card center"><h2>🎉 Em đạt ${s}/10!</h2>${bang}<p>⚡ Thưởng tốc độ lần này: <b>+${Math.min(thuong, CONFIG.DIEM.tocDoToiDa)}</b> điểm xếp hạng</p><p>Em đã trở thành Đại sứ an toàn số.</p></div>${theDaiSu(h)}<button class="btn phu" id="taiThe">⬇️ Tải Thẻ Đại sứ</button><a class="btn vang" href="#/phien">🤝 Sang Buổi 2: Phiên cùng người lớn tuổi</a>`; $('#taiThe').onclick = () => taiTheDaiSu(h); }
       else app().innerHTML = quayLai('#/hs') + `<div class="card center"><h2>Em đạt ${s}/10</h2>${bang}<p>${score >= CONFIG.DIEM_DAT ? 'Em đủ điểm nhưng chưa đúng câu Cấp 4 nào.' : 'Cần từ ' + CONFIG.DIEM_DAT + ' điểm.'} Lần làm lại sẽ là bộ câu hỏi khác.</p></div><a class="btn phu" href="#/luyentap">🎯 Luyện tập thêm</a><button class="btn" id="lai">Làm lại bài kiểm tra</button>`;
       const l = $('#lai'); if (l) l.onclick = viewKiemTra;
     } catch (e) { toast(e.message); app().innerHTML = quayLai('#/hs') + `<div class="card center"><p>Chưa lưu được kết quả (${esc(e.message)}).</p></div><button class="btn" id="thu">Thử lưu lại</button>`; $('#thu').onclick = nop; }
@@ -2008,9 +2017,9 @@ function gvAnh() {
     $$('[data-d]', fg).forEach(b => b.onclick = async () => { try { await api('tSessionAction', { pw: GV.pw, maPhien: fg.dataset.ma, duyetAnh: b.dataset.d === '1' }); await lamMoiGv(); } catch (e) { toast(e.message); } }); });
 }
 function gvDiem() {
-  const hs = locGv(GV.D.students).sort((a, b) => b.diem - a.diem);
-  $('#gvBody').innerHTML = `<div class="scroll"><table class="tbl"><tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Bài học</th><th>LT</th><th>Đại sứ</th><th>Phiên tính điểm</th><th>Điều chỉnh</th><th>Tổng</th></tr>
-    ${hs.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.hoTen)}</td><td>${esc(x.lop)}</td><td>${x.soBaiHoc}/8</td><td>${x.datLuyenTap ? '✓' : ''}</td><td>${x.dat ? '✓ ' + x.diemCaoNhat + '/10' : ''}</td><td>${x.soPhienTinh}</td><td>${x.diemDieuChinh}<button class="btn nho phu" data-dc="${esc(x.hsId)}" data-v="${x.diemDieuChinh}">Sửa</button></td><td><b>${x.diem}</b> ${danhHieu(x.diem) ? `<span class="dh-tag">${danhHieu(x.diem)}</span>` : ''}</td></tr>`).join('')}</table></div>`;
+  const hs = locGv(GV.D.students).sort((a, b) => b.diem - a.diem || new Date(a.thoiGianDat || 9e15) - new Date(b.thoiGianDat || 9e15));
+  $('#gvBody').innerHTML = `<div class="scroll"><table class="tbl"><tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Bài học</th><th>LT</th><th>Đại sứ</th><th>Phiên tính điểm</th><th>⚡ Tốc độ</th><th>🏃 Sớm</th><th>Điều chỉnh</th><th>Tổng</th></tr>
+    ${hs.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.hoTen)}</td><td>${esc(x.lop)}</td><td>${x.soBaiHoc}/8</td><td>${x.datLuyenTap ? '✓' : ''}</td><td>${x.dat ? '✓ ' + x.diemCaoNhat + '/10' : ''}</td><td>${x.soPhienTinh}</td><td>${x.thuongTocDo ? '+' + x.thuongTocDo : ''}</td><td>${x.thuongSom ? '+' + x.thuongSom : ''}</td><td>${x.diemDieuChinh}<button class="btn nho phu" data-dc="${esc(x.hsId)}" data-v="${x.diemDieuChinh}">Sửa</button></td><td><b>${x.diem}</b> ${danhHieu(x.diem) ? `<span class="dh-tag">${danhHieu(x.diem)}</span>` : ''}</td></tr>`).join('')}</table></div>`;
   $$('[data-dc]').forEach(b => b.onclick = async () => { const v = prompt('Điểm điều chỉnh (âm để trừ điểm):', b.dataset.v); if (v === null) return; await api('tEditStudent', { pw: GV.pw, hsId: b.dataset.dc, diemDieuChinh: +v || 0 }); await lamMoiGv(); });
 }
 function gvHocSinh() {
