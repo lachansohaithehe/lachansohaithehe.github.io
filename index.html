@@ -1597,15 +1597,14 @@ function veHs(hs, soPhien) {
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${esc(hs.hoTen)}</b><br><span class="muted">Lớp ${esc(hs.lop)} · ${esc(hs.truong)}</span></div><button class="btn nho phu" id="doiHs">Đổi</button></div>
     <div class="badges"><div class="${hocXong ? 'on' : ''}"><b>📘</b>Học xong</div><div class="${ltOk ? 'on' : ''}"><b>🎯</b>Luyện tập</div><div class="${hs.dat ? 'on' : ''}"><b>🛡️</b>Đại sứ</div><div class="${soPhien ? 'on' : ''}"><b>🤝</b>Người kết nối</div></div>
     ${hs.dat ? theDaiSu(hs) + `<div class="row" style="display:flex;gap:8px"><button class="btn phu" id="taiThe">⬇️ Tải Thẻ Đại sứ</button><a class="btn vang" href="#/phien">🤝 Sang Buổi 2</a></div>` : ''}
-    <h3>Ba chặng của Buổi 1</h3>
-    <div class="chang">
-      <div class="k ${hocXong ? 'xong' : ''}"><span class="so">${hocXong ? '✓' : '1'}</span><div><b>Học 8 bài</b><small>Khoảng 10 phút · đã học ${nBai}/8</small></div></div>
-    </div>
-    <h3 style="font-size:1rem">Phần A · Bẫy tuổi học trò</h3><div class="chang">${dsBai('A', done)}</div>
-    <h3 style="font-size:1rem">Phần B · Bẫy với người lớn tuổi</h3><div class="chang">${dsBai('B', done)}</div>
+    <h3>Bốn chặng của Buổi 1</h3>
+    <div class="nho-box" style="margin-bottom:10px">⏱ Không cần làm một lần. Web tự lưu tiến độ, mỗi ngày em làm 1–2 chặng, mỗi chặng khoảng 10 phút.</div>
+    ${(() => { const xA = BAI_8.filter(b => b.phan === 'A').every(b => done[b.id]) || nBai >= 4, xB = hocXong;
+      return `<h3 style="font-size:1rem">${xA ? '✅' : '①'} Chặng 1 · Bẫy tuổi học trò <small class="muted">· 4 bài · khoảng 10 phút</small></h3><div class="chang">${dsBai('A', done)}</div>
+      <h3 style="font-size:1rem">${xB ? '✅' : '②'} Chặng 2 · Bẫy nhắm vào người lớn tuổi <small class="muted">· 4 bài · khoảng 10 phút</small></h3><div class="chang">${dsBai('B', done)}</div>`; })()}
     <div class="chang" style="margin-top:14px">
-      ${hocXong ? `<a href="#/luyentap" class="${ltOk ? 'xong' : ''}"><span class="so">${ltOk ? '✓' : '2'}</span><div><b>Luyện tập 12 bài · 4 cấp</b><small>Khoảng 10 phút · đạt từ ${CONFIG.DIEM_LUYEN_TAP}/10</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">2</span><div><b>Luyện tập 12 bài · 4 cấp</b><small>Học xong 8 bài để mở</small></div><span class="r">🔒</span></div>`}
-      ${hocXong && ltOk ? `<a href="#/kiemtra" class="${hs.dat ? 'xong' : ''}"><span class="so">${hs.dat ? '✓' : '3'}</span><div><b>Kiểm tra 10 câu</b><small>Đạt từ ${CONFIG.DIEM_DAT}/10 nhận Thẻ Đại sứ</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">3</span><div><b>Kiểm tra 10 câu</b><small>Đạt luyện tập để mở</small></div><span class="r">🔒</span></div>`}
+      ${hocXong ? `<a href="#/luyentap" class="${ltOk ? 'xong' : ''}"><span class="so">${ltOk ? '✓' : '3'}</span><div><b>Chặng 3 · Luyện tập 8 câu, 4 cấp</b><small>Khoảng 6 phút · đạt từ ${CONFIG.DIEM_LUYEN_TAP}/10</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">3</span><div><b>Chặng 3 · Luyện tập 8 câu, 4 cấp</b><small>Học xong 8 bài để mở</small></div><span class="r">🔒</span></div>`}
+      ${hocXong && ltOk ? `<a href="#/kiemtra" class="${hs.dat ? 'xong' : ''}"><span class="so">${hs.dat ? '✓' : '4'}</span><div><b>Chặng 4 · Kiểm tra 10 câu</b><small>Khoảng 8 phút · đạt từ ${CONFIG.DIEM_DAT}/10 nhận Thẻ Đại sứ</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">4</span><div><b>Chặng 4 · Kiểm tra 10 câu</b><small>Đạt luyện tập để mở</small></div><span class="r">🔒</span></div>`}
     </div>
     ${hs.dat ? `<a class="btn phu" href="#/nhaclai" style="margin-top:14px">🔁 Bài nhắc lại sau ${CONFIG.SO_NGAY_NHAC_LAI} ngày cùng người lớn tuổi</a>` : ''}
     <a class="btn phu" href="#/khilua" style="margin-top:14px">🆘 Khi lỡ bị lừa: 4 việc làm ngay</a>`;
@@ -1614,7 +1613,7 @@ function veHs(hs, soPhien) {
 }
 function dsBai(p, done) {
   let mo = true; return BAI_8.filter(b => b.phan === p).map(b => { const i = BAI_8.indexOf(b); const truocXong = i === 0 || done[BAI_8[i - 1].id]; const ok = done[b.id];
-    const html = ok || truocXong ? `<a href="#/bai/${b.id}" class="${ok ? 'xong' : ''}"><span class="so">${ok ? '✓' : b.icon}</span><div><b>${esc(b.ten)}</b><small>4 thẻ · ${esc(tenDang(b.hoiNhanh.dang))}</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">${b.icon}</span><div><b>${esc(b.ten)}</b><small>Học bài trước để mở</small></div><span class="r">🔒</span></div>`;
+    const html = ok || truocXong ? `<a href="#/bai/${b.id}" class="${ok ? 'xong' : ''}"><span class="so">${ok ? '✓' : b.icon}</span><div><b>${esc(b.ten)}</b><small>Khoảng 2–3 phút · 4 thẻ · ${esc(tenDang(b.hoiNhanh.dang))}</small></div><span class="r">›</span></a>` : `<div class="k khoa"><span class="so">${b.icon}</span><div><b>${esc(b.ten)}</b><small>Học bài trước để mở</small></div><span class="r">🔒</span></div>`;
     return html; }).join('');
 }
 function theDaiSu(hs) { return `<div class="the"><div class="ic">🛡️</div><div style="letter-spacing:2px;font-size:.8rem;font-weight:700">THẺ ĐẠI SỨ AN TOÀN SỐ</div><div class="ten">${esc(hs.hoTen)}</div><div>Lớp ${esc(hs.lop)} · ${esc(hs.truong)}</div><div class="ma">${esc(hs.maThe)}</div><div style="margin-top:8px;font-size:.8rem;opacity:.9">${esc(CONFIG.KHAU_HIEU)}</div></div>`; }
@@ -1665,7 +1664,7 @@ function viewBai(id) {
 /* Luyện tập theo 4 cấp độ */
 function viewLuyenTap() {
   const hs = hsHienTai(); if (!hs) return go('#/hs');
-  const CAP_DO = TEN_CAP.map((t, k) => Object.assign({}, t, { ds: shuffle(NGAN_HANG[k]).slice(0, 3) }));
+  const CAP_DO = TEN_CAP.map((t, k) => Object.assign({}, t, { ds: shuffle(NGAN_HANG[k]).slice(0, 2) }));
   LS.set('lcs_lt_ids', CAP_DO.flatMap(x => x.ds.map(b => b.id)));
   const tong = CAP_DO.reduce((a, c) => a + c.ds.length, 0), toiDa = CAP_DO.reduce((a, x, k) => a + x.ds.length * TRONG_SO[k], 0);
   let c = 0, i = 0, dung = 0, diem = 0; const theoCap = CAP_DO.map(() => 0);
@@ -1771,7 +1770,7 @@ function nhomChon(id, nhan, ds) { return `<label class="f">${nhan}</label><div c
 function buocMo() {
   const hs = hsHienTai();
   app().innerHTML = quayLai() + tienDo(0) + `<h2>🤝 Mở phiên cùng người lớn tuổi</h2><div class="card">Học sinh hướng dẫn: <b>${esc(hs.hoTen)}</b> · lớp ${esc(hs.lop)}</div>
-    <p class="muted">Khoảng 25 phút. Chọn thông tin về người lớn tuổi (không cần họ tên):</p>
+    <p class="muted">Khoảng 15–20 phút. Chọn thông tin về người lớn tuổi (không cần họ tên):</p>
     ${nhomChon('nhomTuoi', 'Khoảng tuổi', NHOM_TUOI)}${nhomChon('quanHe', 'Người lớn tuổi là', ['Ông / bà', 'Bố / mẹ', 'Người thân khác', 'Hàng xóm / người quen'])}
     ${nhomChon('loaiDienThoai', 'Đang dùng loại điện thoại', ['Điện thoại thông minh', 'Điện thoại phím bấm', 'Không có điện thoại', 'Dùng chung với con cháu'])}${nhomChon('kenh', 'Làm ở đâu?', ['Tại nhà', 'Tại trường'])}
     <button class="btn" id="tiep">Tiếp ›</button>`;
@@ -1831,7 +1830,7 @@ function buocCungHoc() {
     ganHuy();
     docNeuAuto(c.quyTac ? 'Quy tắc vàng. Một: Dừng, không làm theo. Hai: Hỏi con cháu, người thân. Ba: Kiểm tra, gọi số chính thức, báo công an xã.' : c.ten + '. Dấu hiệu: ' + c.dauHieu.join('. ') + '. Cần nhớ: ' + c.canNho);
     $('#lui').onclick = () => { if (i > 0) { i--; ve(); } };
-    $('#toi').onclick = () => { if (i < ds.length - 1) { i++; ve(); } else luyenThem(0); };
+    $('#toi').onclick = () => { if (i < ds.length - 1) { i++; ve(); } else { S.buoc = 5; veBuoc(); } };
   };
   ve();
 }
