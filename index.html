@@ -1061,9 +1061,10 @@ function somMap(hs) { const g = {}, m = {}; hs.filter(x => x.dat && x.thoiGianDa
 function tinhDiem(hs, ds, som) {
   const D = CONFIG.DIEM; let d = Math.min(8, +hs.soBaiHoc || 0) * D.baiHoc + Math.min(D.tocDoToiDa, +hs.thuongTocDo || 0) + ((som || {})[hs.hsId] || 0);
   if (hs.datLuyenTap) d += D.luyenTap; if (hs.dat) { d += D.daiSu; if ((+hs.diemCaoNhat || 0) >= 10) d += D.daiSuTuyetDoi; }
+  const d1 = d;
   const ok = ds.filter(phienTinhDiem).sort((a, b) => new Date(a.batDau) - new Date(b.batDau)).slice(0, CONFIG.SO_PHIEN_TINH_DIEM);
   ok.forEach(p => { d += D.phien; if ((+p.diemSau || 0) > (+p.diemTruoc || 0)) d += D.tienBo; if (p.anhDuyet === 'Đã duyệt') d += D.anhDuyet; if (p.nhacLai) d += D.nhacLai; });
-  d += +hs.diemDieuChinh || 0; return { diem: Math.max(0, d), soPhienTinh: ok.length };
+  const d2 = d - d1; d += +hs.diemDieuChinh || 0; return { diem: Math.max(0, d), soPhienTinh: ok.length, d1, d2 };
 }
 const danhHieu = d => d >= 300 ? 'Lá chắn vàng' : d >= 200 ? 'Lá chắn bạc' : d >= 100 ? 'Chiến binh số' : '';
 
@@ -1104,11 +1105,11 @@ const MOCK = {
   tuOn() { const d = this.db(); d.to = (d.to || 0) + 1; this.save(d); return { ok: true }; },
   async publicStats() {
     const d = this.db(); const hs = d.hs.filter(x => x.trangThai !== 'Đã xóa'); const done = d.ph.filter(p => p.trangThai === 'Hoàn thành');
-    const som = somMap(hs); const bang = hs.map(x => { const t = tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId), som); return { ten: tenTat(x.hoTen), lop: x.lop, truong: x.truong, diem: t.diem, dat: x.dat, soPhien: t.soPhienTinh, danhHieu: danhHieu(t.diem), tg: x.thoiGianDat ? new Date(x.thoiGianDat).getTime() : 9e15 }; });
+    const som = somMap(hs); const bang = hs.map(x => { const t = tinhDiem(x, d.ph.filter(p => p.hsId === x.hsId), som); return { ten: tenTat(x.hoTen), lop: x.lop, truong: x.truong, diem: t.diem, dat: x.dat, soPhien: t.soPhienTinh, danhHieu: danhHieu(t.diem), d1: t.d1, d2: t.d2, tg: x.thoiGianDat ? new Date(x.thoiGianDat).getTime() : 9e15 }; });
     const lm = {}; bang.forEach(b => { const k = b.truong + '|' + b.lop; const o = lm[k] = lm[k] || { truong: b.truong, lop: b.lop, diem: 0, daiSu: 0, nguoiLon: 0, hs: 0 }; o.diem += b.diem; o.hs++; if (b.dat) o.daiSu++; o.nguoiLon += b.soPhien; });
     const photos = []; for (const p of done.filter(p => p.anhId && p.anhDuyet === 'Đã duyệt').slice(-24).reverse()) { const f = await IDB.get('f_' + p.anhId); if (f) photos.push({ url: 'data:' + f.mime + ';base64,' + f.dataB64, caption: (p.quanHe || 'Người thân') + ' và một bạn lớp ' + p.lop }); }
     return { soHocSinh: hs.length, soDaiSu: hs.filter(x => x.dat).length, soNguoiHoc: done.length, tbTruoc: tb(done.map(p => +p.diemTruoc || 0)), tbSau: tb(done.map(p => +p.diemSau || 0)), soTuOn: d.to || 0, soNhacLai: done.filter(p => p.nhacLai).length, tbNhacLai: tb(done.filter(p => p.nhacLai).map(p => p.nhacLai.diem)),
-      truongs: [...new Set(hs.map(x => x.truong))].sort(), top: bang.filter(b => b.diem > 0).sort((a, b) => b.diem - a.diem || a.tg - b.tg), lop: Object.values(lm).sort((a, b) => b.diem - a.diem), photos };
+      truongs: [...new Set(hs.map(x => x.truong))].sort(), top: bang.filter(b => b.diem > 0).sort((a, b) => b.diem - a.diem || a.tg - b.tg), lop: Object.values(lm).map(o => Object.assign(o, { tb: Math.round(o.diem / Math.max(1, o.hs)) })).sort((a, b) => b.tb - a.tb || b.daiSu / b.hs - a.daiSu / a.hs), photos };
   },
   tLogin(r) { if (r.pw !== 'demo') throw new Error('Sai mật khẩu. (Chế độ thử: demo)'); return { ok: true }; },
   tSheetUrl() { return { url: '', folder: '' }; },
@@ -1463,11 +1464,11 @@ function bangXepHang(P, o = {}) {
   let body = '';
   if (XH.tab === 'lop') {
     const ds = P.lop.filter(lt).slice(0, o.gon ? 5 : 30);
-    body = ds.length ? `<table class="rank">${ds.map((x, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td><b>Lớp ${esc(x.lop)}</b><br><small class="muted">${esc(x.truong)} · ${x.daiSu} Đại sứ · ${x.nguoiLon} người lớn tuổi</small></td><td class="d">${x.diem}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>';
+    body = ds.length ? `<table class="rank">${ds.map((x, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td><b>Lớp ${esc(x.lop)}</b><br><small class="muted">${esc(x.truong)} · ${x.hs} bạn tham gia · ${x.daiSu} Đại sứ · ${x.nguoiLon} người lớn tuổi</small></td><td class="d">${x.tb ?? x.diem}<br><small class="muted" style="font-weight:400">điểm TB</small></td></tr>`).join('')}</table><p class="muted" style="font-size:.8rem;margin:6px 0 0">Thi đua lớp xếp theo điểm trung bình mỗi học sinh tham gia (Buổi 1 + Buổi 2), để lớp đông hay lớp ít đều công bằng.</p>` : '<p class="muted">Chưa có dữ liệu.</p>';
   } else {
     const trongLop = !!XH.lop, ds = P.top.filter(x => lt(x) && (!trongLop || x.truong + '|' + x.lop === XH.lop)).slice(0, o.gon ? 10 : trongLop ? 200 : 50);
     const pd = ds.length >= 3 ? `<div class="podium">${[1, 0, 2].map(i => `<div class="h${i + 1}"><div class="md">${['🥇', '🥈', '🥉'][i]}</div><b>${esc(ds[i].ten)}</b>${esc(ds[i].lop)}<br><b>${ds[i].diem}</b></div>`).join('')}</div>` : '';
-    body = (trongLop ? `<p class="muted" style="margin:6px 0">Xếp hạng trong lớp ${esc(XH.lop.split('|')[1])} · ${ds.length} bạn có điểm. Bằng điểm thì bạn nhận Thẻ Đại sứ sớm hơn đứng trên.</p>` : '') + pd + (ds.length ? `<table class="rank">${ds.slice(ds.length >= 3 ? 3 : 0).map((x, i) => `<tr><td>${i + (ds.length >= 3 ? 4 : 1)}</td><td><b>${esc(x.ten)}</b> <small class="muted">${esc(x.lop)}</small>${x.danhHieu ? `<span class="dh-tag">${esc(x.danhHieu)}</span>` : ''}</td><td class="d">${x.diem}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>');
+    body = (trongLop ? `<p class="muted" style="margin:6px 0">Xếp hạng trong lớp ${esc(XH.lop.split('|')[1])} · ${ds.length} bạn có điểm. Bằng điểm thì bạn nhận Thẻ Đại sứ sớm hơn đứng trên.</p>` : '') + pd + (ds.length ? `<table class="rank">${ds.slice(ds.length >= 3 ? 3 : 0).map((x, i) => `<tr><td>${i + (ds.length >= 3 ? 4 : 1)}</td><td><b>${esc(x.ten)}</b> <small class="muted">${esc(x.lop)}</small>${x.danhHieu ? `<span class="dh-tag">${esc(x.danhHieu)}</span>` : ''}${x.d1 != null ? `<br><small class="muted">Buổi 1: ${x.d1} · Buổi 2: ${x.d2}</small>` : ''}</td><td class="d">${x.diem}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có dữ liệu.</p>');
   }
   return `<div class="card">${tabs}${loc}${body}</div>`;
 }
@@ -1477,13 +1478,14 @@ function ganBangXH(el, P, o) {
 }
 async function viewXepHang() {
   app().innerHTML = quayLai() + `<h2>🏆 Bảng xếp hạng thành tích</h2><div id="xh"><p class="muted">Đang tải…</p></div>
-    <div class="card"><b>Cách tính điểm</b><ul style="margin:6px 0 0;padding-left:18px">
+    <div class="card"><b>Cách tính điểm: Tổng = Buổi 1 + Buổi 2</b>
+    <p style="margin:8px 0 2px"><b>🎓 Buổi 1 · Tự học</b> (tối đa ${8 * CONFIG.DIEM.baiHoc + CONFIG.DIEM.luyenTap + CONFIG.DIEM.daiSu + CONFIG.DIEM.daiSuTuyetDoi + CONFIG.DIEM.tocDoToiDa + CONFIG.DIEM.daiSuSom[0]} điểm)</p><ul style="margin:0;padding-left:18px">
     <li>Học xong mỗi bài: +${CONFIG.DIEM.baiHoc} · Đạt luyện tập: +${CONFIG.DIEM.luyenTap} · Đạt Thẻ Đại sứ: +${CONFIG.DIEM.daiSu} (đạt 10/10 thêm +${CONFIG.DIEM.daiSuTuyetDoi})</li>
-    <li>Mỗi phiên cùng người lớn tuổi đủ ghi âm và ảnh: +${CONFIG.DIEM.phien} (tối đa ${CONFIG.SO_PHIEN_TINH_DIEM} phiên)</li>
-    <li>Người lớn tuổi tiến bộ sau khi học: +${CONFIG.DIEM.tienBo} · Ảnh được duyệt lên tường: +${CONFIG.DIEM.anhDuyet} · Làm bài nhắc lại sau ${CONFIG.SO_NGAY_NHAC_LAI} ngày: +${CONFIG.DIEM.nhacLai}</li>
-    <li>⚡ Thưởng tốc độ bài kiểm tra (đúng càng nhanh càng cao): tối đa +${CONFIG.DIEM.tocDoToiDa} · 🏃 3 bạn đầu tiên mỗi lớp nhận Thẻ Đại sứ: +${CONFIG.DIEM.daiSuSom.join(' / +')}</li>
-    <li>Bằng điểm: bạn nhận Thẻ Đại sứ sớm hơn xếp trên.</li>
-    <li>Danh hiệu: Chiến binh số (100) · Lá chắn bạc (200) · Lá chắn vàng (300)</li></ul></div>`;
+    <li>⚡ Bài kiểm tra đúng càng nhanh càng cao: tối đa +${CONFIG.DIEM.tocDoToiDa} · 🏃 3 bạn đầu tiên mỗi lớp nhận Thẻ: +${CONFIG.DIEM.daiSuSom.join(' / +')}</li></ul>
+    <p style="margin:8px 0 2px"><b>🤝 Buổi 2 · Cùng người lớn tuổi</b> (tối đa ${CONFIG.SO_PHIEN_TINH_DIEM * (CONFIG.DIEM.phien + CONFIG.DIEM.tienBo + CONFIG.DIEM.anhDuyet + CONFIG.DIEM.nhacLai)} điểm) – tính theo nhiệm vụ hoàn thành, <b>không tính nhanh chậm</b></p><ul style="margin:0;padding-left:18px">
+    <li>Mỗi phiên hoàn thành đầy đủ (đủ thời gian, ghi âm, ảnh hoặc được giáo viên duyệt): +${CONFIG.DIEM.phien}, tối đa ${CONFIG.SO_PHIEN_TINH_DIEM} phiên</li>
+    <li>Mỗi phiên: người lớn tuổi tiến bộ sau khi học +${CONFIG.DIEM.tienBo} · ảnh được duyệt lên tường +${CONFIG.DIEM.anhDuyet} · làm bài nhắc lại sau ${CONFIG.SO_NGAY_NHAC_LAI} ngày +${CONFIG.DIEM.nhacLai}</li></ul>
+    <ul style="margin:8px 0 0;padding-left:18px"><li>Bằng điểm: bạn nhận Thẻ Đại sứ sớm hơn xếp trên.</li><li>Thi đua lớp: điểm trung bình mỗi học sinh tham gia.</li><li>Danh hiệu: Chiến binh số (100) · Lá chắn bạc (200) · Lá chắn vàng (300)</li></ul></div>`;
   const trang = location.hash; layPub((P, err) => { if (location.hash !== trang) return; if (!P) { $('#xh').innerHTML = `<p class="muted">${esc(err.message)}</p>`; return; } $('#xh').innerHTML = bangXepHang(P); ganBangXH($('#xh'), P, {}); });
 }
 
