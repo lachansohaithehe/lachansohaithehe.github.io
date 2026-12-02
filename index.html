@@ -1049,8 +1049,9 @@ const IDB = { db: null,
 /* ===================== LUẬT ĐIỂM (dùng chung cho chế độ thử) ===================== */
 function coNghiVan(p) {
   const f = []; if ((+p.thoiLuongPhut || 0) < CONFIG.PHUT_TOI_THIEU) f.push('Dưới ' + CONFIG.PHUT_TOI_THIEU + ' phút');
+  if (!p.dongYGhiAm) f.push('Không ghi âm');
   const items = ((p.chiTiet || {}).sau || []).filter(x => x.canGhiAm && !(x.dang === 'chuoi' && !x.fileId));
-  if (p.dongYGhiAm && items.some(x => !x.fileId)) f.push('Thiếu ghi âm');
+  if (p.dongYGhiAm && (items.some(x => !x.fileId) || !((p.chiTiet || {}).sau || []).some(x => x.fileId))) f.push('Thiếu ghi âm');
   if (p.dongYGhiAm && items.some(x => x.fileId && (+x.dur || 0) < 3)) f.push('Ghi âm dưới 3 giây');
   if (p.dongYAnh && !p.anhId) f.push('Thiếu ảnh');
   return f;
@@ -1155,6 +1156,11 @@ function dienThoai(it, opt = {}) {
   return `<div class="dt call"><div class="mh">${tag}${sbar(1)}<div class="ctr"><small>Cuộc gọi đến…</small><div class="big">👤</div><b>${tu}</b><small>Di động</small>${opt.noi !== false ? `<div class="noi">“${noiDungHtml(it.noiDung)}”</div>` : ''}</div>${opt.acts || ''}</div></div>`;
 }
 
+/* Trình duyệt trong Zalo, Facebook… thường không ghi âm được */
+function trongApp() { return /Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|TikTok|musical_ly/i.test(navigator.userAgent || ''); }
+function hopTrongApp() { return `<div class="card" style="border:2px solid #f59e0b;background:#fffbeb"><b>⚠️ Em đang mở web trong Zalo/Facebook nên không ghi âm được.</b><p style="margin:6px 0">Bấm dấu <b>⋮</b> hoặc <b>…</b> ở góc màn hình → chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari). Hoặc sao chép link rồi dán vào Chrome.</p><button class="btn nho" data-chepLink>📋 Sao chép link</button></div>`; }
+function ganTrongApp() { $$('[data-chepLink]').forEach(b => b.onclick = async () => { const u = location.origin + location.pathname + '#/phien'; try { await navigator.clipboard.writeText(u); toast('Đã sao chép. Mở Chrome, dán vào ô địa chỉ.'); } catch (e) { b.insertAdjacentHTML('afterend', `<input readonly value="${u}" style="width:100%;margin-top:6px" onclick="this.select()">`); } }); }
+function confirm2(b) { if (b.dataset.xn) return true; b.dataset.xn = 1; b.textContent = 'Không ghi âm thì phải chờ thầy cô duyệt. Bấm lần nữa để làm tiếp'; return false; }
 /* ===================== GHI ÂM ===================== */
 const GhiAm = { rec: null, chunks: [], stream: null, t0: 0, timer: null, an: null, raf: null,
   hoTro() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
@@ -1331,7 +1337,7 @@ function oGhiAm(el, kq, opt, sanSang) {
     el.innerHTML = `<div class="center">${kq.audioUrl ? `<audio controls src="${kq.audioUrl}"></audio>` : ''}<button class="mic-btn" data-bat>🎙</button><div class="muted" style="margin-top:6px">${kq.audioUrl ? 'Bấm để ghi lại' : 'Bấm để ghi âm'}</div><div class="tt" style="margin-top:6px">${nhan()}</div></div>`;
     $('[data-bat]', el).onclick = async () => {
       try { const song = ve('dang'); await GhiAm.batDau(s => { const t = $('.tm', el); if (t) t.textContent = Math.floor(s) + 's / ' + CONFIG.GHI_AM_TOI_DA + 's'; }, async (blob, dur) => {
-          if (dur < 1.5) { toast('Đoạn ghi âm quá ngắn, ghi lại nhé.'); ve(); return; }
+          if (dur < 3) { toast('Bác nói dài hơn một chút nhé (ít nhất 3 giây). Bấm 🎙 để ghi lại.'); ve(); return; }
           kq.audioUrl = URL.createObjectURL(blob); kq.dur = dur; kq.up = 'wait'; ve();
           await HangCho.them(key, { maPhien: opt.maPhien, loai: kq.id, thoiLuongGiay: dur, mime: blob.type }, blob);
           sanSang();
@@ -1792,7 +1798,9 @@ function buocMo() {
 function buocDongY() {
   app().innerHTML = tienDo(1) + `<h2>✋ Xin đồng ý</h2>
     <div class="card"><p>Cháu đọc cho người lớn tuổi nghe:</p><p style="font-size:1.05rem">“Trong buổi học, cháu sẽ <b>ghi âm câu trả lời</b> của mình và <b>chụp một ảnh kỷ niệm</b>. Ghi âm chỉ thầy cô nghe để kiểm tra kết quả. Ảnh chỉ đăng lên web khi mình đồng ý và được thầy cô duyệt, không ghi họ tên.”</p><button class="btn nho phu" data-doc>🔊 Đọc to</button></div>
-    <label class="tick"><input type="checkbox" id="gA"><div><b>Người lớn tuổi đồng ý ghi âm câu trả lời</b><span>Không đồng ý vẫn làm được phiên, nhưng không có ghi âm.</span></div></label>
+    ${trongApp() ? hopTrongApp() : ''}
+    <label class="tick"><input type="checkbox" id="gA" checked><div><b>Người lớn tuổi đồng ý ghi âm câu trả lời</b><span>Ghi âm ngay trên web, 3 câu, mỗi câu vài giây. Đây là minh chứng để được cộng điểm.</span></div></label>
+    <div class="status wait" id="canhBaoGA" style="display:none;margin:-4px 0 10px">Không ghi âm thì phiên chỉ được cộng điểm khi thầy cô xem lại và duyệt.</div>
     <label class="f">Ảnh kỷ niệm</label>
     <label class="tick"><input type="radio" name="anh" value="dang"><div><b>Chụp ảnh, đồng ý đăng lên tường ảnh của web</b><span>Người lớn tuổi và bố mẹ của em đều đồng ý.</span></div></label>
     <label class="tick"><input type="radio" name="anh" value="mc" checked><div><b>Chụp ảnh làm kỷ niệm và minh chứng, không đăng</b><span>Chỉ thầy cô xem được.</span></div></label>
@@ -1800,8 +1808,9 @@ function buocDongY() {
     <p class="muted" style="font-size:.85rem">Họ tên, số điện thoại của người lớn tuổi không được lưu. <a href="#/dulieu" target="_blank">Chính sách dữ liệu</a></p>
     <button class="btn" id="tiep">Bắt đầu ›</button>` + nutHuy();
   ganHuy(); $('[data-doc]').onclick = () => docTo('Trong buổi học, cháu sẽ ghi âm câu trả lời và chụp một ảnh kỷ niệm. Ghi âm chỉ thầy cô nghe. Ảnh chỉ đăng lên web khi mình đồng ý và được thầy cô duyệt, không ghi họ tên.');
-  const ch = () => $$('.tick input').forEach(i => i.closest('.tick').classList.toggle('on', i.checked)); $$('.tick input').forEach(i => i.onchange = ch); ch();
+  const ch = () => { $$('.tick input').forEach(i => i.closest('.tick').classList.toggle('on', i.checked)); $('#canhBaoGA').style.display = $('#gA').checked ? 'none' : 'block'; }; $$('.tick input').forEach(i => i.onchange = ch); ch(); ganTrongApp();
   $('#tiep').onclick = async () => {
+    if ($('#gA').checked && !GhiAm.hoTro()) return toast('Trình duyệt này không ghi âm được. Mở web bằng Chrome hoặc Safari rồi làm lại nhé.');
     const anh = $('input[name=anh]:checked').value; $('#tiep').disabled = true;
     try { const r = await api('createSession', Object.assign({ hsId: S.hsId, dongYGhiAm: $('#gA').checked, dongYAnh: anh !== 'khong', dangTuong: anh === 'dang' }, S.info));
       Object.assign(S, { ma: r.maPhien, dongYGhiAm: $('#gA').checked, anh, batDau: Date.now() }); S.buoc = S.dongYGhiAm ? 2 : 3; cheDoNLT(); veBuoc();
@@ -1810,11 +1819,12 @@ function buocDongY() {
 }
 function buocMic() {
   app().innerHTML = tienDo(2) + `<h2>🎤 Thử micro</h2><div class="card center"><p style="font-size:1.1em">Bác nói thử: <b>“A lô, a lô”</b></p><div class="song" id="song">${'<i></i>'.repeat(14)}</div><p class="muted" id="ttMic">Bấm nút để bật micro</p><button class="btn" id="bat">🎙 Bật micro</button></div>
-    <button class="btn phu" id="tiep" disabled>Nghe rõ rồi, tiếp tục ›</button>` + nutHuy();
+    <button class="btn phu" id="tiep" disabled>Nghe rõ rồi, tiếp tục ›</button><button class="btn nho phu" id="boMic" style="display:none">Vẫn không được: làm tiếp không ghi âm</button>` + nutHuy();
   ganHuy(); docNeuAuto('Bác nói thử: A lô, a lô.');
   let stream = null;
   $('#bat').onclick = async () => { try { stream = await GhiAm.moMic(); GhiAm.sang(stream, $('#song')); $('#ttMic').textContent = 'Thanh xanh nhảy theo giọng nói là micro đã hoạt động.'; $('#bat').style.display = 'none'; $('#tiep').disabled = false; }
-    catch (e) { $('#ttMic').innerHTML = 'Chưa dùng được micro. Bấm 🔒 cạnh địa chỉ web → <b>Quyền</b> → <b>Micro</b> → <b>Cho phép</b>, rồi bấm lại.'; } };
+    catch (e) { $('#ttMic').innerHTML = (trongApp() ? hopTrongApp() : '') + 'Chưa dùng được micro.<br>• Điện thoại Android: bấm 🔒 hoặc ⓘ cạnh địa chỉ web → <b>Quyền</b> → <b>Micro</b> → <b>Cho phép</b>.<br>• iPhone: bấm <b>aA</b> cạnh địa chỉ web → <b>Cài đặt trang web</b> → <b>Micrô: Cho phép</b>.<br>Sau đó bấm lại nút <b>Bật micro</b>.'; ganTrongApp(); $('#boMic').style.display = 'inline-block'; } };
+  $('#boMic').onclick = () => { if (!confirm2($('#boMic'))) return; GhiAm.tatSang(); if (stream) stream.getTracks().forEach(t => t.stop()); S.boMic = true; S.buoc = 3; veBuoc(); };
   $('#tiep').onclick = () => { GhiAm.tatSang(); if (stream) stream.getTracks().forEach(t => t.stop()); S.buoc = 3; veBuoc(); };
 }
 function buocKhoiDong() {
@@ -1850,7 +1860,7 @@ function buocBaiTap() {
   const i = S.sau.length;
   if (i >= DE_SAU.length) { S.buoc = 6; return veBuoc(); }
   app().innerHTML = tienDo(5) + `<h2>✍️ Bài tập · ${i + 1}/${DE_SAU.length}</h2><div id="bt" class="card fade"></div>` + nutHuy();
-  ganHuy(); renderBai(DE_SAU[i], $('#bt'), { nlt: true, ghiAm: S.dongYGhiAm, maPhien: S.ma }, r => {
+  ganHuy(); renderBai(DE_SAU[i], $('#bt'), { nlt: true, ghiAm: S.dongYGhiAm && !S.boMic, maPhien: S.ma }, r => {
     S.sau.push({ id: r.id, dang: r.dang, chon: r.chon, dung: r.dung, canGhiAm: r.canGhiAm && !r.boQuaGhiAm, fileId: r.fileId || '', dur: r.dur || 0, key: S.ma + '_' + r.id }); luuS(); buocBaiTap(); });
 }
 const KHUNG = { tt: 'Truyền thống', hd: 'Hiện đại', tc: 'Thổ cẩm' };
