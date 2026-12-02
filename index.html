@@ -1049,7 +1049,7 @@ const IDB = { db: null,
 /* ===================== LUẬT ĐIỂM (dùng chung cho chế độ thử) ===================== */
 function coNghiVan(p) {
   const f = []; if ((+p.thoiLuongPhut || 0) < CONFIG.PHUT_TOI_THIEU) f.push('Dưới ' + CONFIG.PHUT_TOI_THIEU + ' phút');
-  const items = ((p.chiTiet || {}).sau || []).filter(x => x.canGhiAm);
+  const items = ((p.chiTiet || {}).sau || []).filter(x => x.canGhiAm && !(x.dang === 'chuoi' && !x.fileId));
   if (p.dongYGhiAm && items.some(x => !x.fileId)) f.push('Thiếu ghi âm');
   if (p.dongYGhiAm && items.some(x => x.fileId && (+x.dur || 0) < 3)) f.push('Ghi âm dưới 3 giây');
   if (p.dongYAnh && !p.anhId) f.push('Thiếu ảnh');
@@ -1304,7 +1304,7 @@ function renderBai(item, box, opt, done) {
   }
   else if (item.dang === 'chuoi') {
     const html = item.tinNhan.map((m, i) => `<div class="msg ${m.ke ? 'ke' : 'minh'}" data-i="${i}" style="${m.ke ? 'cursor:pointer' : 'align-self:flex-end;background:#d1fae5'}">${noiDungHtml(m.t)}</div>`).join('');
-    vung.innerHTML = hoi + dienThoai(Object.assign({}, item, { kieu: item.kieu === 'video' ? 'chat' : item.kieu }), { html }) + `<p class="muted center">Chạm vào một tin nhắn của người kia.</p>`;
+    vung.innerHTML = (item.ghiAm && opt.ghiAm ? `<div class="recbox"><b>🎙 ${esc(item.ghiAm)}</b><p class="muted">Bác tự nói câu trả lời, cháu bấm ghi âm. Sau đó mới chạm vào tin nhắn.</p><div class="ga"></div></div>` : '') + hoi + `<div class="khoa-vung">` + dienThoai(Object.assign({}, item, { kieu: item.kieu === 'video' ? 'chat' : item.kieu }), { html }) + `</div><p class="muted center">Chạm vào một tin nhắn của người kia.</p>`;
     $$('.msg.ke', vung).forEach(m => m.onclick = () => { if (daXong) return; const i = +m.dataset.i;
       $$('.msg.ke', vung).forEach(x => { const xi = +x.dataset.i; if (xi === item.dapAn) x.classList.add('lo'); else if (xi === i) x.classList.add('chon-sai'); });
       ketThuc(i === item.dapAn, i, (i === item.dapAn ? '' : (i < item.dapAn ? 'Tin này chưa có dấu hiệu rõ. ' : 'Đúng là đáng ngờ, nhưng kẻ lừa đã lộ mặt từ tin trước (viền đỏ). ')) + (item.giaiThich || '')); });
@@ -1312,6 +1312,7 @@ function renderBai(item, box, opt, done) {
   }
   // Khối ghi âm
   const ga = $('.ga', vung);
+  if (!ga) kq.canGhiAm = false;
   if (ga) {
     const kv = $('.khoa-vung', vung); if (kv) { kv.style.pointerEvents = 'none'; kv.style.opacity = .4; }
     const sanSang = () => { if (kv) { kv.style.pointerEvents = 'auto'; kv.style.opacity = 1; } if (kq._sauGhiAm) { const f = kq._sauGhiAm; kq._sauGhiAm = null; f(); } };
