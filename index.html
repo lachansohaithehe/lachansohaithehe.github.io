@@ -896,10 +896,10 @@ Object.assign(BAI_8.find(b => b.id === 'B3').hoiNhanh, { a: ['Không đọc mã,
 /* Hai đề song song (phiên người lớn tuổi) */
 const _tnN = (id, muc, dt, hoi, a, giaiThich, ghiAm) => Object.assign(_tn(id, 'Xử lý tình huống', dt, hoi, a, giaiThich), { muc }, ghiAm ? { ghiAm } : {});
 const DE_TRUOC = [
-  Object.assign(_ts('T1', 'sms', '+84 8xx xxx 302', 'Chuc mung bac trung thuong xe may. Chuyen 2.000.000d phi nhan thuong de nhan xe.', 'lua', 'Trúng thưởng mà phải nộp tiền trước là lừa đảo.'), { muc: 1 }),
+  Object.assign(_ts('T1', 'sms', 'BHXH-VN', 'BHXH Viet Nam: Ong/ba co khoan tro cap 1.200.000d chua nhan. Tra cuu va nhan tien tai: baohiemxahoi-vn.com', 'lua', 'Không đòi nộp tiền nhưng đường link không phải trang chính thức (baohiemxahoi-vn.com). Bấm vào để "nhận tiền" là bị lấy thông tin tài khoản.'), { muc: 4 }),
   Object.assign(_ts('T2', 'sms', 'NGANHANG', 'TK ...2081 -450,000VND. ND: Thanh toan tien dien thang 11. SD: 3,120,000VND.', 'an', 'Tin báo đúng khoản tiền điện bác vừa trả, không có đường link: tin thật.'), { muc: 1 }),
-  _tnN('T3', 2, { kieu: 'call', tu: 'Số lạ xưng nhà mạng', noiDung: 'Sim của bác sắp bị khóa. Bác đọc mã vừa nhận được để em giữ số cho bác.' }, 'Bác làm gì?',
-    [['Không đọc mã, tắt máy, ra cửa hàng nhà mạng hỏi'], ['Hỏi tên, mã nhân viên rồi mới đọc mã', 'Kẻ gian bịa tên, mã nhân viên dễ dàng.'], ['Gọi lại vào số vừa gọi đến để hỏi cho chắc', 'Gọi lại số đó vẫn gặp kẻ gian.']], 'Không đọc mã cho bất kỳ ai.'),
+  _tnN('T3', 4, { kieu: 'call', tu: 'Số lạ xưng nhân viên ngân hàng', noiDung: 'Em đọc đúng họ tên, số căn cước và 4 số cuối thẻ của bác đúng không ạ? Tài khoản bác đang bị kẻ gian truy cập. Bác chuyển tiền sang tài khoản an toàn của ngân hàng để em bảo vệ.' }, 'Người gọi biết đúng thông tin của bác. Bác làm gì?',
+    [['Tắt máy, tự gọi tổng đài in trên thẻ hoặc ra quầy ngân hàng hỏi'], ['Làm theo vì người gọi biết đúng thông tin của mình', 'Thông tin cá nhân có thể bị lộ và bị mua bán; biết đúng tên, số căn cước không chứng minh được là ngân hàng.'], ['Chuyển nhưng yêu cầu gửi biên nhận qua Zalo', 'Không có "tài khoản an toàn"; biên nhận giả làm rất dễ.']], 'Ngân hàng không bao giờ yêu cầu chuyển tiền sang "tài khoản an toàn". Kẻ gian biết thông tin cá nhân là để tạo lòng tin.'),
   { id: 'T4', muc: 2, dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Hai tin nhắn cùng xưng ngân hàng. Tin nào là GIẢ?',
     ds: [{ kieu: 'sms', tu: 'NGANHANG', noiDung: 'TK ...4417 -500,000VND luc 08:12. SD: 2,300,000VND. ND: Thanh toan tien nuoc.' }, { kieu: 'sms', tu: 'NGANHANG-TB', noiDung: 'Tai khoan cua quy khach se bi khoa. Xac thuc ngay tai: nganhang-xacthuc.cc' }], gia: 1,
     giaiThich: 'Tin giả đe dọa khóa tài khoản và kèm đường link lạ.' },
@@ -909,10 +909,10 @@ const DE_TRUOC = [
     'Công an không gọi video để làm việc, không bắt chuyển tiền. Ở Bắc Sơn (Lạng Sơn) đã có người suýt bị lừa đúng cách này.')
 ];
 const DE_SAU = [
-  Object.assign(_ts('S1', 'sms', '+84 7xx xxx 915', 'So thue bao cua bac trung ti vi. Chuyen 1.500.000d phi van chuyen de nhan qua.', 'lua', 'Trúng thưởng mà phải nộp tiền trước là lừa đảo.'), { muc: 1 }),
+  Object.assign(_ts('S1', 'sms', 'DIENLUC', 'Dien luc: Quy khach no tien dien thang 11, se tam ngung cap dien luc 17h hom nay. Thanh toan ngay tai: evn-thanhtoan.net', 'lua', 'Dọa cắt điện ngay trong ngày và đưa đường link lạ (evn-thanhtoan.net). Điện lực không nhắn tin kèm link thanh toán như vậy; hãy hỏi con cháu hoặc gọi tổng đài điện lực.'), { muc: 4 }),
   Object.assign(_ts('S2', 'sms', 'NHAMANG', 'Quy khach da nap thanh cong 50.000d tu the cao. Tai khoan chinh: 62.000d.', 'an', 'Tin báo đúng thẻ cào bác vừa nạp, không có đường link: tin thật.'), { muc: 1 }),
-  _tnN('S3', 2, { kieu: 'call', tu: 'Số lạ xưng ngân hàng', noiDung: 'Tài khoản bác có giao dịch lạ. Bác đọc mã vừa nhận được để em hủy giao dịch.' }, 'Bác làm gì?',
-    [['Không đọc mã, tắt máy, gọi tổng đài in trên thẻ ngân hàng'], ['Hỏi tên, mã nhân viên rồi mới đọc mã', 'Kẻ gian bịa tên, mã nhân viên dễ dàng.'], ['Gọi lại vào số vừa gọi đến để hỏi cho chắc', 'Gọi lại số đó vẫn gặp kẻ gian.']], 'Ngân hàng không gọi điện xin mã OTP.', 'Bác sẽ nói gì với người xưng nhân viên ngân hàng?'),
+  _tnN('S3', 4, { kieu: 'call', tu: 'Số lạ xưng cán bộ bệnh viện', noiDung: 'Con trai bác tên Hùng, nhà ở thôn bác đúng không? Anh ấy bị tai nạn đang cấp cứu. Bác chuyển ngay 20 triệu tiền mổ, chậm là nguy hiểm.' }, 'Người gọi biết tên con và địa chỉ nhà. Bác làm gì?',
+    [['Bình tĩnh, gọi ngay cho con hoặc người nhà theo số đã lưu để kiểm tra'], ['Chuyển ngay vì người gọi biết tên con', 'Tên con, địa chỉ nhà có thể lấy từ mạng xã hội.'], ['Hỏi tên bệnh viện rồi chuyển tiền', 'Kẻ gian bịa tên bệnh viện dễ dàng; bệnh viện không đòi chuyển tiền mổ qua điện thoại.']], 'Bệnh viện cấp cứu trước, không gọi đòi chuyển tiền gấp. Luôn gọi lại cho người thân theo số quen.', 'Bác sẽ nói gì với người gọi?'),
   { id: 'S4', muc: 2, dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Hai tin nhắn đều xưng nhà trường. Tin nào là GIẢ?',
     ds: [{ kieu: 'sms', tu: 'Nhà trường', noiDung: 'Kính mời phụ huynh dự họp lúc 7h30 Chủ nhật tại lớp. Nhà trường không thu khoản tiền nào qua tin nhắn.' }, { kieu: 'chat', tu: 'Cô Chủ Nhiệm (mới)', noiDung: 'Phụ huynh chuyển gấp 500.000đ phí hồ sơ trong hôm nay vào tài khoản cá nhân của cô.' }], gia: 1,
     giaiThich: 'Giục chuyển tiền gấp vào tài khoản cá nhân là dấu hiệu giả danh giáo viên.' },
@@ -925,18 +925,18 @@ const DE_SAU = [
 ];
 /* Luyện thêm trong phần Cùng học (không tính điểm) */
 const LUYEN_THEM_NLT = [Object.assign({}, BAI_TAP_NLT.find(b => b.id === 'P2'), { id: 'LT1' }), Object.assign({}, BAI_TAP_NLT.find(b => b.id === 'P3'), { id: 'LT2', ghiAm: null })];
+for (const _de of [DE_TRUOC, DE_SAU]) _de.sort((a, b) => (a.muc || 0) - (b.muc || 0));
 const TU_ON3 = [].concat(DE_TRUOC, DE_SAU.map(b => Object.assign({}, b, { ghiAm: null })), LUYEN_THEM_NLT, NGAN_HANG[0].filter(b => b.dang === 'ts'));
 
 Object.assign(NGAN_HANG[0][5], { boiCanh: 'Em vừa TỰ bấm chuyển tiền trên ứng dụng ngân hàng của mình và nhận tin này. Nhập mã vào chính ứng dụng đó có an toàn không?' });
 Object.assign(NGAN_HANG[0][6], { boiCanh: 'Em cài VNeID theo cách này.' });
 
-/* ===================== ĐỀ NHẮC LẠI (song song với Trước/Sau, làm sau ≥ 14 ngày) ===================== */
+/* ===================== ĐỀ NHẮC LẠI (song song với Trước/Sau, làm sau ≥ 7 ngày) ===================== */
 const DE_NHAC = [
-  Object.assign(_ts('N1', 'sms', '+84 9xx xxx 646', 'Quy khach trung thuong 1 chi vang. Nop 1.000.000d phi lam ho so de nhan thuong.', 'lua', 'Trúng thưởng mà phải nộp tiền trước là lừa đảo.'), { muc: 1 }),
+  Object.assign(_ts('N1', 'sms', 'BUUDIEN', 'Buu pham cua ong/ba khong du dia chi, se hoan tra sau 24h. Cap nhat dia chi tai: vnpost-giaohang.top', 'lua', 'Không đòi tiền ngay nhưng đường link không phải trang chính thức (đuôi .top). Bấm vào sẽ bị đòi phí hoặc lấy thông tin thẻ.'), { muc: 4 }),
   Object.assign(_ts('N2', 'sms', 'NGANHANG', 'TK ...3302 +2,000,000VND luc 18:20. ND: Con gui tien bo me. SD: 5,450,000VND.', 'an', 'Tin báo cộng tiền đúng khoản con gửi, không có đường link, không yêu cầu gì: tin thật.'), { muc: 1 }),
-  _tnN('N3', 2, { kieu: 'call', tu: 'Số lạ xưng nhân viên bưu điện', noiDung: 'Bác có bưu phẩm đang bị giữ. Bác đọc mã vừa nhận được để em xác nhận giao hàng.' }, 'Bác làm gì?',
-    [['Không đọc mã, tắt máy, hỏi con cháu hoặc ra bưu điện hỏi trực tiếp'], ['Hỏi tên, mã nhân viên rồi mới đọc mã', 'Kẻ gian bịa tên, mã nhân viên dễ dàng.'], ['Gọi lại vào số vừa gọi đến để hỏi cho chắc', 'Gọi lại số đó vẫn gặp kẻ gian.']],
-    'Không đọc mã cho bất kỳ ai, dù người gọi xưng là ai.', 'Bác sẽ nói gì với người xưng nhân viên bưu điện?'),
+  _tnN('N3', 4, { kieu: 'call', tu: 'Số lạ xưng nhân viên điện lực', noiDung: 'Mã khách hàng của bác là PA12... đúng không ạ? Bác đóng thừa 350.000đ tiền điện. Em gửi đường link, bác bấm vào nhập số tài khoản để nhận lại tiền.' }, 'Người gọi đọc đúng mã khách hàng. Bác làm gì?',
+    [['Không bấm link, hỏi con cháu hoặc gọi tổng đài điện lực in trên hóa đơn'], ['Bấm vì người gọi đọc đúng mã khách hàng', 'Mã khách hàng in trên hóa đơn, ai cũng có thể biết.'], ['Bấm nhưng chỉ nhập số tài khoản, không nhập mật khẩu', 'Trang giả sẽ tiếp tục đòi mã OTP hoặc cài ứng dụng chiếm quyền điện thoại.']], 'Hoàn tiền thật không cần bấm link và nhập tài khoản qua điện thoại.', 'Bác sẽ nói gì với người xưng nhân viên điện lực?'),
   { id: 'N4', muc: 2, dang: 'dc', ten: 'Tin nào là giả?', hoi: 'Bác nhận được hai tin nhắn. Tin nào là GIẢ?',
     ds: [{ kieu: 'sms', tu: 'NGANHANG-CSKH', noiDung: 'Tai khoan cua quy khach bi tam khoa. Cap nhat VNeID ngay tai: vneid-capnhat.com' }, { kieu: 'sms', tu: 'Tram Y te xa', noiDung: 'Moi ong/ba di tiem phong cum sang thu Bay tai tram y te xa. Khong thu phi.' }], gia: 0,
     giaiThich: 'Tin giả dọa khóa tài khoản, kèm đường link lạ để cài VNeID giả. VNeID chỉ cài từ kho ứng dụng chính thức.' },
@@ -947,6 +947,8 @@ const DE_NHAC = [
     [['Tắt máy, không cài, hỏi con cháu hoặc ra ngân hàng hỏi trực tiếp'], ['Cài thử vì thấy có thẻ ngành', 'Thẻ ngành làm giả được; ngân hàng không gọi video bắt cài ứng dụng.'], ['Cài nhưng không nhập mật khẩu', 'Ứng dụng lạ có thể chiếm quyền điện thoại dù bác không nhập gì.']],
     'Không cài ứng dụng theo hướng dẫn của người lạ qua điện thoại.')
 ];
+
+DE_NHAC.sort((a, b) => (a.muc || 0) - (b.muc || 0));
 
 /* ===================== CHÍNH SÁCH DỮ LIỆU ===================== */
 const CHINH_SACH = {
@@ -972,7 +974,7 @@ const CONFIG = {
   PHUT_TOI_THIEU: 10,
   GHI_AM_TOI_DA: 30,
   SO_PHIEN_TINH_DIEM: 3,
-  SO_NGAY_NHAC_LAI: 14,     // bài nhắc lại: làm sau ít nhất 14 ngày
+  SO_NGAY_NHAC_LAI: 7,      // bài nhắc lại: làm sau ít nhất 7 ngày
   DIEM: { baiHoc: 5, luyenTap: 20, daiSu: 30, daiSuTuyetDoi: 10, phien: 50, tienBo: 10, anhDuyet: 10, nhacLai: 10, tocDoToiDa: 30, daiSuSom: [15, 10, 5] }
 };
 const DEMO = !CONFIG.API_URL;
@@ -1049,7 +1051,7 @@ const IDB = { db: null,
 /* ===================== LUẬT ĐIỂM (dùng chung cho chế độ thử) ===================== */
 function coNghiVan(p) {
   const f = []; if ((+p.thoiLuongPhut || 0) < CONFIG.PHUT_TOI_THIEU) f.push('Dưới ' + CONFIG.PHUT_TOI_THIEU + ' phút');
-  if (!p.dongYGhiAm) f.push('Không ghi âm');
+  if (!p.dongYGhiAm && new Date(p.batDau) >= new Date('2026-12-02T15:00:00Z')) f.push('Không ghi âm');
   const items = ((p.chiTiet || {}).sau || []).filter(x => x.canGhiAm && !(x.dang === 'chuoi' && !x.fileId));
   if (p.dongYGhiAm && (items.some(x => !x.fileId) || !((p.chiTiet || {}).sau || []).some(x => x.fileId))) f.push('Thiếu ghi âm');
   if (p.dongYGhiAm && items.some(x => x.fileId && (+x.dur || 0) < 3)) f.push('Ghi âm dưới 3 giây');
