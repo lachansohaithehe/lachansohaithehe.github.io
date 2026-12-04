@@ -967,6 +967,7 @@ const CHINH_SACH = {
 /* ===================== CẤU HÌNH (sửa khi chuyển giao) ===================== */
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbzDP944piJvLaAKniLT_fCRxaeKasO2h0td6EUppxk_gASBnQkNG-VBE-VwhU9Tz9XY/exec',                                   // Đường link Ứng dụng web Apps Script. Để trống = chế độ chạy thử
+  TAM_DUNG: true,                                // true = tạm dừng cho học sinh (chỉ mở Khu giáo viên và các trang thông tin)
   TEN_WEB: 'Lá chắn số hai thế hệ',
   KHAU_HIEU: 'Cùng học – cùng thương – cùng an toàn',
   DIEM_DAT: 8,              // bài kiểm tra /10
@@ -1378,7 +1379,17 @@ function render() {
   document.body.classList.remove('nlt'); const da = $('.doc-auto'); if (da) da.remove();
   const h = location.hash.replace(/^#\/?/, ''); const [p0, p1] = h.split('/');
   const r = { '': viewHome, gioithieu: viewGioiThieu, hs: viewHs, bai: () => viewBai(p1), luyentap: viewLuyenTap, kiemtra: viewKiemTra, khilua: viewKhiLua, nguon: viewNguon, dulieu: viewDuLieu, nhaclai: viewNhacLai, phien: viewPhien, tuon: viewTuOn, xephang: viewXepHang, gv: viewGv };
+  if (CONFIG.TAM_DUNG && !['gv', 'gioithieu', 'nguon', 'dulieu', 'xephang', 'khilua'].includes(p0)) return viewTamDung();
   (r[p0] || viewHome)();
+}
+function viewTamDung() {
+  app().innerHTML = `<div class="card center" style="margin-top:28px;padding:28px 20px">
+    <div style="font-size:52px">⏸️</div>
+    <h2 style="margin:8px 0">Web đang tạm dừng</h2>
+    <p>Đợt thí điểm đã kết thúc. Web tạm dừng nhận bài để thầy cô tổng hợp số liệu.</p>
+    <p class="muted">Cảm ơn các em và gia đình đã cùng học. Kết quả của các em đã được lưu đầy đủ.</p>
+  </div>
+  <p class="center" style="margin-top:18px"><a href="#/xephang">Bảng xếp hạng</a> · <a href="#/khilua">Khi lỡ bị lừa</a> · <a href="#/gioithieu">Giới thiệu mô hình</a> · <a href="#/nguon">Nguồn tham khảo</a> · <a href="#/gv" class="muted">Khu giáo viên</a></p>`;
 }
 const quayLai = (h = '#/', t = '‹ Quay lại') => `<a class="back" href="${h}">${t}</a>`;
 function cheDoNLT() {
